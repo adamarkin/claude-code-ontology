@@ -4,7 +4,7 @@ rules_version: 0.1.1
 sources_version: 0.1.0
 repos: 1810
 dropped_not_relevant: 2
-github_api_calls: 1019
+github_api_calls: 2790
 by_root:
   Extension: 1281
   Harness: 335
@@ -26,11 +26,11 @@ by_class:
   B2-usage: 66
   B3-memory: 20
   B4-orchestrator: 28
-  B5-frontend: 73
+  B5-frontend: 74
   B6-observability: 3
   B7-bridge: 21
   B8-installer: 1
-  B9-sandbox: 22
+  B9-sandbox: 21
   C1-awesome-list: 81
   C2-auto-index: 12
   C3-guide: 58
@@ -87,7 +87,7 @@ facets:
     cjk: 199
     cyrillic: 4
   function:
-    ui: 317
+    ui: 318
     workflow: 247
     orchestration: 244
     usage-cost: 204
@@ -117,4 +117,4 @@ facets:
     game: 45
     database: 41
     finance: 29
-low_confidence: 756
+low_confidence: 757

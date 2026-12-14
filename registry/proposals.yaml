@@ -40,8 +40,8 @@ new_domain_values_from_marketplaces:
   infrastructure: 18
   code quality testing: 18
   workflow orchestration: 17
-  discovery: 17
   mcp: 17
+  discovery: 17
   see what's happening: 16
 new_marketplace_entry_keys:
   dependencies: 1
@@ -61,8 +61,8 @@ unclassified:
   count: 32
   frequent_terms:
     session: 9
-    coding: 7
     codex: 7
+    coding: 7
     api: 5
     terminal: 5
     opencode: 5
@@ -72,13 +72,13 @@ unclassified:
     built: 3
     one: 3
     cursor: 3
-    command: 3
     llm: 3
-    open-source: 3
+    command: 3
     model: 3
+    open-source: 3
   top_repos:
-  - Gathin23/cleanyourtv (64750) Debloat any Android or Google TV over Wi-Fi and get an Apple TV-style home.
-  - kyegomez/OpenMythos (14924) A theoretical reconstruction of the Claude Mythos architecture, built from first principle
+  - Gathin23/cleanyourtv (64755) Debloat any Android or Google TV over Wi-Fi and get an Apple TV-style home.
+  - kyegomez/OpenMythos (14925) A theoretical reconstruction of the Claude Mythos architecture, built from first principle
   - 'friuns2/BlackFriday-GPTs-Prompts (9970) List of free GPTs that doesn''t require plus subscription '
   - xixu-me/xget (8220) Ultra-high-performance, secure, all-in-one acceleration engine for developer resources
   - 'Natively-AI-assistant/natively-cluely-ai-assistant (3527) Natively: AI meeting assistant, interview copilot and note taker.  Free with your

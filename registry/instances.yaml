@@ -9,7 +9,7 @@ instances:
   root: Extension
   confidence: 0.55
   runner_up: B3-memory
-  stars: 120244
+  stars: 120247
   description: Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — one
     CLI, zero API fees.
   primitives:
@@ -37,7 +37,7 @@ instances:
   root: Extension
   confidence: 0.55
   runner_up: B6-observability
-  stars: 110091
+  stars: 110098
   description: 'Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story
     video and PR walkthroughs. An Agent Skill for Claude Code, Codex, Curso'
   primitives:
@@ -67,7 +67,7 @@ instances:
   root: Extension
   confidence: 0.55
   runner_up: B4-orchestrator
-  stars: 55443
+  stars: 55447
   description: the runtime your coding agents live on
   primitives:
     skill: 1
@@ -171,7 +171,7 @@ instances:
   root: Extension
   confidence: 0.5
   runner_up: C3-guide
-  stars: 40331
+  stars: 40332
   description: Turn books and documents into structured, on-demand Agent Skills — ready to study, reference, and apply knowledge across AI agents.
   primitives:
     skill: 1
@@ -198,7 +198,7 @@ instances:
   root: Extension
   confidence: 0.6
   runner_up: A1-mcp-server
-  stars: 33037
+  stars: 33038
   description: ✨ Shell history and AI agent sessions, searchable, resumable and synced across machines
   primitives:
     skill: 1
@@ -224,7 +224,7 @@ instances:
   root: Extension
   confidence: 1.0
   runner_up: null
-  stars: 32261
+  stars: 32262
   description: Huashu Design 3.4 · 在 agent 里打一句话，拿回能交付的设计：网页 / App 原型 / App Store 宣传图 / 小红书图文 / 可编辑 PPTX / 动画 / 信息图 · 六个候选挑三个方向 · 92 种带样张的风格库
     · 该是图的地方放真图 · HTML-native design skill for Claude Code, Codex, Cursor & a
   primitives:
@@ -280,7 +280,7 @@ instances:
   root: Extension
   confidence: 0.6
   runner_up: A1-mcp-server
-  stars: 29684
+  stars: 29685
   description: Security scanner for AI agent skills. Detect vulnerabilities, malicious patterns, security risks, prompt injection, data exfiltration,
     and supply-chain risks in Claude Code, Codex, and MCP skills befo
   primitives:
@@ -338,7 +338,7 @@ instances:
   root: Extension
   confidence: 1.0
   runner_up: null
-  stars: 27028
+  stars: 27030
   description: 'AI video skill for Claude Code & Codex — cinematic, editable product promos with Remotion: 124 shot recipe cards, 150 motion previews,
     beat sync, sound design, Motion Workbench & JianYing (CapCut CN) '
   primitives:
@@ -481,7 +481,7 @@ instances:
   root: Extension
   confidence: 0.55
   runner_up: B3-memory
-  stars: 16892
+  stars: 16893
   description: A Claude skill that writes the accurate prompts for any AI tool. Zero tokens or credits wasted. Full context and memory retention
   primitives:
     skill: 1
@@ -538,7 +538,7 @@ instances:
   root: Extension
   confidence: 1.0
   runner_up: null
-  stars: 11712
+  stars: 11713
   description: 'AI Agent Skill (Claude Code, Codex & more): Turn any script into animated stickman videos for faceless YouTube, Shorts & TikTok.
     20+ styles with voiceover, captions & SFX. Free & open-source (MIT).'
   primitives:
@@ -656,7 +656,7 @@ instances:
   root: Extension
   confidence: 1.0
   runner_up: null
-  stars: 9016
+  stars: 9017
   description: Skill package for ML/CV/NLP paper writing, curated and adapted from Prof. Peng Sida's open notes for Codex, Claude Code, and Gemini.
   primitives:
     skill: 1
@@ -880,7 +880,7 @@ instances:
   root: Extension
   confidence: 1.0
   runner_up: null
-  stars: 7597
+  stars: 7600
   description: Strip AI-writing tells from papers and grant proposals (NSF/NIH), while keeping scholarly voice and tying claims to evidence. A
     skill for Claude Code, Codex, and MorphMind.
   primitives:
@@ -1385,7 +1385,7 @@ instances:
   - orchestrator-words
   - frontend-words
   tree_truncated: false
-  pushed_at: '2026-12-14T15:06:26Z'
+  pushed_at: '2026-12-14T15:06:43Z'
   archived: false
 - id: yctimlin/mcp_excalidraw
   class: A1-skill
@@ -1565,7 +1565,7 @@ instances:
   root: Extension
   confidence: 0.5
   runner_up: C3-guide
-  stars: 2334
+  stars: 2335
   description: 倪海厦中医课程资料的 Agent Skill：支持课程检索、方证穴位辨析、学习笔记整理与板书截图证据索引。 |  An Agent Skill for Ni Haisha TCM course study, formula-pattern lookup,
     acupoint reference, and screenshot evidence indexing.
   primitives:
@@ -2031,7 +2031,7 @@ instances:
   root: Extension
   confidence: 0.6
   runner_up: A1-mcp-server
-  stars: 1074
+  stars: 1075
   description: JARVIS — a voice assistant for Claude Code. Talk to your Mac and he brainstorms a project with you, builds it, and tells you out
     loud when a Claude Code session needs you. macOS, on your Claude subscr
   primitives:
@@ -2288,7 +2288,7 @@ instances:
   root: Extension
   confidence: 0.6
   runner_up: A1-mcp-server
-  stars: 758
+  stars: 759
   description: GeminiDock：把 macOS 本机 Gemini.app（任务模式）变成纯后台、零弹窗的 CLI 与 MCP 子代理，供 Antigravity / Codex / Claude Code / Cursor 直接调用 | Turn macOS Gemini.app
     into a zero-popup background subagent via MCP & CLI
   primitives:
@@ -3617,7 +3617,7 @@ instances:
   root: Extension
   confidence: 0.5
   runner_up: C4-template
-  stars: 284
+  stars: 285
   description: Remake viral videos and image posts with AI agents. Turn links from 10+ platforms, including TikTok, Instagram, and YouTube, into
     editable projects. 200+ templates and support for 20+ agents including
   primitives:
@@ -4639,7 +4639,7 @@ instances:
   root: Extension
   confidence: 1.0
   runner_up: null
-  stars: 272064
+  stars: 272073
   description: The agent that grows with you
   primitives:
     skill: 185
@@ -4659,14 +4659,14 @@ instances:
   signals:
   - many-skills
   tree_truncated: false
-  pushed_at: '2026-12-14T15:04:39Z'
+  pushed_at: '2026-12-14T15:05:28Z'
   archived: false
 - id: stablyai/orca
   class: A1-skill-collection
   root: Extension
   confidence: 0.54
   runner_up: A2-plugin
-  stars: 182215
+  stars: 182245
   description: Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile
     and remote runtime.
   primitives:
@@ -4695,14 +4695,14 @@ instances:
   - orchestrator-words
   - frontend-words
   tree_truncated: false
-  pushed_at: '2026-12-14T15:04:41Z'
+  pushed_at: '2026-12-14T15:15:00Z'
   archived: false
 - id: pingdotgg/t3code
   class: A1-skill-collection
   root: Extension
   confidence: 0.58
   runner_up: B4-orchestrator
-  stars: 100195
+  stars: 100207
   description: The best way to control Claude Code, Codex and more from any computer or phone
   primitives:
     skill: 3
@@ -4723,14 +4723,14 @@ instances:
   - many-skills
   - orchestrator-words
   tree_truncated: false
-  pushed_at: '2026-12-14T15:03:37Z'
+  pushed_at: '2026-12-14T15:12:44Z'
   archived: false
 - id: cheaper-inference/OmniRoute
   class: A1-skill-collection
   root: Extension
   confidence: 0.5
   runner_up: B1-router
-  stars: 94021
+  stars: 94025
   description: ~11.8B free tokens a month. 505 providers, 76 with free access. 297 free models. One OpenAI-compatible endpoint. Smart routing,
     quota-aware fallback, caching, token compression, encrypted keys. Free a
   primitives:
@@ -4801,7 +4801,7 @@ instances:
   root: Extension
   confidence: 0.5
   runner_up: A1-subagent-pack
-  stars: 87543
+  stars: 87546
   description: World's first open-source, agentic video production system. 12 production pipelines, 100+ tools, 700+ agent skill and production-knowledge
     files. Turn your AI coding assistant into a full video produc
   primitives:
@@ -4835,7 +4835,7 @@ instances:
   root: Extension
   confidence: 0.54
   runner_up: C3-guide
-  stars: 81669
+  stars: 81670
   description: Bash is all you need -  A nano claude code–like 「agent harness」, built from 0 to 1
   primitives:
     skill: 4
@@ -4926,14 +4926,14 @@ instances:
   - orchestrator-words
   - frontend-words
   tree_truncated: false
-  pushed_at: '2026-12-14T15:04:04Z'
+  pushed_at: '2026-12-14T15:15:16Z'
   archived: false
 - id: K-Dense-AI/scientific-agent-skills
   class: A1-skill-collection
   root: Extension
   confidence: 0.58
   runner_up: B6-observability
-  stars: 60537
+  stars: 60538
   description: 'Turn any AI agent into an AI Scientist. The #1 Agent Skills library for science, used by 250,000+ scientists worldwide. 177 ready-to-use
     validated skills plus 100+ scientific databases covering biolog'
   primitives:
@@ -4990,14 +4990,14 @@ instances:
   - mcp-words
   - many-kinds
   tree_truncated: false
-  pushed_at: '2026-12-14T15:02:53Z'
+  pushed_at: '2026-12-14T15:17:18Z'
   archived: false
 - id: yetone/magpie
   class: A1-skill-collection
   root: Extension
   confidence: 0.54
   runner_up: A1-hook
-  stars: 48679
+  stars: 48681
   description: 'Pool every plan you pay for — Claude, ChatGPT, Copilot, GLM Coding Plan, Kimi Code and more — and use them in any agent: Claude
     Code, Codex, Claude Desktop… When one runs out, the next takes over.'
   primitives:
@@ -5024,7 +5024,7 @@ instances:
   - many-kinds
   - frontend-words
   tree_truncated: false
-  pushed_at: '2026-12-14T15:01:06Z'
+  pushed_at: '2026-12-14T15:16:15Z'
   archived: false
 - id: zhayujie/CowAgent
   class: A1-skill-collection
@@ -5102,7 +5102,7 @@ instances:
   root: Extension
   confidence: 0.5
   runner_up: B1-router
-  stars: 46310
+  stars: 46311
   description: 'Reverse Engineering / Authorized Penetration Testing / Security Research Skill Router Pack AI-powered routing + On-demand toolchain
     bootstrapping + Self-evolving knowledge base  Supports Claude Code, '
   primitives:
@@ -5139,7 +5139,7 @@ instances:
   root: Extension
   confidence: 0.5
   runner_up: A1-subagent-pack
-  stars: 41133
+  stars: 41134
   description: ⌥ Coding agent with the IDE wired in. Built by Stencil Labs.
   primitives:
     skill: 3
@@ -5229,12 +5229,40 @@ instances:
   tree_truncated: false
   pushed_at: '2026-12-08T08:29:42Z'
   archived: false
+- id: jackwener/OpenCLI
+  class: A1-skill-collection
+  root: Extension
+  confidence: 0.64
+  runner_up: A1-mcp-server
+  stars: 33441
+  description: Make Any Website your CLI & automate your logged-in Chrome for AI agents (Claude Code, Cursor, MCP). 170+ built-in site adapters
+    + general browser primitives.
+  primitives:
+    skill: 5
+  facets:
+    packaging: loose
+    coupling: in-process
+    execution_risk: 0
+    authority: individual
+    curation: n/a
+    portability: multi-agent
+    function: []
+    domain:
+    - development
+    - automation
+    script: latin
+  signals:
+  - many-skills
+  - mcp-words
+  tree_truncated: false
+  pushed_at: '2026-12-14T01:22:58Z'
+  archived: false
 - id: decolua/9router
   class: A1-skill-collection
   root: Extension
   confidence: 0.5
   runner_up: B1-router
-  stars: 33438
+  stars: 33439
   description: Unlimited FREE AI coding. Connect Claude Code, Codex, Cursor, Cline, Copilot, Antigravity to FREE Claude/GPT/Gemini via 40+ providers.
     Auto-fallback, RTK -40% tokens, never hit limits.
   primitives:
@@ -5259,40 +5287,12 @@ instances:
   tree_truncated: false
   pushed_at: '2026-12-13T10:48:16Z'
   archived: false
-- id: jackwener/OpenCLI
-  class: A1-skill-collection
-  root: Extension
-  confidence: 0.64
-  runner_up: A1-mcp-server
-  stars: 33438
-  description: Make Any Website your CLI & automate your logged-in Chrome for AI agents (Claude Code, Cursor, MCP). 170+ built-in site adapters
-    + general browser primitives.
-  primitives:
-    skill: 5
-  facets:
-    packaging: loose
-    coupling: in-process
-    execution_risk: 0
-    authority: individual
-    curation: n/a
-    portability: multi-agent
-    function: []
-    domain:
-    - development
-    - automation
-    script: latin
-  signals:
-  - many-skills
-  - mcp-words
-  tree_truncated: false
-  pushed_at: '2026-12-14T01:22:58Z'
-  archived: false
 - id: googleworkspace/cli
   class: A1-skill-collection
   root: Extension
   confidence: 0.54
   runner_up: C3-guide
-  stars: 32768
+  stars: 32769
   description: ' Community CLI for Google Workspace APIs.'
   primitives:
     skill: 95
@@ -5322,7 +5322,7 @@ instances:
   root: Extension
   confidence: 0.54
   runner_up: B5-frontend
-  stars: 32307
+  stars: 32308
   description: Open-source Grok Bot alternative with a virtual machine that bots can use
   primitives:
     skill: 12
@@ -5343,7 +5343,7 @@ instances:
   - frontend-words
   - sandbox-words
   tree_truncated: false
-  pushed_at: '2026-12-14T14:52:34Z'
+  pushed_at: '2026-12-14T15:15:12Z'
   archived: false
 - id: nanocoai/nanoclaw
   class: A1-skill-collection
@@ -5375,7 +5375,7 @@ instances:
   - frontend-words
   - sandbox-words
   tree_truncated: false
-  pushed_at: '2026-12-14T12:34:17Z'
+  pushed_at: '2026-12-14T15:10:36Z'
   archived: false
 - id: yikart/AiToEarn
   class: A1-skill-collection
@@ -5438,14 +5438,14 @@ instances:
   - orchestrator-words
   - installer-words
   tree_truncated: false
-  pushed_at: '2026-12-14T15:04:46Z'
+  pushed_at: '2026-12-14T15:18:13Z'
   archived: false
 - id: getpaseo/paseo
   class: A1-skill-collection
   root: Extension
   confidence: 0.54
   runner_up: B5-frontend
-  stars: 28044
+  stars: 28045
   description: Orchestrate multiple coding agents from desktop and mobile
   primitives:
     skill: 6
@@ -5542,7 +5542,7 @@ instances:
   root: Extension
   confidence: 1.0
   runner_up: null
-  stars: 17532
+  stars: 17534
   description: 自动化上传视频到社交媒体：抖音、小红书、视频号、tiktok、youtube、bilibili
   primitives:
     skill: 19
@@ -5690,7 +5690,7 @@ instances:
   - orchestrator-words
   - frontend-words
   tree_truncated: false
-  pushed_at: '2026-12-14T15:03:30Z'
+  pushed_at: '2026-12-14T15:18:45Z'
   archived: false
 - id: NanmiCoder/cc-haha
   class: A1-skill-collection
@@ -5757,7 +5757,7 @@ instances:
   root: Extension
   confidence: 0.54
   runner_up: C3-guide
-  stars: 14836
+  stars: 14838
   description: 'Free, open-source AI Office suite: Docs, Sheets, Slides, PDF, Markdown and HTML editors with a built-in AI agent, plus a `genoffice`
     CLI and agent skill so Claude Code, Codex and Cursor can create and'
   primitives:
@@ -5850,7 +5850,7 @@ instances:
   root: Extension
   confidence: 0.54
   runner_up: B9-sandbox
-  stars: 11799
+  stars: 11800
   description: 'Omnigent is an open-source AI agent framework and meta-harness: orchestrate Claude Code, Codex, Cursor, Pi, and custom agents
     — swap harnesses without rewriting, enforce policies and sandboxing, and c'
   primitives:
@@ -5996,7 +5996,7 @@ instances:
   - framework-words
   - frontend-words
   tree_truncated: false
-  pushed_at: '2026-12-14T13:48:09Z'
+  pushed_at: '2026-12-14T15:14:55Z'
   archived: false
 - id: eternityspring/shuohao-skills
   class: A1-skill-collection
@@ -6065,7 +6065,7 @@ instances:
   root: Extension
   confidence: 0.54
   runner_up: A2-plugin
-  stars: 7611
+  stars: 7612
   description: The world's first open-source AI-native vector design tool and the first to feature concurrent Agent Teams. Design-as-Code. Turn
     prompts into UI directly on the live canvas. A modern alternative to Pe
   primitives:
@@ -6097,7 +6097,7 @@ instances:
   root: Extension
   confidence: 0.54
   runner_up: A4-framework
-  stars: 7326
+  stars: 7329
   description: Use pstack with claude, codex, pi, antigravity - Skills and principles for rigorous AI-assisted engineering
   primitives:
     skill: 63
@@ -6126,7 +6126,7 @@ instances:
   root: Extension
   confidence: 0.54
   runner_up: A4-framework
-  stars: 6888
+  stars: 6890
   description: The Super Game Agent — ship your first $100K game with AI. Unity & Unreal for 20+ coding agents (Claude Code, Codex, DeepSeek)
     with 100+ viral games to remix. Publish 3D & mini-games to TapTap, WeChat
   primitives:
@@ -6153,7 +6153,7 @@ instances:
   - many-kinds
   - frontend-words
   tree_truncated: false
-  pushed_at: '2026-12-14T15:02:24Z'
+  pushed_at: '2026-12-14T15:16:31Z'
   archived: false
 - id: zLanqing/codex-claude-academic-skills
   class: A1-skill-collection
@@ -6250,7 +6250,7 @@ instances:
   root: Extension
   confidence: 1.0
   runner_up: null
-  stars: 5770
+  stars: 5772
   description: AI 短剧与漫剧制作 Agent 技能包：小说改剧本、视觉设定、分镜、生图/生视频提示词与剪辑成片，适配 Claude Code / Codex 等 ｜ Agent skills for AI short dramas & motion comics
   primitives:
     skill: 13
@@ -6365,7 +6365,7 @@ instances:
   - orchestrator-words
   - frontend-words
   tree_truncated: false
-  pushed_at: '2026-12-14T15:04:54Z'
+  pushed_at: '2026-12-14T15:18:38Z'
   archived: false
 - id: sandbox-quantum/switch
   class: A1-skill-collection
@@ -6399,7 +6399,7 @@ instances:
   - orchestrator-words
   - frontend-words
   tree_truncated: false
-  pushed_at: '2026-12-14T15:05:31Z'
+  pushed_at: '2026-12-14T15:18:05Z'
   archived: false
 - id: spacering-net/codeg
   class: A1-skill-collection
@@ -6499,14 +6499,14 @@ instances:
   - memory-words
   - orchestrator-words
   tree_truncated: false
-  pushed_at: '2026-12-14T13:51:37Z'
+  pushed_at: '2026-12-14T15:10:27Z'
   archived: false
 - id: ljagiello/ctf-skills
   class: A1-skill-collection
   root: Extension
   confidence: 0.5
   runner_up: A1-subagent-pack
-  stars: 3880
+  stars: 3881
   description: Agent skills for solving CTF challenges - web exploitation, binary pwn, crypto, reverse engineering, forensics, OSINT, and more
   primitives:
     skill: 12
@@ -6728,7 +6728,7 @@ instances:
   root: Extension
   confidence: 1.0
   runner_up: null
-  stars: 2771
+  stars: 2772
   description: Delegate a coding task to a separate coding agent CLI, review the diff, land the commit yourself — one per implementer.
   primitives:
     skill: 22
@@ -6805,7 +6805,7 @@ instances:
   - mcp-words
   - bridge-words
   tree_truncated: false
-  pushed_at: '2026-12-14T14:57:15Z'
+  pushed_at: '2026-12-14T15:09:32Z'
   archived: false
 - id: davidondrej/cloudroom
   class: A1-skill-collection
@@ -6921,7 +6921,7 @@ instances:
   signals:
   - many-skills
   tree_truncated: false
-  pushed_at: '2026-12-08T03:57:24Z'
+  pushed_at: '2026-12-14T15:15:05Z'
   archived: false
 - id: HermannBjorgvin/Clawdmeter
   class: A1-skill-collection
@@ -6979,7 +6979,7 @@ instances:
   - many-skills
   - mcp-words
   tree_truncated: false
-  pushed_at: '2026-12-14T14:58:22Z'
+  pushed_at: '2026-12-14T15:15:14Z'
   archived: false
 - id: MemTensor/memmy-agent
   class: A1-skill-collection
@@ -7104,7 +7104,7 @@ instances:
   - many-skills
   - framework-words
   tree_truncated: false
-  pushed_at: '2026-12-14T13:23:45Z'
+  pushed_at: '2026-12-14T15:12:16Z'
   archived: false
 - id: nexscope-ai/eCommerce-Skills
   class: A1-skill-collection
@@ -10672,7 +10672,7 @@ instances:
   - many-skills
   - many-kinds
   tree_truncated: false
-  pushed_at: '2026-12-14T14:55:34Z'
+  pushed_at: '2026-12-14T15:12:45Z'
   archived: false
 - id: dropbox/dropbox-ai-plugins
   class: A1-skill-collection
@@ -10792,7 +10792,7 @@ instances:
   - memory-words
   - orchestrator-words
   tree_truncated: false
-  pushed_at: '2026-12-14T15:02:40Z'
+  pushed_at: '2026-12-14T15:18:05Z'
   archived: false
 - id: Donchitos/Claude-Code-Game-Studios
   class: A1-subagent-pack
@@ -11729,7 +11729,7 @@ instances:
   root: Extension
   confidence: 0.54
   runner_up: C4-template
-  stars: 247
+  stars: 248
   description: OpenSpec template for intent-driven development with specs, ADRs, C4 diagrams, Gherkin, TDD, multi-model adversarial spec authoring,
     domain glossary, and reusable engineering workflows. Works with Ope
   primitives:
@@ -13184,7 +13184,7 @@ instances:
   - mcp-words
   - installer-words
   tree_truncated: false
-  pushed_at: '2026-12-14T15:04:00Z'
+  pushed_at: '2026-12-14T15:14:47Z'
   archived: false
 - id: disler/claude-code-hooks-multi-agent-observability
   class: A1-hook
@@ -14564,7 +14564,7 @@ instances:
   root: Extension
   confidence: 0.57
   runner_up: A1-skill-collection
-  stars: 46606
+  stars: 46607
   description: A one-of-a-kind resume builder that keeps your privacy in mind. Completely secure, customizable, portable, open-source and free
     forever. Try it out today!
   primitives:
@@ -14911,7 +14911,7 @@ instances:
   root: Extension
   confidence: 0.67
   runner_up: A1-skill
-  stars: 499161
+  stars: 499172
   description: 'Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries.   Discord:                  https://discord.gg/reatools'
   primitives:
     skill: 1
@@ -14934,7 +14934,7 @@ instances:
   - mcp-words
   - frontend-words
   tree_truncated: false
-  pushed_at: '2026-12-14T14:57:21Z'
+  pushed_at: '2026-12-14T15:12:08Z'
   archived: false
   plugins_listed: 1
 - id: mattpocock/skills
@@ -14942,7 +14942,7 @@ instances:
   root: Extension
   confidence: 0.63
   runner_up: A1-skill-collection
-  stars: 346944
+  stars: 346959
   description: Skills for Real Engineers. Straight from my .agents directory.
   primitives:
     skill: 40
@@ -14971,7 +14971,7 @@ instances:
   root: Extension
   confidence: 0.55
   runner_up: A4-framework
-  stars: 337683
+  stars: 337688
   description: An agentic skills framework & software development methodology that works.
   primitives:
     skill: 15
@@ -15005,7 +15005,7 @@ instances:
   root: Extension
   confidence: 0.63
   runner_up: A1-skill-collection
-  stars: 322755
+  stars: 322758
   description: The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude
     Code, Codex, Opencode, Cursor and beyond.
   primitives:
@@ -15052,7 +15052,7 @@ instances:
   root: Extension
   confidence: 0.67
   runner_up: A1-skill
-  stars: 241107
+  stars: 241114
   description: A single CLAUDE.md file to improve Claude Code behavior, derived from Andrej Karpathy's observations on LLM coding pitfalls.
   primitives:
     skill: 1
@@ -15080,7 +15080,7 @@ instances:
   root: Extension
   confidence: 0.63
   runner_up: A1-skill-collection
-  stars: 212941
+  stars: 212950
   description: Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.
   primitives:
     skill: 14
@@ -15099,7 +15099,7 @@ instances:
   - self-hosted-plugin
   - many-skills
   tree_truncated: false
-  pushed_at: '2026-12-14T14:57:40Z'
+  pushed_at: '2026-12-14T15:17:48Z'
   archived: false
   plugins_listed: 1
 - id: f/prompts.chat
@@ -15107,7 +15107,7 @@ instances:
   root: Extension
   confidence: 0.63
   runner_up: A1-skill-collection
-  stars: 180014
+  stars: 180017
   description: f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your
     organization with complete privacy.
   primitives:
@@ -15142,7 +15142,7 @@ instances:
   root: Extension
   confidence: 0.63
   runner_up: A1-skill-collection
-  stars: 163630
+  stars: 163636
   description: An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.
   primitives:
     skill: 6
@@ -15175,7 +15175,7 @@ instances:
   root: Extension
   confidence: 0.63
   runner_up: A1-subagent-pack
-  stars: 160842
+  stars: 160847
   description: 'Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude
     Code, Cursor, Codex, and Gemini CLI: local deterministic AST parsing, e'
   primitives:
@@ -15214,7 +15214,7 @@ instances:
   root: Extension
   confidence: 0.63
   runner_up: A1-skill-collection
-  stars: 143979
+  stars: 143981
   description: 'Ship agent-written code you can trust: review, QA, a destructive-command guard and PRs that carry their own evidence, for Claude
     Code and other coding agents.'
   primitives:
@@ -15242,7 +15242,7 @@ instances:
   - hook-files
   - many-kinds
   tree_truncated: false
-  pushed_at: '2026-12-14T15:03:29Z'
+  pushed_at: '2026-12-14T15:12:08Z'
   archived: false
   plugins_listed: 1
 - id: Leonxlnx/taste-skill
@@ -15317,7 +15317,7 @@ instances:
   root: Extension
   confidence: 0.63
   runner_up: A1-skill-collection
-  stars: 126419
+  stars: 126420
   description: The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before
     it ships.
   primitives:
@@ -15348,7 +15348,7 @@ instances:
   - hook-files
   - many-kinds
   tree_truncated: false
-  pushed_at: '2026-12-14T14:48:06Z'
+  pushed_at: '2026-12-14T15:11:42Z'
   archived: false
   plugins_listed: 1
 - id: addyosmani/agent-skills
@@ -15356,7 +15356,7 @@ instances:
   root: Extension
   confidence: 0.63
   runner_up: A1-skill-collection
-  stars: 124704
+  stars: 124710
   description: Production-grade engineering skills for AI coding agents.
   primitives:
     skill: 26
@@ -15388,7 +15388,7 @@ instances:
   root: Extension
   confidence: 0.63
   runner_up: A1-skill-collection
-  stars: 112210
+  stars: 112212
   description: The 1st Collaborative AI Design Agent Workspace. Local-first and open source. Create motion, prototypes, websites, apps, dashboards,
     presentations, images, and videos with your team and AI agents. Sha
   primitives:
@@ -15426,7 +15426,7 @@ instances:
   root: Extension
   confidence: 0.63
   runner_up: A1-skill-collection
-  stars: 96388
+  stars: 96389
   description: Graphs that teach > graphs that impress. Turn any code into an interactive knowledge graph you can explore, search, and ask questions
     about. Works with Claude Code, Codex, Cursor, Copilot, Gemini CLI,
   primitives:
@@ -15462,7 +15462,7 @@ instances:
   root: Extension
   confidence: 0.63
   runner_up: A1-skill-collection
-  stars: 88412
+  stars: 88415
   description: 'Open-source AI job search agent and job finder: scan job boards, score each job 1-5 against your CV before you apply, tailor an
     ATS-friendly resume and cover letter, get interview prep and an applicat'
   primitives:
@@ -15496,7 +15496,7 @@ instances:
   root: Extension
   confidence: 0.67
   runner_up: A1-skill
-  stars: 84354
+  stars: 84358
   description: 'The #1 agentic social search engine. AI agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN, Polymarket
     & 15+ sources.'
   primitives:
@@ -15531,7 +15531,7 @@ instances:
   root: Extension
   confidence: 0.67
   runner_up: A1-command-pack
-  stars: 82061
+  stars: 82064
   description: Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 54 diagram types. Self-contained
     HTML + SVG. No shadows. No Mermaid slop.
   primitives:
@@ -15567,7 +15567,7 @@ instances:
   root: Extension
   confidence: 0.67
   runner_up: A1-skill
-  stars: 80599
+  stars: 80608
   description: Agent skill that removes signs of AI-generated writing from text
   primitives:
     skill: 2
@@ -15595,7 +15595,7 @@ instances:
   root: Extension
   confidence: 0.67
   runner_up: A1-skill
-  stars: 70216
+  stars: 70218
   description: Anti-AI-slop design skill for Claude Code, Cursor, and Codex.
   primitives:
     skill: 1
@@ -15623,7 +15623,7 @@ instances:
   root: Extension
   confidence: 0.67
   runner_up: A1-hook
-  stars: 66445
+  stars: 66447
   description: A skill to stop your coding agent from burying the answer. ADHD-friendly output.
   primitives:
     skill: 1
@@ -15655,7 +15655,7 @@ instances:
   root: Extension
   confidence: 0.63
   runner_up: A1-skill-collection
-  stars: 66262
+  stars: 66263
   description: Marketing skills for Claude Code and AI agents. CRO, copywriting, SEO, analytics, and growth engineering.
   primitives:
     skill: 53
@@ -15686,7 +15686,7 @@ instances:
   root: Extension
   confidence: 0.63
   runner_up: A1-skill-collection
-  stars: 65296
+  stars: 65299
   description: Skills for Designers and Engineers.
   primitives:
     skill: 22
@@ -15714,7 +15714,7 @@ instances:
   root: Extension
   confidence: 0.63
   runner_up: A1-skill-collection
-  stars: 63613
+  stars: 63615
   description: Chrome DevTools for coding agents
   primitives:
     skill: 8
@@ -15779,7 +15779,7 @@ instances:
   root: Extension
   confidence: 0.63
   runner_up: A1-skill-collection
-  stars: 59413
+  stars: 59414
   description: 'Secure, fast, efficient, battle-tested at Alibaba''s scale. Hybrid architecture code review tool: deterministic pipelines + LLM
     Agent, precise line-level comments, built-in multi-language ruleset (NPE,'
   primitives:
@@ -15816,7 +15816,7 @@ instances:
   root: Extension
   confidence: 0.63
   runner_up: A1-skill-collection
-  stars: 58777
+  stars: 58779
   description: Teach your agent to use Obsidian and open formats including Markdown, Bases, JSON Canvas.
   primitives:
     skill: 7
@@ -15919,7 +15919,7 @@ instances:
   root: Extension
   confidence: 0.55
   runner_up: A1-hook
-  stars: 40007
+  stars: 40021
   description: Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer
     bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemin
   primitives:
@@ -15947,7 +15947,7 @@ instances:
   - observability-words
   - sandbox-words
   tree_truncated: false
-  pushed_at: '2026-12-14T14:59:55Z'
+  pushed_at: '2026-12-14T15:09:20Z'
   archived: false
   plugins_listed: 1
 - id: elementalsouls/Claude-BugHunter
@@ -15955,7 +15955,7 @@ instances:
   root: Extension
   confidence: 0.57
   runner_up: A1-command-pack
-  stars: 38309
+  stars: 38316
   description: A Claude Code skill bundle for bug hunting and external red-team work - 85 skills, 16 slash commands, 681 disclosed-report patterns
     curated across 24 core vulnerability classes, plus enterprise identi
   primitives:
@@ -16018,7 +16018,7 @@ instances:
   root: Extension
   confidence: 0.63
   runner_up: A1-skill-collection
-  stars: 37544
+  stars: 37545
   description: '817 structured cybersecurity skills for AI agents · Mapped to 6 frameworks: MITRE ATT&CK, NIST CSF 2.0, MITRE ATLAS, D3FEND, NIST
     AI RMF & MITRE F3 (Fight Fraud) · agentskills.io standard · Works with'
   primitives:
@@ -16055,7 +16055,7 @@ instances:
   root: Extension
   confidence: 0.63
   runner_up: A1-skill-collection
-  stars: 35923
+  stars: 35924
   description: Use Codex from Claude Code to review code or delegate tasks.
   primitives:
     skill: 3
@@ -16144,7 +16144,7 @@ instances:
   - many-kinds
   - memory-words
   tree_truncated: false
-  pushed_at: '2026-12-14T14:07:57Z'
+  pushed_at: '2026-12-14T15:10:01Z'
   archived: false
   plugins_listed: 1
 - id: GoogleChrome/modern-web-guidance
@@ -16152,7 +16152,7 @@ instances:
   root: Extension
   confidence: 0.67
   runner_up: A1-skill
-  stars: 30615
+  stars: 30616
   description: Keep your coding agent up to date with the latest web best practices
   primitives:
     skill: 2
@@ -16180,7 +16180,7 @@ instances:
   root: Extension
   confidence: 0.67
   runner_up: A1-skill
-  stars: 29656
+  stars: 29661
   description: 'A toolbox of film styles made in code for Claude Code: 99 ready to use, and your own. Each style is a style prompt plus a demo
     film made entirely in code by Claude Opus 5.5, with no video model. By Le'
   primitives:
@@ -16212,7 +16212,7 @@ instances:
   root: Extension
   confidence: 0.63
   runner_up: A1-subagent-pack
-  stars: 29636
+  stars: 29637
   description: Beads - A memory upgrade for your coding agent
   primitives:
     skill: 2
@@ -16349,7 +16349,7 @@ instances:
   root: Extension
   confidence: 0.63
   runner_up: A1-skill-collection
-  stars: 27864
+  stars: 27865
   description: The fastest browser for AI agents to run browser automation, built for sharing your logged-in browser state with your AI agents,
     like Codex or Claude Code, without disturbing you. Zero cost, zero conf
   primitives:
@@ -16381,7 +16381,7 @@ instances:
   root: Extension
   confidence: 0.63
   runner_up: A1-skill-collection
-  stars: 27116
+  stars: 27120
   description: Open-source plugin for designing and reviewing software with agents
   primitives:
     skill: 10
@@ -16448,7 +16448,7 @@ instances:
   root: Extension
   confidence: 0.67
   runner_up: A1-skill
-  stars: 26222
+  stars: 26223
   description: Open-source 3D architecture software for AECO, scan-to-BIM. Agent-friendly, browser-first, MCP, CLI.
   primitives:
     skill: 2
@@ -16509,7 +16509,7 @@ instances:
   root: Extension
   confidence: 0.63
   runner_up: A1-skill-collection
-  stars: 24150
+  stars: 24151
   description: AutoClip｜The open-source OpusClip alternative — local-first AI clipping & MCP server, zero subscriptions. 一个链接，一键出片。开源 AI 视频剪辑桌面工具，将播客、访谈、课程等长视频自动剪成短视频，生成字幕、封面和发布文案，适配抖音、小红书、TikTok、Reels
     与 YouTube Sho
   primitives:
@@ -16543,7 +16543,7 @@ instances:
   root: Extension
   confidence: 0.63
   runner_up: A1-skill-collection
-  stars: 23799
+  stars: 23800
   description: 数字生命卡兹克开源的 AI Skills 合集 | agent-cast（多模型协作）、leader、storage-analyzer、aihot、neat-freak、hv-analysis、khazix-writer — Claude Code, Codex
     & 40+ agents
   primitives:
@@ -16669,7 +16669,7 @@ instances:
   root: Extension
   confidence: 0.67
   runner_up: A1-skill
-  stars: 19038
+  stars: 19041
   description: 'Reverse-engineer any video, shot by shot: filmed, AI-generated or coded, and how to remake it. Breakdowns in the open VIDEO.md
     format. 逆向一切视频，逐个镜头看是拍的、AI 生成的还是代码做的，再告诉你怎么复刻；拆解结果按 VIDEO.md 格式输出。'
   primitives:
@@ -16732,7 +16732,7 @@ instances:
   root: Extension
   confidence: 0.63
   runner_up: A1-skill-collection
-  stars: 16672
+  stars: 16675
   description: Rewrite your app in Rust, piece by piece, checked against the original at every step. Works with TypeScript, JavaScript, Python,
     Go, Ruby, Java, C, PHP, C#, Kotlin, PowerShell and Swift.
   primitives:
@@ -16763,7 +16763,7 @@ instances:
   root: Extension
   confidence: 0.67
   runner_up: A1-skill
-  stars: 16642
+  stars: 16645
   description: 'Local video editor for coding agents: 41 FFmpeg tools with a machine-readable contract and an MCP server, for Claude Code, Cursor
     and Codex. Cut, captions, reframe, loudness, platform exports. No clou'
   primitives:
@@ -16927,7 +16927,7 @@ instances:
   root: Extension
   confidence: 0.63
   runner_up: A1-skill-collection
-  stars: 12204
+  stars: 12207
   description: 'Eleven free Claude skills that clone any app: reverse-engineer it, rebuild it, test it for bugs, then fix what its users hate.
     Free, MIT.'
   primitives:
@@ -16985,7 +16985,7 @@ instances:
   - frontend-words
   - observability-words
   tree_truncated: false
-  pushed_at: '2026-12-14T11:34:00Z'
+  pushed_at: '2026-12-14T15:14:52Z'
   archived: false
   plugins_listed: 1
 - id: Jakeschincariol/day-trader-skill
@@ -16993,7 +16993,7 @@ instances:
   root: Extension
   confidence: 0.63
   runner_up: A1-skill-collection
-  stars: 12067
+  stars: 12068
   description: '11 Claude skills for day trading: scan thousands of charts, track breaking news, time every entry and exit, and replay every outcome
     before you risk a dollar.'
   primitives:
@@ -17211,7 +17211,7 @@ instances:
   - mcp-words
   - frontend-words
   tree_truncated: false
-  pushed_at: '2026-12-14T15:09:37Z'
+  pushed_at: '2026-12-14T15:12:40Z'
   archived: false
   plugins_listed: 1
 - id: ykdojo/claude-code-tips
@@ -17256,7 +17256,7 @@ instances:
   root: Extension
   confidence: 0.63
   runner_up: A1-skill-collection
-  stars: 10180
+  stars: 10181
   description: 'Point Claude at any game. Skills, tools and the fal MCP that let Claude Code mod almost any PC game you own: recon, reverse engineering,
     fal-generated art/3D/audio, in-game testing, showcase videos.'
   primitives:
@@ -17356,7 +17356,7 @@ instances:
   root: Extension
   confidence: 0.63
   runner_up: A1-skill-collection
-  stars: 9468
+  stars: 9470
   description: AI agent skills for social media research. Outlier posts, comment mining, competitor teardowns, ad libraries & trends across TikTok,
     Instagram, YouTube, Reddit, X, LinkedIn & more. Powered by ScrapeCr
   primitives:
@@ -17552,7 +17552,7 @@ instances:
   root: Extension
   confidence: 0.67
   runner_up: A1-skill
-  stars: 8891
+  stars: 8892
   description: Claude Code skill to support Android app's reverse engineering
   primitives:
     skill: 1
@@ -17646,7 +17646,7 @@ instances:
   root: Extension
   confidence: 0.67
   runner_up: A1-skill
-  stars: 8232
+  stars: 8234
   description: See how your app actually fits together. An interactive, plain-English map of your codebase, drawn by Claude or Codex.
   primitives:
     skill: 1
@@ -17731,7 +17731,7 @@ instances:
   root: Extension
   confidence: 0.75
   runner_up: A1-mcp-server
-  stars: 7701
+  stars: 7702
   description: 94 specialist Blender skills for Cursor, Claude Code, Kiro & Codex -> MCP-powered production pipeline from blockout to engine export.
   primitives:
     mcp-server: 1
@@ -17761,7 +17761,7 @@ instances:
   root: Extension
   confidence: 0.63
   runner_up: A1-skill-collection
-  stars: 7551
+  stars: 7553
   description: 'Fix the 5% that''s slow. Give it the command that feels slow: it profiles the run, tries changes in a private copy and proves
     the time saved, with the diff and the memory cost. CLI, MCP server and plug'
   primitives:
@@ -17919,7 +17919,7 @@ instances:
   root: Extension
   confidence: 0.63
   runner_up: A1-skill-collection
-  stars: 7064
+  stars: 7063
   description: 'AI가 쓴 한글을 사람 글처럼 윤문하는 에이전트 스킬 (Claude Code · Codex CLI · Gemini CLI · GitHub Copilot CLI) — Korean AI-text humanizer: detects
     and rewrites translationese, mechanical parallelism, awkward AI vocabulary'
   primitives:
@@ -17985,7 +17985,7 @@ instances:
   root: Extension
   confidence: 0.63
   runner_up: A1-skill-collection
-  stars: 6970
+  stars: 6973
   description: 100x is a skill by a former Cursor engineer that turns prompts into formally verified, production-ready code
   primitives:
     skill: 27
@@ -18168,7 +18168,7 @@ instances:
   - hook-files
   - many-kinds
   tree_truncated: false
-  pushed_at: '2026-12-14T15:02:11Z'
+  pushed_at: '2026-12-14T15:11:58Z'
   archived: false
   plugins_listed: 1
 - id: Jakeschincariol/founder-skill
@@ -18279,7 +18279,7 @@ instances:
   root: Extension
   confidence: 0.67
   runner_up: A1-skill
-  stars: 6384
+  stars: 6385
   description: An agent skill for building premium, immersive, scroll-driven websites. Works with Codex, Claude Code, and other coding agents.
     Also available as a Claude Code plugin.
   primitives:
@@ -18447,7 +18447,7 @@ instances:
   root: Extension
   confidence: 0.63
   runner_up: A1-skill-collection
-  stars: 5919
+  stars: 5920
   description: 'Professional Blender 5.3 workflows as Agent Skills for Claude Code, Codex, Gemini CLI, Copilot and Cursor: modeling, UVs, PBR,
     baking, rigging, animation, export and QA.'
   primitives:
@@ -18561,7 +18561,7 @@ instances:
   root: Extension
   confidence: 0.67
   runner_up: A1-hook
-  stars: 5393
+  stars: 5394
   description: A real browser inside your terminal
   primitives:
     hook: 1
@@ -18779,7 +18779,7 @@ instances:
   root: Extension
   confidence: 0.63
   runner_up: A1-skill-collection
-  stars: 4505
+  stars: 4506
   description: 'Eleven free Claude skills that run a LinkedIn account: posts off 21 hook formulas, comments, replies, profile score, weekly plan,
     and a humanizer that strips the AI fingerprint and scores the draft be'
   primitives:
@@ -18896,7 +18896,7 @@ instances:
   root: Extension
   confidence: 0.55
   runner_up: A4-framework
-  stars: 3988
+  stars: 3989
   description: Framework for AI agents to build and maintain a digital brain through Obsidian wiki | Memory System for Agents
   primitives:
     skill: 42
@@ -18998,7 +18998,7 @@ instances:
   root: Extension
   confidence: 0.67
   runner_up: A1-skill
-  stars: 3879
+  stars: 3880
   description: Your app looks AI-generated. Vincent Van Gogh noticed. An agent skill that finds and fixes AI-looking UI and UX in mobile apps,
     web apps, and websites.
   primitives:
@@ -19061,7 +19061,7 @@ instances:
   root: Extension
   confidence: 0.63
   runner_up: A1-skill-collection
-  stars: 3675
+  stars: 3676
   description: Skills for teaching agents how to build on Cloudflare.
   primitives:
     skill: 25
@@ -19228,7 +19228,7 @@ instances:
   root: Extension
   confidence: 0.63
   runner_up: A1-skill-collection
-  stars: 3247
+  stars: 3248
   description: Official repo for spec & SDK of MCP Apps protocol - standard for UIs embedded AI chatbots, served by MCP servers
   primitives:
     skill: 4
@@ -19464,7 +19464,7 @@ instances:
   root: Extension
   confidence: 0.63
   runner_up: A1-skill-collection
-  stars: 2711
+  stars: 2712
   description: 'Sixteen Claude Code skills that make animations for reels, no footage needed: PS2, Sims, Roblox, Anthropic, Vox, low-poly, Minecraft,
     Kurzgesagt and more. Type a skill name and your idea.'
   primitives:
@@ -19718,7 +19718,7 @@ instances:
   root: Extension
   confidence: 0.63
   runner_up: A1-skill-collection
-  stars: 2540
+  stars: 2541
   description: '32 free AI SEO skills for Claude Code, Cursor, Codex & Antigravity: technical & on-page SEO, Google Search Console, GEO/AEO, Ahrefs,
     DataForSEO & backlinks.'
   primitives:
@@ -19816,7 +19816,7 @@ instances:
   root: Extension
   confidence: 0.55
   runner_up: A1-hook
-  stars: 2403
+  stars: 2404
   description: Automated TDD enforcement for Claude Code
   primitives:
     skill: 1
@@ -19946,7 +19946,7 @@ instances:
   root: Extension
   confidence: 0.63
   runner_up: A1-skill-collection
-  stars: 2244
+  stars: 2245
   description: 'gflow (gflow-cli) — Google Flow MCP server and CLI: Veo 3.1 and Omni video and Nano Banana images, text-to-video and image-to-video,
     from Claude Code, Claude Desktop, Cursor, VS Code, Codex or the ter'
   primitives:
@@ -20197,7 +20197,7 @@ instances:
   root: Extension
   confidence: 0.63
   runner_up: A1-skill-collection
-  stars: 2045
+  stars: 2044
   description: Official Microsoft Learn MCP Server and CLI tool – powering LLMs and AI agents with real-time, trusted Microsoft docs & code samples.
   primitives:
     skill: 4
@@ -21074,7 +21074,7 @@ instances:
   root: Extension
   confidence: 0.67
   runner_up: A1-skill
-  stars: 1374
+  stars: 1375
   description: Brief it like a partner. Get the deck in minutes. McKinsey-style decks with editable charts and a source for every number — built
     by an ex-McKinsey consultant. Not affiliated with McKinsey & Company.
   primitives:
@@ -22207,7 +22207,7 @@ instances:
   - many-skills
   - mcp-words
   tree_truncated: false
-  pushed_at: '2026-12-11T13:06:44Z'
+  pushed_at: '2026-12-14T15:07:53Z'
   archived: false
   plugins_listed: 1
 - id: CodeAbra/iai-personal-memory-engine
@@ -22529,7 +22529,7 @@ instances:
   root: Extension
   confidence: 0.67
   runner_up: A1-hook
-  stars: 811
+  stars: 812
   description: 'Claude Code plugin: see a codebase as nested boxes, and what changed'
   primitives:
     skill: 1
@@ -23353,7 +23353,7 @@ instances:
   root: Extension
   confidence: 0.63
   runner_up: A1-skill-collection
-  stars: 674
+  stars: 675
   description: 'humanizer-ru: редактура русского текста для AI-агентов. Убирает канцелярит и шаблонные обороты, сверяет смысл и факты. 67 признаков,
     21 жёсткий запрет, сканер, CLI, MCP и расширение Chrome. | Russian '
   primitives:
@@ -23555,7 +23555,7 @@ instances:
   - mcp-words
   - memory-words
   tree_truncated: false
-  pushed_at: '2026-12-14T14:49:03Z'
+  pushed_at: '2026-12-14T15:19:18Z'
   archived: false
   plugins_listed: 1
 - id: oss-invisible/playwright_mcp
@@ -26866,7 +26866,7 @@ instances:
   stars: 273
   description: ''
   primitives:
-    skill: 11
+    skill: 9
   facets:
     packaging: marketplace
     coupling: in-process
@@ -31698,6 +31698,36 @@ instances:
   pushed_at: '2026-12-12T16:03:52Z'
   archived: false
   plugins_listed: 1
+- id: microsoft/azure-sql-database-container
+  class: A2-plugin
+  root: Extension
+  confidence: 0.63
+  runner_up: A1-skill-collection
+  stars: 38
+  description: This is the Azure SQL Database container image repository
+  primitives:
+    skill: 17
+    skill-script: 1
+  facets:
+    packaging: marketplace
+    coupling: in-process
+    execution_risk: 1
+    authority: organization
+    curation: n/a
+    portability: claude-code-only
+    function:
+    - data
+    domain:
+    - database
+    script: latin
+  signals:
+  - self-hosted-plugin
+  - many-skills
+  - sandbox-words
+  tree_truncated: false
+  pushed_at: '2026-11-17T21:37:18Z'
+  archived: false
+  plugins_listed: 1
 - id: SAP/mdk-mcp-server
   class: A2-plugin
   root: Extension
@@ -31760,36 +31790,6 @@ instances:
   - many-kinds
   tree_truncated: false
   pushed_at: '2026-12-10T05:32:52Z'
-  archived: false
-  plugins_listed: 1
-- id: microsoft/azure-sql-database-container
-  class: A2-plugin
-  root: Extension
-  confidence: 0.63
-  runner_up: A1-skill-collection
-  stars: 37
-  description: This is the Azure SQL Database container image repository
-  primitives:
-    skill: 17
-    skill-script: 1
-  facets:
-    packaging: marketplace
-    coupling: in-process
-    execution_risk: 1
-    authority: organization
-    curation: n/a
-    portability: claude-code-only
-    function:
-    - data
-    domain:
-    - database
-    script: latin
-  signals:
-  - self-hosted-plugin
-  - many-skills
-  - sandbox-words
-  tree_truncated: false
-  pushed_at: '2026-11-17T21:37:18Z'
   archived: false
   plugins_listed: 1
 - id: crowdsecurity/crowdsec-skill
@@ -32043,7 +32043,7 @@ instances:
   - self-hosted-plugin
   - many-skills
   tree_truncated: false
-  pushed_at: '2026-12-14T10:06:59Z'
+  pushed_at: '2026-12-14T15:24:49Z'
   archived: false
   plugins_listed: 1
 - id: GoogleCloudPlatform/firestore-native-plugin
@@ -32320,7 +32320,7 @@ instances:
   - many-skills
   - many-kinds
   tree_truncated: false
-  pushed_at: '2026-11-21T01:49:49Z'
+  pushed_at: '2026-12-14T15:21:21Z'
   archived: false
   plugins_listed: 1
 - id: GoogleCloudPlatform/spanner-plugin
@@ -32436,7 +32436,7 @@ instances:
   - self-hosted-plugin
   - many-skills
   tree_truncated: false
-  pushed_at: '2026-12-14T13:57:21Z'
+  pushed_at: '2026-12-14T15:20:43Z'
   archived: false
   plugins_listed: 1
 - id: GoogleCloudPlatform/cloud-sql-mysql-plugin
@@ -33536,7 +33536,7 @@ instances:
   - hook-files
   - many-kinds
   tree_truncated: false
-  pushed_at: '2026-12-14T14:07:09Z'
+  pushed_at: '2026-12-14T15:16:31Z'
   archived: false
   plugins_listed: 1
 - id: intuit/quickbooks-claude-plugin
@@ -34558,7 +34558,7 @@ instances:
   root: Extension
   confidence: 0.63
   runner_up: A1-skill-collection
-  stars: 207959
+  stars: 207960
   description: Public repository for Agent Skills
   primitives:
     skill: 20
@@ -34622,7 +34622,7 @@ instances:
   root: Extension
   confidence: 0.63
   runner_up: A1-skill-collection
-  stars: 122881
+  stars: 122882
   description: Persistent Context Across Sessions for Every Agent –  Captures everything your agent does during sessions, compresses it with AI,
     and injects relevant context back into future sessions. Works with Cla
   primitives:
@@ -34660,7 +34660,7 @@ instances:
   root: Extension
   confidence: 0.63
   runner_up: A1-skill-collection
-  stars: 107382
+  stars: 107383
   description: π RuView turns commodity WiFi signals into real-time spatial intelligence, vital sign monitoring, and presence detection — all
     without a single pixel of video.
   primitives:
@@ -34708,7 +34708,7 @@ instances:
   root: Extension
   confidence: 0.63
   runner_up: A1-skill-collection
-  stars: 103116
+  stars: 103162
   description: 'Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio
     app. Write HTML, render MP4. By HeyGen.'
   primitives:
@@ -34732,7 +34732,7 @@ instances:
   - many-skills
   - mcp-words
   tree_truncated: false
-  pushed_at: '2026-12-14T15:02:53Z'
+  pushed_at: '2026-12-14T15:17:56Z'
   archived: false
   plugins_listed: 2
 - id: ruvnet/ruflo
@@ -34740,7 +34740,7 @@ instances:
   root: Extension
   confidence: 0.55
   runner_up: A4-framework
-  stars: 84302
+  stars: 84303
   description: 🌊 The original agent harness. Deploy intelligent multi-player swarms, coordinate autonomous workflows, and build conversational
     AI systems. Features adaptive memory, self-learning intelligence, federa
   primitives:
@@ -34819,7 +34819,7 @@ instances:
   - mcp-words
   - router-words
   tree_truncated: false
-  pushed_at: '2026-12-14T15:03:50Z'
+  pushed_at: '2026-12-14T15:18:13Z'
   archived: false
   plugins_listed: 3
 - id: sickn33/agentic-awesome-skills
@@ -34866,7 +34866,7 @@ instances:
   root: Extension
   confidence: 0.63
   runner_up: A1-skill-collection
-  stars: 49860
+  stars: 49861
   description: Official, Anthropic-managed directory of high quality Claude Code Plugins.
   primitives:
     skill: 62
@@ -35212,7 +35212,7 @@ instances:
   root: Extension
   confidence: 0.63
   runner_up: A1-skill-collection
-  stars: 31270
+  stars: 31271
   description: 410 Claude Code skills & agent skills & plugins (120+ Agents, custom commands, 410+ skills, customizable references, scripts)for
     Claude Code, Codex, Gemini CLI, Cursor, and 8 more coding agents — engi
   primitives:
@@ -35316,7 +35316,7 @@ instances:
   root: Extension
   confidence: 0.63
   runner_up: A1-skill-collection
-  stars: 27243
+  stars: 27247
   description: AI search engine and MCP server for bots and agents. One Rust binary indexes code, docs, logs, JSONL/CSV and PDFs for BM25 full-text,
     vector and hybrid search, code search without grep, agent memory a
   primitives:
@@ -35353,7 +35353,7 @@ instances:
   root: Extension
   confidence: 0.57
   runner_up: C1-awesome-list
-  stars: 15251
+  stars: 15254
   description: 'Make games with your AI coding agent: 79 game-dev skills and a router for Godot, Unity, Unreal, Roblox, three.js, Phaser and 6
     more engines. Checked on the real engines.'
   primitives:
@@ -35386,7 +35386,7 @@ instances:
   root: Extension
   confidence: 0.63
   runner_up: A1-skill-collection
-  stars: 15228
+  stars: 15230
   description: 'Comprehensive open-source library of AI research and engineering skills for any AI model. Package the skills and your claude code/codex/gemini
     agent will be an AI research agent with full horsepower. '
   primitives:
@@ -35526,7 +35526,7 @@ instances:
   root: Extension
   confidence: 0.55
   runner_up: A4-framework
-  stars: 8366
+  stars: 8367
   description: Product Management skills framework built on battle-tested methods for Claude Code, Cowork, Codex, and AI agents.
   primitives:
     skill: 235
@@ -36157,7 +36157,7 @@ instances:
   root: Extension
   confidence: 0.67
   runner_up: A1-hook
-  stars: 3600
+  stars: 3612
   description: Open-source, AI-native screen recorder. Record your screen and talk; AI agents like Claude Code, Codex and Cursor get the transcript,
     key moments and screenshots.
   primitives:
@@ -36730,7 +36730,7 @@ instances:
   root: Extension
   confidence: 0.63
   runner_up: A1-skill-collection
-  stars: 1619
+  stars: 1621
   description: Salesforce's curated collection of agent skills for building applications. Optimized for Agentforce Vibes, compatible with all
     AI tools.
   primitives:
@@ -36793,7 +36793,7 @@ instances:
   - many-kinds
   - framework-words
   tree_truncated: false
-  pushed_at: '2026-12-14T14:43:47Z'
+  pushed_at: '2026-12-14T15:16:51Z'
   archived: false
   plugins_listed: 72
 - id: brycewang-stanford/Awesome-Journal-Skills
@@ -36946,7 +36946,7 @@ instances:
   root: Extension
   confidence: 0.67
   runner_up: A1-skill
-  stars: 1352
+  stars: 1353
   description: 'Free Claude skill for websites that move when you scroll: scroll films, layered parallax, self-drawing paths. Built from the real
     source of Scrolltide builds and checked at scroll checkpoints on deskt'
   primitives:
@@ -37073,7 +37073,7 @@ instances:
   root: Extension
   confidence: 0.63
   runner_up: A1-skill-collection
-  stars: 1229
+  stars: 1230
   description: Artifacts for coding agents, made to decide with you. Your agent draws artboards, design docs, whiteboards, decks, and verify reports;
     you pick, comment, and pass right on the page.
   primitives:
@@ -38468,6 +38468,37 @@ instances:
   pushed_at: '2026-11-27T22:58:59Z'
   archived: false
   plugins_listed: 14
+- id: clipy-recorder/claude-code-screen-recorder
+  class: A3-marketplace
+  root: Extension
+  confidence: 0.71
+  runner_up: B3-memory
+  stars: 384
+  description: 'Screen recorder for Claude Code: show Claude your screen and talk it through. One-command setup for a Record button, /record and
+    /watch. Open source, powered by Clipy.'
+  primitives:
+    memory: 1
+  facets:
+    packaging: marketplace
+    coupling: in-process
+    execution_risk: 0
+    authority: organization
+    curation: n/a
+    portability: claude-code-only
+    function: []
+    domain:
+    - development
+    script: latin
+  signals:
+  - marketplace-manifest
+  - skill-words
+  - memory-words
+  tree_truncated: false
+  pushed_at: '2026-12-06T09:40:30Z'
+  archived: false
+  plugins_listed: 3
+  lists:
+  - clipy-recorder/clipy
 - id: Ibrahim-3d/orchestrator-supaconductor
   class: A3-marketplace
   root: Extension
@@ -38508,37 +38539,6 @@ instances:
   plugins_listed: 2
   lists:
   - Ibrahim-3d/nano-banana-claude-plugin
-- id: clipy-recorder/claude-code-screen-recorder
-  class: A3-marketplace
-  root: Extension
-  confidence: 0.71
-  runner_up: B3-memory
-  stars: 380
-  description: 'Screen recorder for Claude Code: show Claude your screen and talk it through. One-command setup for a Record button, /record and
-    /watch. Open source, powered by Clipy.'
-  primitives:
-    memory: 1
-  facets:
-    packaging: marketplace
-    coupling: in-process
-    execution_risk: 0
-    authority: organization
-    curation: n/a
-    portability: claude-code-only
-    function: []
-    domain:
-    - development
-    script: latin
-  signals:
-  - marketplace-manifest
-  - skill-words
-  - memory-words
-  tree_truncated: false
-  pushed_at: '2026-12-06T09:40:30Z'
-  archived: false
-  plugins_listed: 3
-  lists:
-  - clipy-recorder/clipy
 - id: hellosverre/claude-skins
   class: A3-marketplace
   root: Extension
@@ -38783,7 +38783,7 @@ instances:
   - memory-words
   - orchestrator-words
   tree_truncated: false
-  pushed_at: '2026-12-14T15:04:59Z'
+  pushed_at: '2026-12-14T15:19:22Z'
   archived: false
   plugins_listed: 2
 - id: yonatangross/orchestkit
@@ -38830,7 +38830,7 @@ instances:
   - orchestrator-words
   - installer-words
   tree_truncated: false
-  pushed_at: '2026-12-14T14:58:02Z'
+  pushed_at: '2026-12-14T15:07:10Z'
   archived: false
   plugins_listed: 5
 - id: jessepwj/CCteam-creator
@@ -40269,7 +40269,7 @@ instances:
   - marketplace-manifest
   - many-skills
   tree_truncated: false
-  pushed_at: '2026-12-14T14:34:28Z'
+  pushed_at: '2026-12-14T15:14:48Z'
   archived: false
   plugins_listed: 2
 - id: amplitude/mcp-marketplace
@@ -40557,7 +40557,7 @@ instances:
   - mcp-words
   - many-kinds
   tree_truncated: false
-  pushed_at: '2026-12-14T14:52:12Z'
+  pushed_at: '2026-12-14T15:17:19Z'
   archived: false
   plugins_listed: 3
 - id: preset-io/agent-skills
@@ -40733,7 +40733,7 @@ instances:
   root: Extension
   confidence: 0.59
   runner_up: A1-skill-collection
-  stars: 75929
+  stars: 75931
   description: 'The job search that runs on your machine. AI job application framework built on Claude Code: evaluate postings, tailor CVs, write
     cover letters, prep interviews. Fork it and own it.'
   primitives:
@@ -40796,7 +40796,7 @@ instances:
   root: Extension
   confidence: 0.59
   runner_up: A1-skill-collection
-  stars: 33168
+  stars: 33169
   description: Local-first code intelligence graph for MCP and CLI. Builds a persistent map of your codebase so AI coding tools read only what
     matters, with benchmarked context reductions on reviews and large-repo w
   primitives:
@@ -40867,7 +40867,7 @@ instances:
   root: Extension
   confidence: 0.59
   runner_up: A1-skill-collection
-  stars: 19881
+  stars: 19883
   description: The open-source Claude Motion & CapCut alternative. Turn a reference video into editable motion graphics with your brand kit. Export
     MP4s for YouTube, YouTube Shorts, Instagram Reels, and TikTok. A fu
   primitives:
@@ -40901,7 +40901,7 @@ instances:
   root: Extension
   confidence: 0.59
   runner_up: A1-skill-collection
-  stars: 10449
+  stars: 10450
   description: 收录最全、更新最快的技能Skills商店：精选原创技能包（涵盖文档处理、内容创作、编程开发、机器学习、自动化工作流），全部打包好可直接安装使用！同时自动抓取GitHub上万个Skills项目，按分类、更新时间、Star数量整理。The most comprehensive
     and frequently updated AI Agent skill library, featuring curate
   primitives:
@@ -41008,7 +41008,7 @@ instances:
   - framework-words
   - orchestrator-words
   tree_truncated: false
-  pushed_at: '2026-12-14T13:46:47Z'
+  pushed_at: '2026-12-14T15:12:59Z'
   archived: false
 - id: drona23/claude-token-efficient
   class: A4-framework
@@ -41150,7 +41150,7 @@ instances:
   - orchestrator-words
   - bridge-words
   tree_truncated: false
-  pushed_at: '2026-12-14T14:23:57Z'
+  pushed_at: '2026-12-14T15:17:00Z'
   archived: false
 - id: tanbiralam/claude-code
   class: A4-framework
@@ -41372,7 +41372,7 @@ instances:
   - framework-words
   - orchestrator-words
   tree_truncated: false
-  pushed_at: '2026-12-14T13:06:48Z'
+  pushed_at: '2026-12-14T15:11:12Z'
   archived: false
 - id: withkynam/vibecode-pro-max-kit
   class: A4-framework
@@ -41870,7 +41870,7 @@ instances:
   root: Harness
   confidence: 0.54
   runner_up: B5-frontend
-  stars: 161190
+  stars: 161191
   description: 'A cross-platform desktop All-in-One assistant for Claude Code, Codex, OpenCode,DeepSeek Harness and more. Only official website:
     ccswitch.io'
   primitives: {}
@@ -42448,7 +42448,7 @@ instances:
   root: Harness
   confidence: 0.54
   runner_up: C2-auto-index
-  stars: 768
+  stars: 769
   description: AI 中转 · API 中转 · GPT 中转 · 大模型 API 排行 · 中转站排行榜 · AI中转站排行榜 · 最好用的AI中转站 · 国内AI中转站排行榜 · 全网最全AI中转站 · AI中转站推荐 · 真实AI中转站 · AI中转站 · AI中转站攻略
     · 满血AI中转站 · 国内用户使用GPT · 国内AI中转站 · OpenAI API Proxy 排行 · Claude API 中
   primitives: {}
@@ -42795,7 +42795,7 @@ instances:
   signals:
   - router-words
   tree_truncated: false
-  pushed_at: '2026-12-14T15:05:04Z'
+  pushed_at: '2026-12-14T15:15:04Z'
   archived: false
 - id: wataru-maeda/react-native-boilerplate
   class: B1-router
@@ -42972,7 +42972,7 @@ instances:
   root: Harness
   confidence: 1.0
   runner_up: null
-  stars: 462
+  stars: 464
   description: AI API gateway ranking · OpenAI API reseller · Claude API relay · cheapest OpenAI API gateway · Claude API discount · AI API proxy
     ranking · GPT API gateway worldwide · Codex API gateway · Claude Code
   primitives: {}
@@ -44798,7 +44798,7 @@ instances:
   root: Harness
   confidence: 0.58
   runner_up: B6-observability
-  stars: 8835
+  stars: 8836
   description: Real-time Claude Code usage monitor with predictions and warnings
   primitives: {}
   facets:
@@ -44994,7 +44994,7 @@ instances:
   - frontend-words
   - observability-words
   tree_truncated: false
-  pushed_at: '2026-12-14T15:02:47Z'
+  pushed_at: '2026-12-14T15:11:42Z'
   archived: false
 - id: gadievron/raptor
   class: B2-usage
@@ -45500,7 +45500,7 @@ instances:
   root: Harness
   confidence: 0.54
   runner_up: A1-skill
-  stars: 620
+  stars: 621
   description: 'Claude Code–style dynamic workflows for Pi: code-mode subagents with real model routing, journaled resume, git-worktree isolation,
     cost accounting, an interactive /workflows TUI, an /ultracode standin'
   primitives:
@@ -45566,7 +45566,7 @@ instances:
   - frontend-words
   - observability-words
   tree_truncated: false
-  pushed_at: '2026-12-14T14:41:28Z'
+  pushed_at: '2026-12-14T15:14:26Z'
   archived: false
 - id: Nanako0129/syrtis
   class: B2-usage
@@ -46884,7 +46884,7 @@ instances:
   - memory-words
   - orchestrator-words
   tree_truncated: false
-  pushed_at: '2026-12-14T14:54:32Z'
+  pushed_at: '2026-12-14T15:09:55Z'
   archived: false
 - id: coleam00/claude-memory-compiler
   class: B3-memory
@@ -47345,7 +47345,7 @@ instances:
   root: Harness
   confidence: 1.0
   runner_up: null
-  stars: 5552
+  stars: 5551
   description: Orchestration layer for coding agents (Claude Code, Codex)
   primitives:
     memory: 1
@@ -47772,7 +47772,7 @@ instances:
   signals:
   - orchestrator-words
   tree_truncated: false
-  pushed_at: '2026-12-14T15:04:11Z'
+  pushed_at: '2026-12-14T15:06:42Z'
   archived: false
 - id: VolientDuans/looplia
   class: B4-orchestrator
@@ -48125,7 +48125,7 @@ instances:
   root: Harness
   confidence: 0.6
   runner_up: A1-mcp-server
-  stars: 32230
+  stars: 32231
   description: A powerful MCP toolkit for coding, providing semantic retrieval and editing capabilities  - the IDE for your agent
   primitives:
     memory: 1
@@ -48265,7 +48265,7 @@ instances:
   root: Harness
   confidence: 0.5
   runner_up: C4-template
-  stars: 16586
+  stars: 16587
   description: 'A 100% free modern JS SaaS boilerplate (React, NodeJS, Prisma). Full-featured: Auth (email, google, github, slack, MS), Email
     sending, Background jobs, Landing page, Payments (Stripe, Polar.sh), Shadc'
   primitives:
@@ -48315,7 +48315,7 @@ instances:
   signals:
   - frontend-words
   tree_truncated: false
-  pushed_at: '2026-12-14T13:04:44Z'
+  pushed_at: '2026-12-14T15:11:42Z'
   archived: false
 - id: siteboon/claudecodeui
   class: B5-frontend
@@ -48461,7 +48461,7 @@ instances:
   root: Harness
   confidence: 1.0
   runner_up: null
-  stars: 4625
+  stars: 4626
   description: 基于 DeepSeek Harness 插件机制构建的远程访问方案，通过低延迟、端到端加密的 P2P 网络，支持使用 PC、移动端 和 Web 随时访问本地设备上的DSH 、CodeX、Cursor、Claude Code等工作区。 (Built on
     DeepSeek Harness plugins, this low-latency, end-to-end encrypted P2P solu
   primitives: {}
@@ -48744,7 +48744,7 @@ instances:
   - frontend-words
   - template-words
   tree_truncated: false
-  pushed_at: '2026-12-14T15:04:38Z'
+  pushed_at: '2026-12-14T15:19:11Z'
   archived: false
 - id: agentverse-os/AgentVerse-OS
   class: B5-frontend
@@ -48882,14 +48882,14 @@ instances:
   - mcp-words
   - frontend-words
   tree_truncated: false
-  pushed_at: '2026-12-14T14:56:53Z'
+  pushed_at: '2026-12-14T15:18:15Z'
   archived: false
 - id: techjarves/Mobile-Harness
   class: B5-frontend
   root: Harness
   confidence: 1.0
   runner_up: null
-  stars: 1093
+  stars: 1094
   description: 'Claude Code on Android:  AI-powered mobile coding IDE for Android — chat with a coding agent, run Linux commands, edit files,
     review diffs, and preview web apps directly from your phone. No root requi'
   primitives: {}
@@ -49586,7 +49586,7 @@ instances:
   signals:
   - frontend-words
   tree_truncated: false
-  pushed_at: '2026-12-14T15:01:16Z'
+  pushed_at: '2026-12-14T15:14:22Z'
   archived: false
 - id: bagidea/bagidea-office
   class: B5-frontend
@@ -49737,6 +49737,34 @@ instances:
   - sandbox-words
   tree_truncated: false
   pushed_at: '2026-08-01T03:45:23Z'
+  archived: false
+- id: leaningtech/browsercode
+  class: B5-frontend
+  root: Harness
+  confidence: 0.5
+  runner_up: B9-sandbox
+  stars: 185
+  description: BrowserCode runs AI coding agents in the browser via WASM. BYOK to run AI coding CLIs like Claude Code, Codex and Pi in-browser.
+    Clone, run and edit any GitHub repo in the browser with the BrowserCode
+  primitives:
+    memory: 1
+  facets:
+    packaging: package
+    coupling: wraps-process
+    execution_risk: 0
+    authority: organization
+    curation: n/a
+    portability: multi-agent
+    function:
+    - ui
+    domain:
+    - development
+    script: latin
+  signals:
+  - frontend-words
+  - sandbox-words
+  tree_truncated: false
+  pushed_at: '2026-12-14T13:18:00Z'
   archived: false
 - id: OpenCognit/OpenCognit
   class: B5-frontend
@@ -50045,7 +50073,7 @@ instances:
   - orchestrator-words
   - frontend-words
   tree_truncated: false
-  pushed_at: '2026-12-14T13:35:46Z'
+  pushed_at: '2026-12-14T15:06:49Z'
   archived: false
 - id: touwaeriol/claude-code-plus
   class: B5-frontend
@@ -50278,7 +50306,7 @@ instances:
   root: Harness
   confidence: 1.0
   runner_up: null
-  stars: 60663
+  stars: 60664
   description: Wrap Antigravity, ChatGPT Codex, Claude Code, Grok Build, Muse Code, Devin as an OpenAI/Gemini/Claude/Codex compatible API service,
     allowing you to enjoy the free Gemini Series, GPT Series, Grok Serie
   primitives:
@@ -50438,7 +50466,7 @@ instances:
   - bridge-words
   - sdk-words
   tree_truncated: false
-  pushed_at: '2026-12-14T15:06:40Z'
+  pushed_at: '2026-12-14T15:19:04Z'
   archived: false
 - id: deepcoldy/botmux
   class: B7-bridge
@@ -50465,7 +50493,7 @@ instances:
   signals:
   - bridge-words
   tree_truncated: false
-  pushed_at: '2026-12-14T15:03:13Z'
+  pushed_at: '2026-12-14T15:18:07Z'
   archived: false
 - id: hanxiao/claudecode-telegram
   class: B7-bridge
@@ -51093,7 +51121,7 @@ instances:
   root: Harness
   confidence: 0.6
   runner_up: A1-mcp-server
-  stars: 386
+  stars: 387
   description: Turn Gemini Web into a local Coding Agent or a 0-token-wait subagent for Claude Code, Cursor & Antigravity — Zero plugins, 100%
     official MCP, single Rust binary, any language, sandboxed patch & rollba
   primitives: {}
@@ -51141,7 +51169,7 @@ instances:
   - mcp-words
   - sandbox-words
   tree_truncated: false
-  pushed_at: '2026-12-14T11:40:21Z'
+  pushed_at: '2026-12-14T15:17:37Z'
   archived: false
 - id: elusznik/mcp-server-code-execution-mode
   class: B9-sandbox
@@ -51250,32 +51278,6 @@ instances:
   - sandbox-words
   tree_truncated: false
   pushed_at: '2026-10-28T19:36:13Z'
-  archived: false
-- id: leaningtech/browsercode
-  class: B9-sandbox
-  root: Harness
-  confidence: 1.0
-  runner_up: null
-  stars: 185
-  description: BrowserCode runs AI coding agents in the browser via WASM. BYOK to run AI coding CLIs like Claude Code, Codex and Pi in-browser.
-    Clone, run and edit any GitHub repo.
-  primitives:
-    memory: 1
-  facets:
-    packaging: package
-    coupling: wraps-process
-    execution_risk: 0
-    authority: organization
-    curation: n/a
-    portability: multi-agent
-    function: []
-    domain:
-    - development
-    script: latin
-  signals:
-  - sandbox-words
-  tree_truncated: false
-  pushed_at: '2026-12-14T13:18:00Z'
   archived: false
 - id: langgenius/mosoo
   class: B9-sandbox
@@ -51389,7 +51391,7 @@ instances:
   root: Harness
   confidence: 0.6
   runner_up: A1-mcp-server
-  stars: 119
+  stars: 120
   description: A group chat where your team and AI agents work together. Real CLI agents (Hermes, OpenClaw, Claude Code and more) in their own
     sandboxes. Self-hosted, AGPL-3.0.
   primitives: {}
@@ -51496,7 +51498,7 @@ instances:
   root: Knowledge
   confidence: 0.56
   runner_up: C2-auto-index
-  stars: 81629
+  stars: 81628
   description: A curated list of awesome Claude Skills, resources, and tools for customizing Claude AI workflows
   primitives:
     skill: 864
@@ -51556,7 +51558,7 @@ instances:
   - awesome-name
   - curated-words
   tree_truncated: false
-  pushed_at: '2026-12-14T12:11:26Z'
+  pushed_at: '2026-12-14T15:07:54Z'
   archived: false
 - id: VoltAgent/awesome-openclaw-skills
   class: C1-awesome-list
@@ -51590,7 +51592,7 @@ instances:
   root: Knowledge
   confidence: 0.56
   runner_up: A1-skill-collection
-  stars: 42116
+  stars: 42115
   description: Community-contributed instructions, agents, skills, and configurations to help you make the most of GitHub Copilot.
   primitives:
     skill: 490
@@ -51621,7 +51623,7 @@ instances:
   root: Knowledge
   confidence: 0.62
   runner_up: A1-skill-collection
-  stars: 38086
+  stars: 38087
   description: 'Claude Code skills: a curated collection of 1000+ agent skills from official dev teams and the community, compatible with Claude
     Code, Codex, Gemini CLI, Cursor, and more.'
   primitives: {}
@@ -51648,7 +51650,7 @@ instances:
   root: Knowledge
   confidence: 1.0
   runner_up: null
-  stars: 17807
+  stars: 17809
   description: A growing collection of viral videos made with Claude Opus 5.5 and the prompts behind them. Watch each original next to a live
     remake on Skillry. Updated regularly.
   primitives: {}
@@ -51813,7 +51815,7 @@ instances:
   root: Knowledge
   confidence: 0.56
   runner_up: B1-router
-  stars: 6741
+  stars: 6742
   description: 134+ free LLM APIs & AI API keys from 40+ providers. Google Gemini, NVIDIA NIM, Groq, OpenRouter & more. One-click setup for Claude
     Code, Cursor and Codex.
   primitives: {}
@@ -51945,7 +51947,7 @@ instances:
   root: Knowledge
   confidence: 0.7
   runner_up: A1-command-pack
-  stars: 4550
+  stars: 4552
   description: Curated list of awesome Claude trading resources.
   primitives:
     command: 5
@@ -52175,7 +52177,7 @@ instances:
   root: Knowledge
   confidence: 0.54
   runner_up: A3-marketplace
-  stars: 2024
+  stars: 2025
   description: A curated list of Plugins that let you extend Claude Code with custom commands, agents, hooks, and MCP servers through the plugin
     system.
   primitives:
@@ -52354,7 +52356,7 @@ instances:
   root: Knowledge
   confidence: 0.69
   runner_up: A1-mcp-server
-  stars: 1266
+  stars: 1267
   description: 'Awesome REA (Reverse Engineer Anything): curated AI reverse engineering cases. What AI agents (REA, Craft Anything, Claude Code,
     Codex) reverse-engineered and rebuilt, open-source alternatives by app,'
   primitives: {}
@@ -52982,7 +52984,7 @@ instances:
   root: Knowledge
   confidence: 0.78
   runner_up: A1-mcp-server
-  stars: 526
+  stars: 528
   description: A curated list of MCP (Model Context Protocol) servers, tools, frameworks, and resources
   primitives:
     memory: 1
@@ -55972,7 +55974,7 @@ instances:
   root: Platform
   confidence: 0.7
   runner_up: A1-command-pack
-  stars: 8791
+  stars: 8792
   description: ''
   primitives:
     skill: 1
@@ -56058,7 +56060,7 @@ instances:
   root: unclassified
   confidence: 0.0
   runner_up: null
-  stars: 64750
+  stars: 64755
   description: Debloat any Android or Google TV over Wi-Fi and get an Apple TV-style home.
   primitives:
     memory: 1
@@ -56082,7 +56084,7 @@ instances:
   root: unclassified
   confidence: 0.0
   runner_up: null
-  stars: 14924
+  stars: 14925
   description: A theoretical reconstruction of the Claude Mythos architecture, built from first principles using the available research literature.
   primitives: {}
   facets:
