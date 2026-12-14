@@ -1,0 +1,39 @@
+# CCO discovery sources: where `cco refresh` looks for candidate repos.
+# Search API budget: 30 req/min with a token. Each topic or query costs ceil(max_per_seed / 100) calls.
+version: 0.1.0
+min_stars: 100           # repos found by search below this are skipped (marketplace-listed repos are kept)
+max_per_seed: 100
+relevance_regex: "claude|anthropic|agent.?skills?|\\bskill\\b|mcp"
+topics: [claude-code, claude-code-plugin, claude-code-plugins, claude-code-marketplace, claude-skills, claude-code-skills,
+  agent-skills, claude-code-hooks, claude-code-subagents, claude-code-agents, claude-code-commands, claude-code-statusline, claude-code-mcp]
+queries:
+  - claude code plugin
+  - claude code marketplace
+  - claude code skills
+  - claude code hooks
+  - claude code subagents
+  - claude code statusline
+  - claude code commands
+  - claude code workflow
+  - claude code router
+  - claude code proxy
+  - claude code usage
+  - claude code memory
+  - claude code session
+  - claude code gui
+  - claude code telegram
+  - claude code orchestrator
+  - claude code sandbox
+  - claude code mcp
+  - claude code guide
+  - claude code template
+  - awesome claude
+# Repos always included (known anchors).
+seeds: [anthropics/claude-code, anthropics/claude-plugins-official, anthropics/claude-agent-sdk-python, anthropics/claude-agent-sdk-typescript,
+  anthropics/skills, musistudio/claude-code-router, ccusage/ccusage, thedotmack/claude-mem, steipete/claude-code-mcp,
+  agentclientprotocol/claude-agent-acp, hesreallyhim/awesome-claude-code]
+# Marketplaces whose listed plugin repos are added as candidates (even below min_stars).
+follow_marketplaces: [anthropics/claude-plugins-official]
+# Also read the manifest of every discovered marketplace to record `lists` edges (no new candidates).
+record_marketplace_edges: true
+exclude: []

@@ -1,0 +1,19 @@
+# Secrets
+.env
+*.key
+secrets/
+
+# Symlink/junction dữ liệu sang DATA_ROOT
+/data
+
+# Misc
+__pycache__/
+.venv/
+node_modules/
+dist/
+*.log
+.DS_Store
+.claude/settings.local.json
+.cache/
+.pytest_cache/
+.ruff_cache/

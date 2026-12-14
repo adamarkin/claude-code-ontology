@@ -1,0 +1,36 @@
+# Local hooks: they call the tools installed on this PC (no network fetch).
+# Run by hand: pre-commit run --all-files   ·   enable on commit: pre-commit install
+# Needs on PATH: gitleaks, shellcheck, shfmt, ruff, hadolint, actionlint (~/Projects/PROJECTS.md, runtime section).
+repos:
+  - repo: local
+    hooks:
+      - id: gitleaks
+        name: gitleaks (secrets in staged changes)
+        entry: gitleaks git --pre-commit --staged --redact --no-banner
+        language: system
+        pass_filenames: false
+      - id: shellcheck
+        name: shellcheck
+        entry: shellcheck
+        language: system
+        types: [shell]
+      - id: shfmt
+        name: shfmt (diff only, 2-space indent)
+        entry: shfmt -d -i 2
+        language: system
+        types: [shell]
+      - id: ruff
+        name: ruff check
+        entry: ruff check --force-exclude
+        language: system
+        types: [python]
+      - id: hadolint
+        name: hadolint
+        entry: hadolint
+        language: system
+        types: [dockerfile]
+      - id: actionlint
+        name: actionlint
+        entry: actionlint
+        language: system
+        files: ^\.github/workflows/.*\.ya?ml$

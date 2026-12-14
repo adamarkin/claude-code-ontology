@@ -1,0 +1,31 @@
+[project]
+name = "claude-code-ontology"
+version = "0.1.0"
+description = "Dynamic YAML ontology of the GitHub repos that serve Claude Code"
+readme = "README.md"
+license = "MIT"
+authors = [
+    { name = "adamarkin", email = "105033054+adamarkin@users.noreply.github.com" }
+]
+requires-python = ">=3.12"
+dependencies = ["pyyaml>=6.0"]
+
+[project.scripts]
+cco = "claude_code_ontology:main"
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.ruff]
+line-length = 140
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.pyright]
+venvPath = "."
+venv = ".venv"

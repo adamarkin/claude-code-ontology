@@ -1,0 +1,97 @@
+# CCO classification rules: data, not code. Edit here to change how repos are classified; no Python change needed.
+# Each rule adds `weight` to `class` when every condition in `when` holds (AND). The highest total wins.
+# Conditions:
+#   path: glob (see schema.yaml primitives) with optional min (default 1)
+#   primitive: name, with optional min / max counts
+#   kinds_min: number of distinct non-weak primitive kinds detected
+#   text: regex over "name description topics" (case-insensitive)
+#   name: regex over the repo name only
+#   owner: list of owner logins
+#   no_path: glob that must NOT be present
+#   listed_min / listed_max: number of plugins in the repo's own marketplace.json (unknown passes min, fails max)
+version: 0.1.1
+min_score: 4          # below this the repo is "unclassified"
+
+rules:
+  # --- Extension: manifests first
+  - {id: marketplace-manifest, class: A3-marketplace, weight: 12, when: {path: "/.claude-plugin/marketplace.json", listed_min: 2}}
+  # A repo whose marketplace.json lists only its own single plugin is a self-hosted plugin, not a marketplace.
+  - {id: self-hosted-plugin, class: A2-plugin, weight: 12, when: {path: "/.claude-plugin/marketplace.json", listed_max: 1}}
+  - {id: plugin-manifest-root, class: A2-plugin, weight: 10, when: {path: "/.claude-plugin/plugin.json", no_path: "/.claude-plugin/marketplace.json"}}
+  - {id: plugin-manifest-nested, class: A2-plugin, weight: 6, when: {path: ".claude-plugin/plugin.json", no_path: "/.claude-plugin/marketplace.json"}}
+  # --- Extension: single primitive
+  - {id: one-or-two-skills, class: A1-skill, weight: 6, when: {primitive: skill, min: 1, max: 2}}
+  - {id: many-skills, class: A1-skill-collection, weight: 7, when: {primitive: skill, min: 3}}
+  - {id: many-subagents, class: A1-subagent-pack, weight: 7, when: {primitive: subagent, min: 3}}
+  - {id: subagent-words, class: A1-subagent-pack, weight: 4, when: {text: "sub-?agents?"}}
+  - {id: many-commands, class: A1-command-pack, weight: 6, when: {primitive: command, min: 3}}
+  - {id: command-words, class: A1-command-pack, weight: 3, when: {text: "slash commands?|claude.?commands?"}}
+  - {id: hook-files, class: A1-hook, weight: 6, when: {primitive: hook, min: 1}}
+  - {id: hook-words, class: A1-hook, weight: 4, when: {text: "\\bhooks?\\b"}}
+  - {id: statusline-words, class: A1-statusline, weight: 9, when: {text: "status ?line|\\bhud\\b"}}
+  - {id: mcp-words, class: A1-mcp-server, weight: 4, when: {text: "\\bmcp\\b"}}
+  - {id: skill-words, class: A1-skill, weight: 3, when: {text: "\\bskill\\b", primitive: skill, max: 0}}
+  - {id: skills-words, class: A1-skill-collection, weight: 3, when: {text: "\\bskills\\b", primitive: skill, max: 0}}
+  # --- Extension: frameworks
+  - {id: many-kinds, class: A4-framework, weight: 6, when: {kinds_min: 3}}
+  - {id: framework-words, class: A4-framework, weight: 4, when: {text: "workflow|framework|\\bkit\\b|methodolog|spec.?driven|\\bsdlc\\b|operating system|context (system|management|engineering)"}}
+
+  # --- Harness
+  - {id: router-words, class: B1-router, weight: 7, when: {text: "\\brouter\\b|\\bproxy\\b|multi.?provider|openrouter|litellm|provider switch|switch (between )?(models|providers)|api relay|relay service|cc-switch"}}
+  - {id: usage-words, class: B2-usage, weight: 7, when: {text: "usage|\\bcost\\b|token (usage|count|track)|quota|rate.?limit|ccusage|spend"}}
+  - {id: memory-words, class: B3-memory, weight: 5, when: {text: "memory|session history|persistent context|transcripts?|conversation history|recall"}}
+  - {id: orchestrator-words, class: B4-orchestrator, weight: 5, when: {text: "orchestrat|parallel|multi.?agent|swarm|worktrees?|fleet|autonomous"}}
+  - {id: frontend-words, class: B5-frontend, weight: 6, when: {text: "\\bgui\\b|desktop|web ?ui|telegram|discord|slack|vs ?code|jetbrains|neovim|emacs|\\bide\\b|mobile|tauri|electron|remote (access|control)|chat interface"}}
+  - {id: observability-words, class: B6-observability, weight: 5, when: {text: "observab|monitor|dashboard|telemetry|tracing|visuali[sz]"}}
+  - {id: bridge-words, class: B7-bridge, weight: 7, when: {text: "as (an? )?mcp server|\\bacp\\b|agent client protocol|bridge|api server|openai.?compatible|\\bwrap"}}
+  - {id: installer-words, class: B8-installer, weight: 4, when: {text: "installer|install |package manager|\\bmanager\\b|zero.?config|one.?click|setup tool|\\binit\\b"}}
+  - {id: sandbox-words, class: B9-sandbox, weight: 6, when: {text: "sandbox|container|devcontainer|docker|\\bvm\\b|isolat|yolo"}}
+  - {id: sdk-words, class: B4-orchestrator, weight: 2, when: {text: "agent sdk"}}
+
+  # --- Knowledge
+  - {id: awesome-name, class: C1-awesome-list, weight: 9, when: {name: "^awesome"}}
+  - {id: awesome-auto, class: C2-auto-index, weight: 11, when: {name: "^awesome", text: "automat|auto.?updat|crawl|index|metrics|adoption|daily"}}
+  - {id: index-words, class: C2-auto-index, weight: 6, when: {text: "directory|registry|marketplace index|leaderboard|catalog(ue)?|hub to find"}}
+  - {id: curated-words, class: C1-awesome-list, weight: 5, when: {text: "curated (list|collection)|hand.?picked"}}
+  - {id: guide-words, class: C3-guide, weight: 6, when: {text: "guide|tutorial|course|documentation|\\bdocs\\b|handbook|cheat.?sheet|tips|best practices|learn|manual|book"}}
+  - {id: template-words, class: C4-template, weight: 6, when: {text: "template|starter|boilerplate|scaffold"}}
+
+  # --- Platform
+  - {id: official-sdk, class: D1-sdk, weight: 14, when: {owner: [anthropics], name: "sdk"}}
+  - {id: standard-words, class: D2-standard, weight: 6, when: {text: "specification|open standard|agentskills"}}
+
+# Facet keyword maps (regex over name + description + topics).
+function_keywords:
+  memory: "memory|recall|session history|persistent context|knowledge base"
+  routing: "router|proxy|multi.?provider|openrouter|litellm"
+  usage-cost: "usage|\\bcost\\b|quota|rate.?limit|token"
+  orchestration: "orchestrat|parallel|multi.?agent|swarm|worktree|fleet"
+  ui: "\\bgui\\b|desktop|web ?ui|telegram|discord|slack|status ?line|\\bhud\\b|ide\\b"
+  observability: "observab|monitor|dashboard|telemetry|tracing"
+  security: "security|pentest|red.?team|bug.?hunt|vulnerab|owasp|guard|safety|secret"
+  workflow: "workflow|spec.?driven|\\bsdlc\\b|\\btdd\\b|planning"
+  testing: "\\btest(ing|s)?\\b|\\bqa\\b"
+  docs: "documentation|\\bdocs\\b|readme|technical writing"
+  devops: "devops|deploy|kubernetes|\\bk8s\\b|terraform|\\bci\\b"
+  design: "design|\\bui/ux\\b|frontend|figma|animation"
+  data: "data|database|\\bsql\\b|analytics"
+  research: "research|paper|academic|scien"
+  content: "writing|content|marketing|seo|social|humaniz"
+
+domain_keywords:
+  development: "develop|coding|code review|refactor|programming|\\bdev\\b"
+  security: "security|pentest|red.?team|bug.?hunt|osint|reverse.?engineer"
+  design: "design|ui/ux|figma|frontend|animation|pixel"
+  productivity: "productivity|notes|obsidian|personal|assistant"
+  database: "database|\\bsql\\b|postgres|supabase"
+  monitoring: "monitor|observab"
+  deployment: "deploy|devops|kubernetes|cloud"
+  automation: "automat|n8n|workflow automation"
+  learning: "learn|course|tutorial|education"
+  testing: "\\btest(ing)?\\b|\\bqa\\b"
+  finance: "financ|trading|invest|stock|crypto|accounting"
+  science: "science|research|bio|chem|life sciences|paper"
+  game: "\\bgame|unreal|unity|godot"
+
+multi_agent_regex: "codex|gemini|cursor|opencode|copilot|windsurf|agentskills|any agent|coding agents"
+official_owners: [anthropics]

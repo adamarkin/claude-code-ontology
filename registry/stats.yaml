@@ -1,0 +1,120 @@
+generated: '2026-12-14'
+schema_version: 0.1.0
+rules_version: 0.1.1
+sources_version: 0.1.0
+repos: 1810
+dropped_not_relevant: 2
+github_api_calls: 1019
+by_root:
+  Extension: 1281
+  Harness: 335
+  Knowledge: 159
+  unclassified: 32
+  Platform: 3
+by_class:
+  A1-skill: 161
+  A1-skill-collection: 194
+  A1-subagent-pack: 49
+  A1-command-pack: 20
+  A1-hook: 41
+  A1-statusline: 13
+  A1-mcp-server: 14
+  A2-plugin: 598
+  A3-marketplace: 157
+  A4-framework: 34
+  B1-router: 101
+  B2-usage: 66
+  B3-memory: 20
+  B4-orchestrator: 28
+  B5-frontend: 73
+  B6-observability: 3
+  B7-bridge: 21
+  B8-installer: 1
+  B9-sandbox: 22
+  C1-awesome-list: 81
+  C2-auto-index: 12
+  C3-guide: 58
+  C4-template: 8
+  D1-sdk: 2
+  D2-standard: 1
+  unclassified: 32
+repos_with_primitive:
+  skill: 1142
+  memory: 715
+  subagent: 343
+  hook: 337
+  skill-script: 336
+  command: 314
+  mcp-server: 300
+  settings: 165
+  statusline: 91
+  output-style: 14
+  lsp-server: 12
+facets:
+  packaging:
+    marketplace: 703
+    loose: 455
+    package: 400
+    none: 140
+    plugin: 112
+  coupling:
+    in-process: 1281
+    wraps-process: 246
+    none: 191
+    reads-artifacts: 89
+    sdk: 3
+  execution_risk:
+    0: 893
+    3: 432
+    2: 296
+    1: 189
+  authority:
+    individual: 1188
+    organization: 613
+    official: 9
+  curation:
+    n/a: 1571
+    bulk: 154
+    hand-picked: 73
+    auto-crawled: 12
+  portability:
+    multi-agent: 931
+    claude-code-only: 853
+    mcp-client: 26
+  script:
+    latin: 1268
+    other: 339
+    cjk: 199
+    cyrillic: 4
+  function:
+    ui: 317
+    workflow: 247
+    orchestration: 244
+    usage-cost: 204
+    memory: 164
+    design: 141
+    routing: 139
+    observability: 132
+    data: 125
+    security: 115
+    content: 104
+    research: 99
+    testing: 58
+    devops: 57
+    docs: 42
+  domain:
+    development: 730
+    unspecified: 614
+    productivity: 219
+    automation: 177
+    design: 147
+    science: 108
+    deployment: 96
+    security: 94
+    learning: 85
+    monitoring: 82
+    testing: 49
+    game: 45
+    database: 41
+    finance: 29
+low_confidence: 756
