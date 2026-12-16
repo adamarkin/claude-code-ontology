@@ -1,6 +1,6 @@
 # CCO discovery sources: where `cco refresh` looks for candidate repos.
 # Search API budget: 30 req/min with a token. Each topic or query costs ceil(max_per_seed / 100) calls.
-version: 0.1.1
+version: 0.2.0
 min_stars: 100           # repos found by search below this are skipped (marketplace-listed repos are kept)
 max_per_seed: 100
 relevance_regex: "claude|anthropic|agent.?skills?|\\bskill\\b|mcp"
@@ -37,4 +37,15 @@ seeds: [anthropics/claude-code, anthropics/claude-plugins-official, anthropics/c
 follow_marketplaces: [anthropics/claude-plugins-official]
 # Also read the manifest of every discovered marketplace to record `lists` edges (no new candidates).
 record_marketplace_edges: true
-exclude: []
+# Promotional pages (payment cards, subscription resale, API reseller rankings), not Claude Code projects.
+exclude:
+  - lmdk321321/AI-API-Gateway-Rankings
+  - sunreview/Claude-Pro-Subscription-Guide
+  - akshcha/claude-pro-collab-guide
+  - mansoorivajira136-art/anthropic-claude-3-7-code-vcc-guide
+  - DarenHsin308365/virtual-card-usdt-claude-code-autonomous-agents-vcc
+  - lashbrookauda-design/anthropic-claude-3-7-code-vcc-guide
+  - PedroBronwyn4251/anthropic-claude-3-7-applepay-vcc-guide
+  - ingridha894-ship-it/coregold-usdt-vcc-cursor-claude-code-ai-coding-guide
+  - sakifaahmad-gif/coregold-usdt-vcc-apple-pay-google-pay-deployment-guide
+  - petergreiff3-pixel/coregold-usdt-vcc-cursor-claude-code-ai-coding-guide

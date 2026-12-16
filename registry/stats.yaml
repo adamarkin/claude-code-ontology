@@ -1,43 +1,44 @@
 generated: '2026-12-16'
-schema_version: 0.1.0
-rules_version: 0.1.1
-sources_version: 0.1.1
-repos: 1807
-dropped_not_relevant: 2
-github_api_calls: 1548
+schema_version: 0.2.0
+rules_version: 0.2.0
+sources_version: 0.2.0
+repos: 1798
+dropped_not_relevant: 1
+github_api_calls: 1010
 by_root:
-  Extension: 1283
-  Harness: 329
-  Knowledge: 160
-  unclassified: 32
-  Platform: 3
+  Extension: 1131
+  Harness: 473
+  Knowledge: 152
+  unclassified: 28
+  Platform: 14
 by_class:
-  A1-skill: 161
-  A1-skill-collection: 193
-  A1-subagent-pack: 48
-  A1-command-pack: 20
-  A1-hook: 41
-  A1-statusline: 13
-  A1-mcp-server: 14
-  A2-plugin: 600
-  A3-marketplace: 159
-  A4-framework: 34
-  B1-router: 100
-  B2-usage: 64
-  B3-memory: 20
-  B4-orchestrator: 28
-  B5-frontend: 72
-  B6-observability: 3
-  B7-bridge: 21
-  B8-installer: 1
-  B9-sandbox: 20
-  C1-awesome-list: 82
-  C2-auto-index: 12
-  C3-guide: 58
-  C4-template: 8
+  A1-skill: 120
+  A1-skill-collection: 111
+  A1-subagent-pack: 18
+  A1-command-pack: 8
+  A1-hook: 37
+  A1-statusline: 12
+  A1-mcp-server: 39
+  A2-plugin: 568
+  A3-marketplace: 152
+  A4-framework: 66
+  B1-router: 88
+  B2-usage: 56
+  B3-memory: 66
+  B4-orchestrator: 64
+  B5-frontend: 136
+  B6-observability: 18
+  B7-bridge: 10
+  B8-installer: 8
+  B9-sandbox: 27
+  C1-awesome-list: 66
+  C2-auto-index: 5
+  C3-guide: 64
+  C4-template: 17
   D1-sdk: 2
-  D2-standard: 1
-  unclassified: 32
+  D2-standard: 2
+  D3-agent: 10
+  unclassified: 28
 repos_with_primitive:
   skill: 1145
   memory: 711
@@ -45,76 +46,76 @@ repos_with_primitive:
   subagent: 339
   skill-script: 335
   command: 313
-  mcp-server: 298
-  settings: 164
+  mcp-server: 299
+  settings: 165
   statusline: 91
   output-style: 14
   lsp-server: 12
 facets:
   packaging:
     marketplace: 707
-    loose: 453
-    package: 394
+    package: 500
+    loose: 338
     none: 141
     plugin: 112
   coupling:
-    in-process: 1283
-    wraps-process: 242
-    none: 192
-    reads-artifacts: 87
-    sdk: 3
+    in-process: 1131
+    wraps-process: 333
+    none: 190
+    reads-artifacts: 140
+    sdk: 4
   execution_risk:
-    0: 891
-    3: 429
-    2: 299
-    1: 188
+    0: 879
+    3: 426
+    2: 308
+    1: 185
   authority:
-    individual: 1184
-    organization: 614
+    individual: 1173
+    organization: 616
     official: 9
   curation:
-    n/a: 1567
-    bulk: 154
-    hand-picked: 74
-    auto-crawled: 12
+    n/a: 1572
+    bulk: 155
+    hand-picked: 66
+    auto-crawled: 5
   portability:
-    multi-agent: 927
-    claude-code-only: 855
-    mcp-client: 25
+    multi-agent: 924
+    claude-code-only: 841
+    mcp-client: 33
   script:
-    latin: 1267
-    other: 338
-    cjk: 198
+    latin: 1264
+    other: 336
+    cjk: 194
     cyrillic: 4
   function:
-    ui: 320
     workflow: 244
-    orchestration: 241
+    orchestration: 240
+    ui: 233
     usage-cost: 205
     memory: 163
     design: 141
-    routing: 139
+    routing: 138
     observability: 131
     data: 125
     security: 115
     content: 103
     research: 98
     testing: 58
-    devops: 57
+    devops: 56
     docs: 40
   domain:
-    development: 726
-    unspecified: 614
+    development: 723
+    unspecified: 610
     productivity: 220
     automation: 179
     design: 147
     science: 107
-    deployment: 95
+    deployment: 94
     security: 92
-    learning: 86
+    learning: 85
     monitoring: 82
     testing: 49
     game: 47
     database: 41
     finance: 29
-low_confidence: 751
+low_confidence: 618

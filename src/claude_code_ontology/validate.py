@@ -7,7 +7,8 @@ from pathlib import Path
 
 from .ontology import REGISTRY_DIR, ROOT_CLASSES, Ontology, load_yaml
 
-COND_KEYS = {"path", "no_path", "min", "max", "primitive", "kinds_min", "text", "name", "owner", "listed_min", "listed_max"}
+COND_KEYS = {"path", "no_path", "min", "max", "primitive", "kinds_min", "text", "name", "owner", "listed_min", "listed_max", "code_min", "code_max",
+             "headline", "no_headline"}
 
 
 def _regex_ok(rx: str, where: str, errors: list[str]) -> None:
@@ -56,7 +57,7 @@ def validate(onto: Ontology, registry: Path | None = REGISTRY_DIR) -> list[str]:
             errors.append(f"rules: {rid} unknown condition {key}")
         if "primitive" in when and when["primitive"] not in prims:
             errors.append(f"rules: {rid} unknown primitive {when['primitive']}")
-        for key in ("text", "name"):
+        for key in ("text", "name", "headline", "no_headline"):
             if key in when:
                 _regex_ok(when[key], f"rules {rid}", errors)
     for group, allowed in (("function_keywords", "function"), ("domain_keywords", "domain")):

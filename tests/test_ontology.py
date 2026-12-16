@@ -1,5 +1,7 @@
+from claude_code_ontology.build import classify_all
 from claude_code_ontology.classify import classify, detect_primitives
-from claude_code_ontology.ontology import Ontology, count_paths, glob_regex
+from claude_code_ontology.github import GitHub
+from claude_code_ontology.ontology import Ontology, count_paths, count_source, glob_regex
 from claude_code_ontology.validate import validate
 
 ONTO = Ontology.load()
@@ -58,3 +60,48 @@ def test_official_sdk_and_authority():
 
 def test_unclassified_below_threshold():
     assert classify(ONTO, meta("thing", "claude"), {"paths": []})["class"] == "unclassified"
+
+
+def test_count_source_ignores_extension_helpers():
+    paths = ["src/main.rs", "app/ui.tsx", "skills/a/SKILL.md", "skills/a/run.py", "my/tool/SKILL.md", "my/tool/lib/x.py", "hooks/h.py", "tests/t.py", "README.md"]
+    assert count_source(paths) == 2
+
+
+def test_app_with_bundled_skills_is_classed_by_purpose():
+    skills = [f"skills/s{i}/SKILL.md" for i in range(5)]
+    app = {"paths": skills + [f"src/view{i}.swift" for i in range(120)]}
+    desc = "macOS terminal with vertical tabs for AI coding agents such as Claude Code"
+    assert classify(ONTO, meta("term", desc), app)["class"] == "B5-frontend"
+    assert classify(ONTO, meta("my-skills", "Agent skills for Claude Code"), {"paths": skills})["class"] == "A1-skill-collection"
+
+
+def test_plugin_stays_plugin_unless_it_is_an_app():
+    plugin = [".claude-plugin/marketplace.json", "hooks/hooks.json"]
+    m = meta("mem", "Persistent memory for Claude Code", _plugins_listed=1)
+    assert classify(ONTO, m, {"paths": plugin})["class"] == "A2-plugin"
+    assert classify(ONTO, m, {"paths": plugin + [f"src/m{i}.ts" for i in range(150)]})["class"] == "B3-memory"
+
+
+def test_topics_alone_do_not_make_a_router():
+    rec = classify(ONTO, meta("rn-starter", "React Native starter with Expo Router", topics=["claude"]), {"paths": ["App.tsx"]})
+    assert rec["class"] == "C4-template"
+
+
+def test_guide_is_not_tagged_as_ui():
+    assert "ui" not in classify(ONTO, meta("x-guide", "The complete guide to Claude Code"), {"paths": []})["facets"]["function"]
+
+
+def test_standalone_agent():
+    tree = {"paths": [f"src/a{i}.ts" for i in range(60)]}
+    assert classify(ONTO, meta("tool", "Open-source terminal coding agent"), tree)["class"] == "D3-agent"
+
+
+def test_seed_skips_relevance_filter():
+    class NoNetwork(GitHub):
+        def tree(self, full_name, branch, pushed_at=""):
+            return {"paths": ["README.md"]}
+
+    observed = {"lists": {}}
+    plain, seed = meta("ccusage", "npx ccusage"), {**meta("ccusage", "npx ccusage"), "_seed": True}
+    assert classify_all(ONTO, NoNetwork(token=""), {"a": plain}, observed, log=lambda _: None)[0] == []
+    assert len(classify_all(ONTO, NoNetwork(token=""), {"a": seed}, observed, log=lambda _: None)[0]) == 1

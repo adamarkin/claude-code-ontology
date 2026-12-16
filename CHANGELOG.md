@@ -2,6 +2,24 @@
 
 All schema/rules/sources versions follow semver. Registry refreshes are not listed here (see `registry/changes/`).
 
+## 0.2.0 (2026-12-16)
+Based on a review of all 1,807 registry entries by 20 LLM agents, which judged 34% of them misclassified. The main cause: a few bundled skills or hooks outweighed what a repo is for.
+
+Schema
+- New class `D3-agent` (standalone agent / runtime), under Platform.
+- `A2-plugin` and `A3-marketplace` definitions now match the rules: packaging wins when the plugin or marketplace is the product.
+- Examples replaced where they contradicted that policy. `registry/proposals.yaml` now lists any schema example that lands in another class.
+
+Rules
+- New conditions `code_min` / `code_max`: source files outside skills, hooks, agents, commands, tests and docs. An app that also ships a skill or plugin is classed by what the app does.
+- New conditions `headline` / `no_headline`: the repo name plus the first 100 characters of the description. Topics and late mentions now count less than the headline.
+- The `ui` function no longer matches the end of "guide".
+- Agreement with the review verdicts, on the half of the repos not used for tuning: 67.7% before, 75.5% after. The verdicts are LLM judgments, not ground truth.
+
+Sources
+- Seeds skip the relevance filter, which had dropped `ccusage/ccusage`.
+- 10 promotional repos excluded (payment cards, subscription resale, API reseller rankings).
+
 ## sources 0.1.1 (2026-12-16)
 - New seed: `RitOnchain/awesome-claude-certifications` (guide to the Claude certifications and badges). Its topics (`anthropic`, `awesome-list`) are not among the discovery topics, so a seed keeps it in every refresh.
 
