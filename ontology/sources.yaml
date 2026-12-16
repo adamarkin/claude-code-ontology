@@ -1,6 +1,6 @@
 # CCO discovery sources: where `cco refresh` looks for candidate repos.
 # Search API budget: 30 req/min with a token. Each topic or query costs ceil(max_per_seed / 100) calls.
-version: 0.1.0
+version: 0.1.1
 min_stars: 100           # repos found by search below this are skipped (marketplace-listed repos are kept)
 max_per_seed: 100
 relevance_regex: "claude|anthropic|agent.?skills?|\\bskill\\b|mcp"
@@ -31,7 +31,8 @@ queries:
 # Repos always included (known anchors).
 seeds: [anthropics/claude-code, anthropics/claude-plugins-official, anthropics/claude-agent-sdk-python, anthropics/claude-agent-sdk-typescript,
   anthropics/skills, musistudio/claude-code-router, ccusage/ccusage, thedotmack/claude-mem, steipete/claude-code-mcp,
-  agentclientprotocol/claude-agent-acp, hesreallyhim/awesome-claude-code]
+  agentclientprotocol/claude-agent-acp, hesreallyhim/awesome-claude-code,
+  RitOnchain/awesome-claude-certifications]
 # Marketplaces whose listed plugin repos are added as candidates (even below min_stars).
 follow_marketplaces: [anthropics/claude-plugins-official]
 # Also read the manifest of every discovered marketplace to record `lists` edges (no new candidates).

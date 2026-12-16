@@ -1,7 +1,7 @@
-generated: '2026-12-14'
+generated: '2026-12-16'
 schema_version: 0.1.0
 rules_version: 0.1.1
-sources_version: 0.1.0
+sources_version: 0.1.1
 new_domain_values_from_marketplaces:
   academic: 300
   agents: 107
@@ -10,53 +10,54 @@ new_domain_values_from_marketplaces:
   tool: 78
   developer-tools: 51
   ai-ml: 46
+  sales-marketing: 45
   marketing: 44
-  sales-marketing: 44
+  devops: 43
   orchestration: 41
   documentation: 40
-  devops: 40
   language: 40
   strategy: 38
   framework: 38
   integration: 36
   frontend: 35
+  research: 32
   tooling: 32
   performance: 31
-  research: 31
+  creative: 30
   commands: 30
-  creative: 28
   api-development: 27
   crypto: 27
   validation: 27
+  workflow: 24
   utilities: 23
   specialized: 23
   ai: 21
-  workflow: 20
   api: 20
   community: 20
+  mcp-servers: 20
   languages: 19
   development engineering: 19
-  mcp-servers: 19
   infrastructure: 18
   code quality testing: 18
   workflow orchestration: 17
-  mcp: 17
   discovery: 17
+  mcp: 17
   see what's happening: 16
 new_marketplace_entry_keys:
   dependencies: 1
   needs: 14
+  value_type: 6
   path: 6
-  relevance: 2
   defaultEnabled: 1
   privacy: 2
   privacy_policies: 2
-  metadata: 22
   policy: 1
+  metadata: 23
+  relevance: 1
   emoji: 19
 new_plugin_source_types:
+  archive: 2
   None: 8
-  archive: 1
 unclassified:
   count: 32
   frequent_terms:
@@ -77,27 +78,27 @@ unclassified:
     model: 3
     open-source: 3
   top_repos:
-  - Gathin23/cleanyourtv (64755) Debloat any Android or Google TV over Wi-Fi and get an Apple TV-style home.
-  - kyegomez/OpenMythos (14925) A theoretical reconstruction of the Claude Mythos architecture, built from first principle
-  - 'friuns2/BlackFriday-GPTs-Prompts (9970) List of free GPTs that doesn''t require plus subscription '
-  - xixu-me/xget (8220) Ultra-high-performance, secure, all-in-one acceleration engine for developer resources
-  - 'Natively-AI-assistant/natively-cluely-ai-assistant (3527) Natively: AI meeting assistant, interview copilot and note taker.  Free with your
+  - Gathin23/cleanyourtv (65085) Debloat any Android or Google TV over Wi-Fi and get an Apple TV-style home.
+  - kyegomez/OpenMythos (14931) A theoretical reconstruction of the Claude Mythos architecture, built from first principle
+  - 'friuns2/BlackFriday-GPTs-Prompts (9977) List of free GPTs that doesn''t require plus subscription '
+  - xixu-me/xget (8223) Ultra-high-performance, secure, all-in-one acceleration engine for developer resources
+  - 'Natively-AI-assistant/natively-cluely-ai-assistant (3541) Natively: AI meeting assistant, interview copilot and note taker.  Free with your
     own API '
-  - s0xDk/ghostty-blackhole (1716) Ghostty Blackhole puts a real, ray-traced black hole inside your terminal. It grows as Cla
-  - yigitkonur/cli-continues (1624) resume any AI coding session in another tool — Claude Code, Copilot, Gemini, Codex, Cursor
+  - s0xDk/ghostty-blackhole (1718) Ghostty Blackhole puts a real, ray-traced black hole inside your terminal. It grows as Cla
+  - yigitkonur/cli-continues (1625) resume any AI coding session in another tool — Claude Code, Copilot, Gemini, Codex, Cursor
+  - wmpeng/codingplan (1407) 国内主流 AI 平台的 Coding Plan对比：Claude Code、Codex、Cursor、Antigravity、GitHub Copilot、OpenCode、Com
   - 'RonitSachdev/ccundo (1399) [claude now natively supports this feature] ccundo seamlessly integrates with Claude Code '
-  - wmpeng/codingplan (1398) 国内主流 AI 平台的 Coding Plan对比：Claude Code、Codex、Cursor、Antigravity、GitHub Copilot、OpenCode、Com
-  - ntegrals/10x (1372) ⚡️ 10x - Up to 20x faster AI coding with multi-step Superpowers. Open-source agent with sm
+  - ntegrals/10x (1371) ⚡️ 10x - Up to 20x faster AI coding with multi-step Superpowers. Open-source agent with sm
   - griffinmartin/opencode-claude-auth (1328) OpenCode 2 plugin that uses your existing Claude Code credentials — no separate login need
-  - lcoutodemos/clui-cc (1239) Clui CC — Command Line User Interface for Claude Code
-  - 'persiyanov/herdr-reviewr (1057) Review your agent''s diff in a terminal pane and send comments back to Claude Code, Codex, '
+  - lcoutodemos/clui-cc (1240) Clui CC — Command Line User Interface for Claude Code
+  - 'persiyanov/herdr-reviewr (1058) Review your agent''s diff in a terminal pane and send comments back to Claude Code, Codex, '
   - JohnRiceML/clawport-ui (897) Open-source AI agent command center for Claude Code agent teams. Built on OpenClaw.
   - foreveryh/claude-code-switch (672) One-command model switcher for Claude Code (Only for Anthropic API).
-  - bhouston/mycoder (567) Simple to install, powerful command-line based AI agent system for coding.
-  - jolehuit/clother (433) Use multiple Claude Code–compatible LLM providers from one CLI, switching profiles instant
+  - bhouston/mycoder (566) Simple to install, powerful command-line based AI agent system for coding.
+  - jolehuit/clother (432) Use multiple Claude Code–compatible LLM providers from one CLI, switching profiles instant
   - KyleAMathews/claude-code-ui (420) Claude Code session tracker UI with real-time updates via Durable Streams
+  - 'SiriLee/dsh-rewind (346) DSH 插件：便捷无感的同窗口内对话回退，从不新建分支；自带轻量工作区备份，可一并还原文件（Claude Code /rewind 语义）。 ·  DSH plugin: effo'
   - 'KlaatAI/klaatcode (343) Open-source AI coding agent for the terminal. Claude Code-grade accuracy with smart model '
-  - 10xChengTu/Mux0 (342) A native macOS terminal built on libghostty. Workspaces, tabs, and split panes for your re
 low_confidence:
 - 'obra/superpowers: A2-plugin vs A4-framework (0.55)'
 - 'stablyai/orca: A1-skill-collection vs A2-plugin (0.54)'
@@ -108,7 +109,6 @@ low_confidence:
 - 'pingdotgg/t3code: A1-skill-collection vs B4-orchestrator (0.58)'
 - 'cheaper-inference/OmniRoute: A1-skill-collection vs B1-router (0.5)'
 - 'rtk-ai/rtk: A1-skill-collection vs A1-subagent-pack (0.5)'
-- 'OpenMontageInc/OpenMontage: A1-skill-collection vs A1-subagent-pack (0.5)'
 - 'ruvnet/ruflo: A3-marketplace vs A4-framework (0.55)'
 - 'shareAI-lab/learn-claude-code: A1-skill-collection vs C3-guide (0.54)'
 - 'ComposioHQ/awesome-claude-skills: C1-awesome-list vs C2-auto-index (0.56)'
@@ -121,6 +121,7 @@ low_confidence:
 - 'herdrdev/herdr: A1-skill vs B4-orchestrator (0.55)'
 - 'CherryHQ/cherry-studio: A1-skill-collection vs A1-subagent-pack (0.5)'
 - 'sickn33/agentic-awesome-skills: A3-marketplace vs A4-framework (0.55)'
-- 'jeecgboot/JeecgBoot: A1-mcp-server vs A1-skill-collection (0.57)'
 - 'yetone/magpie: A1-skill-collection vs A1-hook (0.54)'
+- 'jeecgboot/JeecgBoot: A1-mcp-server vs A1-skill-collection (0.57)'
 - 'zhayujie/CowAgent: A1-skill-collection vs B3-memory (0.58)'
+- 'luongnv89/claude-howto: A1-skill-collection vs A1-subagent-pack (0.5)'

@@ -2,6 +2,9 @@
 
 All schema/rules/sources versions follow semver. Registry refreshes are not listed here (see `registry/changes/`).
 
+## sources 0.1.1 (2026-12-16)
+- New seed: `RitOnchain/awesome-claude-certifications` (guide to the Claude certifications and badges). Its topics (`anthropic`, `awesome-list`) are not among the discovery topics, so a seed keeps it in every refresh.
+
 ## rules 0.1.1 (2026-12-14)
 - The router rule no longer fires on model names (deepseek, kimi, glm) or "any model". After the first crawl it had pulled in 143 repos, many of them not routers.
 - The bridge rule matches "wrap…".
