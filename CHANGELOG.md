@@ -2,6 +2,49 @@
 
 All schema/rules/sources versions follow semver. Registry refreshes are not listed here (see `registry/changes/`).
 
+## map (2026-12-17)
+- `tools/map`: nested bubbles (group, type, topic) replace the spoke layout. Click to zoom in, breadcrumbs or Esc to go back, and a side panel follows the current bubble.
+- Regroup by type, topic or risk with animated dots; colour by type, risk or last update; click the legend to filter. Respects the reduced-motion setting.
+- UI review fixes: the address follows the bubble on screen (Back, reload and copied links work), keyboard focus is kept, controls fit on phones, the repo card no longer covers the zoom buttons, clearer last-update colours, and a message when the data cannot load. Small bubbles carry a name tag, the panel waits until a pinch ends, and short windows get a one-row header.
+- New Trending view: the repos whose star count changed most, as a flat field of bubbles (size: how much, colour and arrow: gained or lost). Period buttons resize the bubbles, and search, risk and the legend filter them. The repo card shows the change per period, and a star line once there are 4 snapshots.
+- Star changes come from the git history of `registry/instances.yaml`, so `build_map.py` needs a full clone. Only periods with a real snapshot are offered, and repos without an earlier count are not ranked.
+- Risk level 0 now reads "none detected" on the map. It only means the scan found no hooks, skill scripts or MCP setup.
+
+## sources 0.2.1 (2026-12-17)
+- 10 new seeds: Claude courses, including Vietnamese ones. Most have fewer than 100 stars, so discovery skips them:
+  - `anthropics/courses`
+  - `https-deeplearning-ai/sc-agent-skills-files`
+  - `carlvellotti/free-ai-courses`
+  - `ShipWithAI/claude-code-mastery`
+  - `cc4-marketing/cc4.marketing`
+  - `hoanglinhdigital/claude-101-from-zero-to-hero-vietnamese`
+  - `ammar-khan/claude-tutorial`
+  - `ritualspm/claude-101`
+  - `claude-cowork-training/cowork-course`
+  - `nbhson/tutorial-claude-code`
+- 230 more seeds from a gap review. Discovery keeps only the top `max_per_seed` (100) repos per topic or query, so a wider search (up to 1,000 each) found 5,490 repos outside the registry. LLM agents judged 3,828 of them from name, description and topics: 2,058 are about Claude Code. Added: 169 with 1,000+ stars and 61 smaller ones in thinly covered classes. The verdicts are LLM judgments, not ground truth.
+
+## 0.2.0 (2026-12-16)
+Based on a review of all 1,807 registry entries by 20 LLM agents, which judged 34% of them misclassified. The main cause: a few bundled skills or hooks outweighed what a repo is for.
+
+Schema
+- New class `D3-agent` (standalone agent / runtime), under Platform.
+- `A2-plugin` and `A3-marketplace` definitions now match the rules: packaging wins when the plugin or marketplace is the product.
+- Examples replaced where they contradicted that policy. `registry/proposals.yaml` now lists any schema example that lands in another class.
+
+Rules
+- New conditions `code_min` / `code_max`: source files outside skills, hooks, agents, commands, tests and docs. An app that also ships a skill or plugin is classed by what the app does.
+- New conditions `headline` / `no_headline`: the repo name plus the first 100 characters of the description. Topics and late mentions now count less than the headline.
+- The `ui` function no longer matches the end of "guide".
+- Agreement with the review verdicts, on the half of the repos not used for tuning: 67.7% before, 75.5% after. The verdicts are LLM judgments, not ground truth.
+
+Sources
+- Seeds skip the relevance filter, which had dropped `ccusage/ccusage`.
+- 10 promotional repos excluded (payment cards, subscription resale, API reseller rankings).
+
+## sources 0.1.1 (2026-12-16)
+- New seed: `RitOnchain/awesome-claude-certifications` (guide to the Claude certifications and badges). Its topics (`anthropic`, `awesome-list`) are not among the discovery topics, so a seed keeps it in every refresh.
+
 ## rules 0.1.1 (2026-12-14)
 - The router rule no longer fires on model names (deepseek, kimi, glm) or "any model". After the first crawl it had pulled in 143 repos, many of them not routers.
 - The bridge rule matches "wrap…".

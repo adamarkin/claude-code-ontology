@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 
-from .ontology import Ontology, clean_paths, count_any, count_paths, shipped_paths
+from .ontology import Ontology, clean_paths, count_any, count_paths, count_source, shipped_paths
 
 
 def _range(lo: int, hi: int) -> str:
@@ -12,12 +12,18 @@ def _range(lo: int, hi: int) -> str:
 
 
 CJK = re.compile("[" + _range(0x3040, 0x30FF) + _range(0x3400, 0x9FFF) + _range(0xAC00, 0xD7AF) + "]")
+HEADLINE_CHARS = 100
 CYRILLIC = re.compile("[" + _range(0x0400, 0x04FF) + "]")
 
 
 def repo_text(meta: dict) -> str:
     topics = " ".join(meta.get("topics") or [])
     return f"{meta.get('name', '')} {meta.get('description') or ''} {topics}".lower()
+
+
+def headline(meta: dict) -> str:
+    """Repo name plus the start of its description: what the repo says it is, without topics and later details."""
+    return f"{meta.get('name', '')}: {(meta.get('description') or '')[:HEADLINE_CHARS]}".lower().replace("_", "-")
 
 
 def _detect(onto: Ontology, paths: list[str], text: str, weak: bool) -> dict[str, int]:
@@ -44,7 +50,13 @@ def detect_primitives(onto: Ontology, paths: list[str], text: str) -> dict[str, 
     return found
 
 
-def _holds(cond: dict, onto: Ontology, meta: dict, paths: list[str], prims: dict, text: str) -> bool:
+def _holds(cond: dict, onto: Ontology, meta: dict, paths: list[str], prims: dict, text: str, code: int) -> bool:
+    if code < cond.get("code_min", 0) or ("code_max" in cond and code > cond["code_max"]):
+        return False
+    if "headline" in cond and not re.search(cond["headline"], headline(meta), re.IGNORECASE):
+        return False
+    if "no_headline" in cond and re.search(cond["no_headline"], headline(meta), re.IGNORECASE):
+        return False
     if "path" in cond and count_paths(paths, cond["path"]) < cond.get("min", 1):
         return False
     if "no_path" in cond and count_paths(paths, cond["no_path"]) > 0:
@@ -98,11 +110,12 @@ def classify(onto: Ontology, meta: dict, tree: dict | None) -> dict:
     paths = clean_paths((tree or {}).get("paths", []))
     text = repo_text(meta)
     prims = detect_primitives(onto, paths, text)
+    code = count_source(paths)
 
     scores: dict[str, int] = {}
     signals: list[str] = []
     for rule in onto.rules.get("rules", []):
-        if _holds(rule.get("when", {}), onto, meta, paths, prims, text):
+        if _holds(rule.get("when", {}), onto, meta, paths, prims, text, code):
             scores[rule["class"]] = scores.get(rule["class"], 0) + rule["weight"]
             signals.append(rule["id"])
 

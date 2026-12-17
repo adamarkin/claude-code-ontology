@@ -2,8 +2,8 @@
 # Defines the classes, primitives, facets and relations. Human-curated and versioned with semver.
 # The A-Box (registry/instances.yaml) is regenerated from GitHub by `cco refresh`.
 # Schema changes come from registry/proposals.yaml after review. Bump `version` and log the change in CHANGELOG.md.
-version: 0.1.0
-updated: 2026-12-14
+version: 0.2.0
+updated: 2026-12-16
 namespace: https://github.com/adamarkin/claude-code-ontology#
 
 # ---------------------------------------------------------------- primitives
@@ -96,16 +96,16 @@ classes:
     parent: A1
     label: Skill repo
     definition: One or two skills.
-    examples: [SimoneAvogadro/android-reverse-engineering-skill, zarazhangrui/codebase-to-course]
+    examples: [zarazhangrui/codebase-to-course, op7418/guizang-ppt-skill]
   A1-skill-collection:
     parent: A1
     label: Skill collection
     definition: Three or more skills.
-    examples: [VoltAgent/claude-code-skills, alirezarezvani/claude-skills]
+    examples: [MengTo/Skills, google-labs-code/stitch-skills]
   A1-subagent-pack:
     parent: A1
     label: Subagent pack
-    examples: [VoltAgent/awesome-claude-code-subagents, 0xfurai/claude-code-subagents]
+    examples: [0xfurai/claude-code-subagents, iannuttall/claude-agents]
   A1-command-pack:
     parent: A1
     label: Slash-command pack
@@ -119,27 +119,27 @@ classes:
     parent: A1
     label: Statusline / HUD
     risk_floor: 2
-    examples: [Haleclipse/CCometixLine, jarrodwatts/claude-hud]
+    examples: [Haleclipse/CCometixLine, sirmalloc/ccstatusline]
   A1-mcp-server:
     parent: A1
     label: MCP server built for Claude Code
     risk_floor: 3
-    examples: [iansinnott/obsidian-claude-code-mcp]
+    examples: [CoderGamester/mcp-unity, idosal/git-mcp]
   A2-plugin:
     parent: Extension
     label: Plugin repo
-    definition: Has a .claude-plugin/plugin.json and no marketplace manifest.
-    examples: [tamaratran/fast-jev-compaction]
+    definition: Ships one plugin (plugin.json, or a marketplace.json that lists only itself) and the plugin is the product. Packaging wins over the kind of content, so an MCP server or skill pack shipped as a plugin is A2.
+    examples: [tamaratran/fast-jev-compaction, jarrodwatts/claude-hud]
   A3-marketplace:
     parent: Extension
     label: Marketplace repo
-    definition: Has .claude-plugin/marketplace.json listing plugins (in the repo or elsewhere).
-    examples: [anthropics/claude-plugins-official, yegor256/plugins]
+    definition: Has .claude-plugin/marketplace.json listing two or more plugins (in the repo or elsewhere), and the marketplace is the product.
+    examples: [anthropics/claude-plugins-official, VoltAgent/awesome-claude-code-subagents]
   A4-framework:
     parent: Extension
     label: Framework / kit
     definition: Several primitive kinds composed into a working method (workflow, spec-driven, context system, CLAUDE.md kit).
-    examples: [OneRedOak/claude-code-workflows, parcadei/Continuous-Claude-v3]
+    examples: [gsd-build/get-shit-done, Pimzino/claude-code-spec-workflow]
 
   Harness:
     label: Harness repo
@@ -149,7 +149,7 @@ classes:
     parent: Harness
     label: Model router / proxy
     risk_floor: 3
-    examples: [musistudio/claude-code-router, starbaser/ccproxy]
+    examples: [musistudio/claude-code-router, 1rgs/claude-code-proxy]
   B2-usage:
     parent: Harness
     label: Usage / cost analytics
@@ -172,7 +172,7 @@ classes:
     parent: Harness
     label: Observability
     coupling: reads-artifacts
-    examples: [disler/claude-code-hooks-multi-agent-observability]
+    examples: [liaohch3/claude-tap, JayantDevkar/claude-code-karma]
   B7-bridge:
     parent: Harness
     label: Bridge / protocol adapter
@@ -182,11 +182,11 @@ classes:
   B8-installer:
     parent: Harness
     label: Installer / manager
-    examples: [UfoMiao/zcf, kiliczsh/claude-cmd]
+    examples: [kiliczsh/claude-cmd, Kamalnrf/claude-plugins]
   B9-sandbox:
     parent: Harness
     label: Sandbox / runtime
-    examples: []
+    examples: [trailofbits/claude-code-devcontainer, textcortex/claude-code-sandbox]
 
   Knowledge:
     label: Knowledge repo
@@ -199,19 +199,19 @@ classes:
   C2-auto-index:
     parent: Knowledge
     label: Automated index / registry
-    examples: [quemsah/awesome-claude-plugins, karanb192/awesome-claude-code-mods]
+    examples: [quemsah/awesome-claude-plugins, wh000wh000/awesome-claude-mods]
   C3-guide:
     parent: Knowledge
     label: Guide / docs mirror
-    examples: [zebbern/claude-code-guide, thevibeworks/claude-code-docs]
+    examples: [zebbern/claude-code-guide, emarco177/claude-code-crash-course]
   C4-template:
     parent: Knowledge
     label: Starter / template
-    examples: [peterkrueck/Claude-Code-Development-Kit]
+    examples: [JCodesMore/ai-website-cloner-template]
 
   Platform:
     label: Platform repo
-    definition: Official SDKs and open standards the rest builds on.
+    definition: SDKs, open standards and agent runtimes that stand on their own, outside Claude Code.
     coupling: sdk
   D1-sdk:
     parent: Platform
@@ -220,7 +220,14 @@ classes:
   D2-standard:
     parent: Platform
     label: Open standard / spec
-    examples: []
+    examples: [agentskills/agentskills]
+
+  D3-agent:
+    parent: Platform
+    label: Standalone agent / runtime
+    definition: A coding or general agent with its own agent loop, used beside or instead of Claude Code. It does not drive Claude Code (that is Harness).
+    coupling: none
+    examples: [NousResearch/hermes-agent, can1357/oh-my-pi, bhouston/mycoder]
 
   unclassified:
     label: Unclassified

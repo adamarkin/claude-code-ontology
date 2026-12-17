@@ -12,15 +12,16 @@ CCO keeps two layers apart.
 
 ## The loop
 
-1. **Crawl.** Topic searches, keyword searches and seed repos. Every plugin repo listed by a followed marketplace (`anthropics/claude-plugins-official`) is also added, even with few stars.
+1. **Crawl.** Topic searches, keyword searches and seed repos. Seeds skip the relevance filter. Every plugin repo listed by a followed marketplace (`anthropics/claude-plugins-official`) is also added, even with few stars.
 2. **Observe.** Fetch each repo's file tree, which is cached by `pushed_at`. Detect primitives from path globs. Folders a repo keeps for its own development (`.claude/`, `.agents/`, `docs/`, `tests/`, …) do not count as shipped content. Read every `marketplace.json` found to record `lists` edges and the number of plugins.
-3. **Classify.** Every rule in `rules.yaml` whose conditions hold adds its weight to its class. The best class wins. The record also keeps the runner-up, a confidence (best / sum of scores) and the rule ids that fired, so you can see why a repo got its class. Below `min_score` the repo is `unclassified`.
+3. **Classify.** Every rule in `rules.yaml` whose conditions hold adds its weight to its class. The best class wins. Bundled files count in full only when the repo is not an app (few source files outside extension folders), and the name plus the start of the description counts more than topics. The record also keeps the runner-up, a confidence (best / sum of scores) and the rule ids that fired, so you can see why a repo got its class. Below `min_score` the repo is `unclassified`.
 4. **Derive facets.** Packaging, coupling, execution risk (the maximum primitive risk, raised to the class's risk floor), authority, curation, portability, function, domain and script.
 5. **Diff.** Compare with the previous registry and list repos added, removed, reclassified and growing fastest.
 6. **Propose.** Write signals that the vocabulary should change:
    - categories used in marketplaces that the `domain` facet lacks
    - marketplace entry keys or plugin source types that the schema does not know (for example a new component type)
    - frequent terms among `unclassified` repos, which are candidates for a new class
+   - schema examples that land in another class
    - low-confidence classifications, which are candidates for rule fixes
 7. **Promote (human).** Move a proposal into `schema.yaml` or `rules.yaml`. Bump `version` (semver: new class or facet value = minor, rename or removal = major), add a CHANGELOG entry, and let the next refresh reclassify everything.
 

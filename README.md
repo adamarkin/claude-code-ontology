@@ -23,28 +23,30 @@ Repo ──instanceOf──▶ Class
  │    B6 observability · B7 bridge (MCP/ACP) · B8 installer · B9 sandbox
  ├─ Knowledge   (read by people)
  │    C1 awesome list · C2 automated index · C3 guide/docs · C4 template
- └─ Platform    D1 SDK · D2 open standard
+ └─ Platform    D1 SDK · D2 open standard · D3 standalone agent
 
 Primitives: skill · skill-script · command · subagent · hook · mcp-server · lsp-server · output-style · statusline · memory · settings
 Facets:     packaging · coupling · execution_risk (0-3) · authority · curation · portability · function* · domain* · script   (* multi-valued)
 ```
 
-## First crawl (2026-12-14, rules 0.1.1)
+## Latest crawl (2026-12-17, rules 0.2.0)
 
-1.810 repos classified. The crawl kept repos with 100+ stars, plus every repo the official marketplace lists. It made about 2.800 GitHub API calls.
+2.036 repos classified. The crawl keeps repos with 100+ stars, plus seeds and every repo the official marketplace lists.
 
 | Root | Repos | Largest classes |
 |---|---|---|
-| Extension | 1.281 | A2 plugin 598 · A1 skill collection 194 · A1 skill 161 · A3 marketplace 157 |
-| Harness | 335 | B1 router 101 · B5 front end 73 · B2 usage 66 |
-| Knowledge | 159 | C1 awesome list 81 · C3 guide 58 · C2 auto index 12 |
-| Platform | 3 | D1 SDK 2 · D2 standard 1 |
-| unclassified | 32 | see `registry/proposals.yaml` |
+| Extension | 1.277 | A2 plugin 620 · A3 marketplace 170 · A1 skill 162 · A1 skill collection 134 |
+| Harness | 513 | B5 front end 155 · B1 router 92 · B4 orchestrator 68 · B3 memory 66 |
+| Knowledge | 182 | C3 guide 94 · C1 awesome list 66 · C4 template 17 |
+| Platform | 17 | D3 standalone agent 12 · D1 SDK 3 · D2 standard 2 |
+| unclassified | 47 | see `registry/proposals.yaml` |
 
 The full distributions are in [`registry/stats.yaml`](registry/stats.yaml).
 
-**Known limits of v0.1:**
-- 756 repos have confidence below 0.6, meaning their winning class barely beats the runner-up.
+**Known limits of v0.2:**
+- About one repo in four still disagrees with an LLM review of the registry (held-out half, see CHANGELOG).
+- Some repos have only a loose link to Claude Code: there is no strict off-topic filter.
+- 664 repos have confidence below 0.6, meaning their winning class barely beats the runner-up.
 - Harness classes are keyword-driven, so a repo's own description can mislead them.
 - Primitive detection reads file paths, not file contents.
 
@@ -59,6 +61,7 @@ uv run cco show --class A3-marketplace        # query the registry
 uv run cco show --facet execution_risk=3      # every repo that runs network-facing code
 uv run cco classify owner/repo                # classify one repo live (prints why: signals, runner-up)
 uv run cco refresh [--limit 50]               # crawl + classify + diff + proposals (needs a GitHub token)
+uv run python tools/map/build_map.py out      # interactive map of every repo: open out/cco-map.html
 ```
 
 The token comes from `GITHUB_TOKEN`, then `GH_TOKEN`, then `gh auth token`.

@@ -1,0 +1,2 @@
+# False positive: a repo named "token-optimizer" followed by its class name in the registry change log.
+registry/changes/2026-12-17.md:generic-api-key:44

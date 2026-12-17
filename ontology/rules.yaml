@@ -8,57 +8,86 @@
 #   name: regex over the repo name only
 #   owner: list of owner logins
 #   no_path: glob that must NOT be present
+#   headline / no_headline: regex that must / must not match the repo name + first 100 characters of the description
+#   code_min / code_max: number of source files outside skills, hooks, agents, commands, tests and docs (an app has many, an extension few)
 #   listed_min / listed_max: number of plugins in the repo's own marketplace.json (unknown passes min, fails max)
-version: 0.1.1
+version: 0.2.0
 min_score: 4          # below this the repo is "unclassified"
 
 rules:
   # --- Extension: manifests first
-  - {id: marketplace-manifest, class: A3-marketplace, weight: 12, when: {path: "/.claude-plugin/marketplace.json", listed_min: 2}}
+  # `code_*` splits extensions from apps: a program with a plugin add-on should be classed by what the program does.
+  - {id: marketplace-manifest, class: A3-marketplace, weight: 16, when: {path: "/.claude-plugin/marketplace.json", listed_min: 2, code_max: 99}}
+  - {id: marketplace-manifest-app, class: A3-marketplace, weight: 9, when: {path: "/.claude-plugin/marketplace.json", listed_min: 2, code_min: 100}}
   # A repo whose marketplace.json lists only its own single plugin is a self-hosted plugin, not a marketplace.
-  - {id: self-hosted-plugin, class: A2-plugin, weight: 12, when: {path: "/.claude-plugin/marketplace.json", listed_max: 1}}
-  - {id: plugin-manifest-root, class: A2-plugin, weight: 10, when: {path: "/.claude-plugin/plugin.json", no_path: "/.claude-plugin/marketplace.json"}}
-  - {id: plugin-manifest-nested, class: A2-plugin, weight: 6, when: {path: ".claude-plugin/plugin.json", no_path: "/.claude-plugin/marketplace.json"}}
-  # --- Extension: single primitive
-  - {id: one-or-two-skills, class: A1-skill, weight: 6, when: {primitive: skill, min: 1, max: 2}}
-  - {id: many-skills, class: A1-skill-collection, weight: 7, when: {primitive: skill, min: 3}}
-  - {id: many-subagents, class: A1-subagent-pack, weight: 7, when: {primitive: subagent, min: 3}}
-  - {id: subagent-words, class: A1-subagent-pack, weight: 4, when: {text: "sub-?agents?"}}
-  - {id: many-commands, class: A1-command-pack, weight: 6, when: {primitive: command, min: 3}}
-  - {id: command-words, class: A1-command-pack, weight: 3, when: {text: "slash commands?|claude.?commands?"}}
-  - {id: hook-files, class: A1-hook, weight: 6, when: {primitive: hook, min: 1}}
-  - {id: hook-words, class: A1-hook, weight: 4, when: {text: "\\bhooks?\\b"}}
+  - {id: self-hosted-plugin, class: A2-plugin, weight: 16, when: {path: "/.claude-plugin/marketplace.json", listed_max: 1, code_max: 99}}
+  - {id: self-hosted-plugin-app, class: A2-plugin, weight: 9, when: {path: "/.claude-plugin/marketplace.json", listed_max: 1, code_min: 100}}
+  - {id: plugin-manifest-root, class: A2-plugin, weight: 14, when: {path: "/.claude-plugin/plugin.json", no_path: "/.claude-plugin/marketplace.json", code_max: 99}}
+  - {id: plugin-manifest-root-app, class: A2-plugin, weight: 9, when: {path: "/.claude-plugin/plugin.json", no_path: "/.claude-plugin/marketplace.json", code_min: 100}}
+  - {id: plugin-manifest-nested, class: A2-plugin, weight: 8, when: {path: ".claude-plugin/plugin.json", no_path: "/.claude-plugin/marketplace.json", code_max: 39}}
+  # --- Extension: single primitive (full weight only when the repo is not an app)
+  - {id: one-or-two-skills, class: A1-skill, weight: 6, when: {primitive: skill, min: 1, max: 2, code_max: 39}}
+  - {id: one-or-two-skills-app, class: A1-skill, weight: 4, when: {primitive: skill, min: 1, max: 2, code_min: 40}}
+  - {id: many-skills, class: A1-skill-collection, weight: 7, when: {primitive: skill, min: 3, code_max: 39}}
+  - {id: many-skills-app, class: A1-skill-collection, weight: 4, when: {primitive: skill, min: 3, code_min: 40}}
+  - {id: many-subagents, class: A1-subagent-pack, weight: 7, when: {primitive: subagent, min: 3, code_max: 39}}
+  - {id: subagent-words, class: A1-subagent-pack, weight: 4, when: {headline: "sub-?agents?|\\bagents? (library|collection|pack)"}}
+  - {id: many-commands, class: A1-command-pack, weight: 6, when: {primitive: command, min: 3, code_max: 39}}
+  - {id: command-words, class: A1-command-pack, weight: 8, when: {headline: "slash.?commands?|claude.(code.)?commands?", no_headline: "manager"}}
+  - {id: hook-files, class: A1-hook, weight: 5, when: {primitive: hook, min: 1, code_max: 39}}
+  - {id: hook-words, class: A1-hook, weight: 4, when: {text: "\\bhooks?\\b", code_max: 39}}
+  - {id: hook-headline, class: A1-hook, weight: 4, when: {headline: "\\bhooks?\\b"}}
+  - {id: hook-name, class: A1-hook, weight: 6, when: {name: "hooks?\\b", no_headline: "observab", no_path: "/.claude-plugin/*.json"}}
   - {id: statusline-words, class: A1-statusline, weight: 9, when: {text: "status ?line|\\bhud\\b"}}
-  - {id: mcp-words, class: A1-mcp-server, weight: 4, when: {text: "\\bmcp\\b"}}
+  - {id: mcp-words, class: A1-mcp-server, weight: 3, when: {text: "\\bmcp\\b"}}
+  - {id: mcp-headline, class: A1-mcp-server, weight: 8, when: {headline: "\\bmcp[ -](server|toolkit|bridge)|-mcp\\b|\\bmcp-|\\bmcp for\\b", no_headline: "claude code as|\\bskills\\b", no_path: "/.claude-plugin/marketplace.json"}}
   - {id: skill-words, class: A1-skill, weight: 3, when: {text: "\\bskill\\b", primitive: skill, max: 0}}
+  - {id: skill-headline, class: A1-skill, weight: 4, when: {headline: "\\bskill\\b", primitive: skill, max: 2}}
   - {id: skills-words, class: A1-skill-collection, weight: 3, when: {text: "\\bskills\\b", primitive: skill, max: 0}}
+  - {id: skills-headline, class: A1-skill-collection, weight: 4, when: {headline: "\\bskills\\b", primitive: skill, min: 3}}
   # --- Extension: frameworks
-  - {id: many-kinds, class: A4-framework, weight: 6, when: {kinds_min: 3}}
+  - {id: many-kinds, class: A4-framework, weight: 8, when: {no_path: "/.claude-plugin/*.json", kinds_min: 3, code_max: 99}}
+  - {id: kit-kinds, class: A4-framework, weight: 6, when: {no_path: "/.claude-plugin/*.json", kinds_min: 4, code_max: 99, no_headline: "\\bguide\\b"}}
+  - {id: framework-headline, class: A4-framework, weight: 5, when: {no_path: "/.claude-plugin/*.json", headline: "\\bsetup\\b|configuration|-config\\b|toolkit|\\bkit\\b|claudekit|workflows?\\b|framework|spec.driven|\\bsdd\\b|methodology|ecosystem", kinds_min: 2, code_max: 199}}
   - {id: framework-words, class: A4-framework, weight: 4, when: {text: "workflow|framework|\\bkit\\b|methodolog|spec.?driven|\\bsdlc\\b|operating system|context (system|management|engineering)"}}
 
-  # --- Harness
-  - {id: router-words, class: B1-router, weight: 7, when: {text: "\\brouter\\b|\\bproxy\\b|multi.?provider|openrouter|litellm|provider switch|switch (between )?(models|providers)|api relay|relay service|cc-switch"}}
-  - {id: usage-words, class: B2-usage, weight: 7, when: {text: "usage|\\bcost\\b|token (usage|count|track)|quota|rate.?limit|ccusage|spend"}}
-  - {id: memory-words, class: B3-memory, weight: 5, when: {text: "memory|session history|persistent context|transcripts?|conversation history|recall"}}
-  - {id: orchestrator-words, class: B4-orchestrator, weight: 5, when: {text: "orchestrat|parallel|multi.?agent|swarm|worktrees?|fleet|autonomous"}}
-  - {id: frontend-words, class: B5-frontend, weight: 6, when: {text: "\\bgui\\b|desktop|web ?ui|telegram|discord|slack|vs ?code|jetbrains|neovim|emacs|\\bide\\b|mobile|tauri|electron|remote (access|control)|chat interface"}}
-  - {id: observability-words, class: B6-observability, weight: 5, when: {text: "observab|monitor|dashboard|telemetry|tracing|visuali[sz]"}}
-  - {id: bridge-words, class: B7-bridge, weight: 7, when: {text: "as (an? )?mcp server|\\bacp\\b|agent client protocol|bridge|api server|openai.?compatible|\\bwrap"}}
-  - {id: installer-words, class: B8-installer, weight: 4, when: {text: "installer|install |package manager|\\bmanager\\b|zero.?config|one.?click|setup tool|\\binit\\b"}}
-  - {id: sandbox-words, class: B9-sandbox, weight: 6, when: {text: "sandbox|container|devcontainer|docker|\\bvm\\b|isolat|yolo"}}
+  # --- Harness: a topic or a late mention is weak evidence, the headline is strong evidence
+  - {id: router-words, class: B1-router, weight: 4, when: {text: "\\brouter\\b|\\bproxy\\b|multi.?provider|openrouter|litellm|provider switch|switch (between )?(models|providers)|api relay|relay service|cc-switch", no_headline: "expo router|\\bmcp\\b"}}
+  - {id: router-headline, class: B1-router, weight: 6, when: {headline: "\\b\\d*router|\\bproxy\\b|\\bgateway\\b|\\broutes?\\b|\\brouting\\b|(switch|switcher|switching)\\b.*(model|provider|profile)|(model|provider).?switch|llm providers|any model|代理|中转", no_headline: "expo router|\\bmcp\\b"}}
+  - {id: usage-words, class: B2-usage, weight: 4, when: {text: "usage|\\bcost\\b|token (usage|count|track)|quota|rate.?limit|ccusage|spend"}}
+  - {id: usage-headline, class: B2-usage, weight: 6, when: {headline: "\\busage\\b|ccusage|\\bcosts?\\b|quota|token (usage|count|track)|rate.?limit|\\blimits?\\b", no_headline: "\\bskill\\b"}}
+  - {id: memory-words, class: B3-memory, weight: 4, when: {text: "memory|session history|persistent context|transcripts?|conversation history|recall"}}
+  - {id: memory-headline, class: B3-memory, weight: 6, when: {headline: "\\bmemory\\b|session (history|search)|persistent context|second brain|context store|\\brecall\\b|resume any|\\bmem\\b"}}
+  - {id: orchestrator-words, class: B4-orchestrator, weight: 4, when: {text: "orchestrat|parallel|multi.?agent|swarm|worktrees?|fleet|autonomous"}}
+  - {id: orchestrator-headline, class: B4-orchestrator, weight: 6, when: {headline: "orchestrat|multi.?agent|swarm|\\bfleets?\\b|control plane|meta-harness|in parallel|agent teams?", code_min: 10}}
+  - {id: frontend-words, class: B5-frontend, weight: 4, when: {text: "\\bgui\\b|desktop|web ?ui|telegram|discord|slack|vs ?code|jetbrains|neovim|emacs|\\bide\\b|mobile|tauri|electron|remote (access|control)|chat interface"}}
+  - {id: frontend-headline, class: B5-frontend, weight: 7, when: {headline: "\\bgui\\b|desktop|web ?ui|-ui\\b|telegram|discord|\\bslack\\b|jetbrains|neovim|emacs|\\bmobile\\b|\\bios\\b|iphone|macos (app|terminal)|menu.?bar|\\bnotch\\b|browser|sidebar|workspace|terminal (session )?(manager|multiplexer)|voice|user interface|桌面", no_headline: "\\bmcp\\b|\\bskills?\\b"}}
+  - {id: observability-words, class: B6-observability, weight: 3, when: {text: "observab|monitor|dashboard|telemetry|tracing|visuali[sz]"}}
+  - {id: observability-headline, class: B6-observability, weight: 8, when: {headline: "observab|\\bmonitor|telemetry|opentelemetry|\\botel\\b|tracing|visuali[sz]|devtools for|\\binspect|session viewer", no_headline: "\\bskill\\b|usage|quota|\\blimits?\\b|\\bcosts?\\b"}}
+  - {id: bridge-words, class: B7-bridge, weight: 4, when: {text: "as (an? )?mcp server|\\bacp\\b|agent client protocol|bridge|api server|openai.?compatible|\\bwrap"}}
+  - {id: bridge-headline, class: B7-bridge, weight: 7, when: {no_headline: "\\bmcp[ -]bridge", headline: "\\bbridges?\\b|claude code as (an? )?(one-shot )?mcp|\\bacp\\b|agent client protocol|api server|through the claude code cli|claude-code-mcp"}}
+  - {id: installer-words, class: B8-installer, weight: 3, when: {text: "installer|install |package manager|\\bmanager\\b|zero.?config|one.?click|setup tool|\\binit\\b"}}
+  - {id: installer-headline, class: B8-installer, weight: 6, when: {headline: "installer|package manager|(commands?|skills?|plugins?|account|config\\w*)[ -]manager|zero.?config|one.?(click|command) setup|\\bset ?up\\b|discover, install"}}
+  - {id: sandbox-words, class: B9-sandbox, weight: 4, when: {text: "sandbox|container|devcontainer|docker|\\bvm\\b|isolat|yolo"}}
+  - {id: sandbox-headline, class: B9-sandbox, weight: 6, when: {headline: "sandbox|\\bcontainers?\\b|devcontainer|docker|\\bvms?\\b|isolat|yolo", no_headline: "\\bmcp\\b"}}
   - {id: sdk-words, class: B4-orchestrator, weight: 2, when: {text: "agent sdk"}}
 
   # --- Knowledge
-  - {id: awesome-name, class: C1-awesome-list, weight: 9, when: {name: "^awesome"}}
-  - {id: awesome-auto, class: C2-auto-index, weight: 11, when: {name: "^awesome", text: "automat|auto.?updat|crawl|index|metrics|adoption|daily"}}
-  - {id: index-words, class: C2-auto-index, weight: 6, when: {text: "directory|registry|marketplace index|leaderboard|catalog(ue)?|hub to find"}}
-  - {id: curated-words, class: C1-awesome-list, weight: 5, when: {text: "curated (list|collection)|hand.?picked"}}
-  - {id: guide-words, class: C3-guide, weight: 6, when: {text: "guide|tutorial|course|documentation|\\bdocs\\b|handbook|cheat.?sheet|tips|best practices|learn|manual|book"}}
-  - {id: template-words, class: C4-template, weight: 6, when: {text: "template|starter|boilerplate|scaffold"}}
+  - {id: awesome-name, class: C1-awesome-list, weight: 11, when: {name: "^awesome", primitive: skill, max: 2}}
+  - {id: awesome-guide, class: C3-guide, weight: 8, when: {name: "^awesome", headline: "complete .*guide|tutorial|\\bcourse\\b|教程"}}
+  - {id: awesome-auto, class: C2-auto-index, weight: 13, when: {name: "^awesome", text: "automated|auto.?updat|self.?updat|crawl|\\bindex\\b|metrics|adoption|updated daily"}}
+  - {id: index-words, class: C2-auto-index, weight: 5, when: {text: "directory|registry|marketplace index|leaderboard|catalog(ue)?|hub to find", code_max: 39}}
+  - {id: curated-words, class: C1-awesome-list, weight: 5, when: {text: "curated (list|collection)|hand.?picked", primitive: skill, max: 2}}
+  - {id: guide-words, class: C3-guide, weight: 5, when: {text: "guide|tutorial|course|documentation|\\bdocs\\b|handbook|cheat.?sheet|tips|best practices|learn|manual|book", code_max: 99}}
+  - {id: guide-headline, class: C3-guide, weight: 5, when: {headline: "\\bguide\\b|tutorial|\\bcourse\\b|handbook|cheat.?sheet|\\btips\\b|best.practices?|\\blearn\\b|how.?to|system.prompts?|教程|指南"}}
+  - {id: guide-name, class: C3-guide, weight: 8, when: {name: "guide|tutorial|course|handbook|how-?to|-tips|system-prompts|system_prompts", no_headline: "\\bskill\\b", no_path: "/.claude-plugin/*.json"}}
+  - {id: template-words, class: C4-template, weight: 4, when: {text: "template|starter|boilerplate|scaffold"}}
+  - {id: template-headline, class: C4-template, weight: 4, when: {headline: "template|starter|boilerplate|development kit"}}
 
   # --- Platform
   - {id: official-sdk, class: D1-sdk, weight: 14, when: {owner: [anthropics], name: "sdk"}}
-  - {id: standard-words, class: D2-standard, weight: 6, when: {text: "specification|open standard|agentskills"}}
+  - {id: standard-words, class: D2-standard, weight: 6, when: {text: "specification|open standard|agentskills", primitive: skill, max: 0}}
+  - {id: standalone-agent, class: D3-agent, weight: 11, when: {headline: "(claude code|openclaw|cowork) alternative|alternative to claude|^[^:]*: \\W*(the |an? )?(ai |coding )*agent (that|with)\\b|\\bagent runtime\\b|(terminal|cli|command.line)( ai)? coding agent|coding agent (for|in) (the|your) terminal|ai agent system|clone of claude code|personal (ai )?(agent|assistant)", code_min: 40, no_headline: "\\b(run|control|manage|orchestrate)\\b"}}
 
 # Facet keyword maps (regex over name + description + topics).
 function_keywords:
@@ -66,7 +95,7 @@ function_keywords:
   routing: "router|proxy|multi.?provider|openrouter|litellm"
   usage-cost: "usage|\\bcost\\b|quota|rate.?limit|token"
   orchestration: "orchestrat|parallel|multi.?agent|swarm|worktree|fleet"
-  ui: "\\bgui\\b|desktop|web ?ui|telegram|discord|slack|status ?line|\\bhud\\b|ide\\b"
+  ui: "\\bgui\\b|desktop|web ?ui|telegram|discord|slack|status ?line|\\bhud\\b|\\bide\\b"
   observability: "observab|monitor|dashboard|telemetry|tracing"
   security: "security|pentest|red.?team|bug.?hunt|vulnerab|owasp|guard|safety|secret"
   workflow: "workflow|spec.?driven|\\bsdlc\\b|\\btdd\\b|planning"

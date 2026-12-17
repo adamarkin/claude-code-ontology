@@ -16,6 +16,11 @@ ROOT_CLASSES = ("Extension", "Harness", "Knowledge", "Platform")
 # Folders where a repo keeps tooling for its own development or docs, not content it ships to users.
 DEV_DIRS = (".claude/", ".agents/", ".codex/", ".cursor/", ".gemini/", ".github/", "docs/", "doc/", "blog/", "website/", "site/",
             "examples/", "example/", "test/", "tests/", "fixtures/", "__tests__/")
+# Source files that make up a program, and the folders where an extension keeps its own helpers.
+SOURCE_FILE = re.compile(r"\.(py|tsx?|jsx?|mjs|go|rs|swift|kt|java|cs|cpp|cc|c|vue|svelte|rb|php|dart|ex|zig|scala|lua)$")
+HELPER_PATH = re.compile(
+    r"(^|/)(skills?|hooks?|agents|commands|scripts|references|assets|plugins|templates|evals?|tests?|\.claude-plugin)/|\.(test|spec)\.|\.d\.ts$"
+)
 EXCLUDED_DIRS = ("node_modules/", ".git/", "vendor/", "dist/", "build/", "__pycache__/", "site-packages/", "third_party/")
 
 
@@ -73,6 +78,13 @@ def clean_paths(paths: list[str]) -> list[str]:
 
 def shipped_paths(paths: list[str]) -> list[str]:
     return [p for p in paths if not any(d in "/" + p for d in ("/" + x for x in DEV_DIRS))]
+
+
+def count_source(paths: list[str]) -> int:
+    """Source files outside extension content: near 0 for a skill or plugin repo, large for an app that also ships a skill."""
+    shipped = shipped_paths(paths)
+    skill_dirs = tuple(p.removesuffix("SKILL.md") for p in shipped if p.endswith("/SKILL.md"))
+    return sum(1 for p in shipped if SOURCE_FILE.search(p) and not HELPER_PATH.search(p) and not p.startswith(skill_dirs))
 
 
 @dataclass

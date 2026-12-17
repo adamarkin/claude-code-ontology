@@ -89,7 +89,10 @@ def crawl(onto: Ontology, gh: GitHub, log=print, limit: int | None = None) -> tu
         log(f"query:{query}")
         add(gh.search_repos(f"{query} in:name,description,topics stars:>={min_stars}", per_seed))
     for seed in src.get("seeds", []):
-        add([gh.repo(seed)], keep_low=True)
+        meta = gh.repo(seed)
+        if meta:
+            add([meta], keep_low=True)
+            cands.setdefault(meta["full_name"], meta)["_seed"] = True  # a person chose it: skip the relevance filter
 
     for mk in src.get("follow_marketplaces", []):
         manifest = gh.file_json(mk, ".claude-plugin/marketplace.json") or {}
@@ -127,7 +130,7 @@ def classify_all(onto: Ontology, gh: GitHub, cands: dict, observed: dict, worker
     def work(meta):
         tree = gh.tree(meta["full_name"], meta.get("default_branch") or "main", meta.get("pushed_at") or "")
         paths = (tree or {}).get("paths", [])
-        if not is_relevant(onto, meta, paths):
+        if not meta.get("_seed") and not is_relevant(onto, meta, paths):
             return None
         if ".claude-plugin/marketplace.json" in paths and meta["full_name"] not in observed["lists"]:
             manifest = gh.file_json(meta["full_name"], ".claude-plugin/marketplace.json")
@@ -211,6 +214,11 @@ def proposals(onto: Ontology, instances: list[dict], observed: dict) -> dict:
         "count": len(unc),
         "frequent_terms": {t: n for t, n in terms.most_common(25) if n >= 3},
         "top_repos": [f"{r['id']} ({r['stars']}) {r['description'][:90]}" for r in sorted(unc, key=lambda r: -r["stars"])[:20]],
+    }
+    by_id = {r["id"].lower(): r["class"] for r in instances}
+    out["schema_examples_in_another_class"] = {
+        e: f"example of {c}, classified {by_id.get(e.lower(), 'not in registry')}"
+        for c, node in onto.classes.items() for e in node.get("examples") or [] if by_id.get(e.lower()) != c
     }
     low = sorted((r for r in instances if 0 < r["confidence"] < 0.6), key=lambda r: -r["stars"])[:25]
     out["low_confidence"] = [f"{r['id']}: {r['class']} vs {r['runner_up']} ({r['confidence']})" for r in low]
