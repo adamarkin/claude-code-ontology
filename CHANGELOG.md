@@ -2,6 +2,12 @@
 
 All schema/rules/sources versions follow semver. Registry refreshes are not listed here (see `registry/changes/`).
 
+## map (2026-12-17)
+- `tools/map`: nested bubbles (group, type, topic) replace the spoke layout. Click to zoom in, breadcrumbs or Esc to go back, and a side panel follows the current bubble.
+- Regroup by type, topic or risk with animated dots; colour by type, risk or last update; click the legend to filter. Respects the reduced-motion setting.
+- UI review fixes: the address follows the bubble on screen (Back, reload and copied links work), keyboard focus is kept, controls fit on phones, the repo card no longer covers the zoom buttons, clearer last-update colours, and a message when the data cannot load. Small bubbles carry a name tag, the panel waits until a pinch ends, and short windows get a one-row header.
+- Risk level 0 now reads "none detected" on the map. It only means the scan found no hooks, skill scripts or MCP setup.
+
 ## sources 0.2.1 (2026-12-17)
 - 10 new seeds: Claude courses, including Vietnamese ones. Most have fewer than 100 stars, so discovery skips them:
   - `anthropics/courses`
