@@ -7,6 +7,8 @@ A **dynamic YAML ontology** of the GitHub repos that serve [Claude Code](https:/
 - **A-Box** ([`registry/instances.yaml`](registry/instances.yaml)): every classified repo. A GitHub Action rebuilds it weekly.
 - **Drift** ([`registry/proposals.yaml`](registry/proposals.yaml), [`registry/changes/`](registry/changes)): what is new, what moved, and what the vocabulary is missing.
 
+**[Open the interactive map](https://adamarkin.github.io/claude-code-ontology/)**: every repo in nested bubbles, and a Trending view of the repos gaining or losing stars. It is rebuilt after each weekly refresh.
+
 Why "dynamic" and how the loop works: [docs/dynamic-ontology.md](docs/dynamic-ontology.md).
 
 ## The model in one picture
