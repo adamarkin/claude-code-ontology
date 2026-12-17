@@ -22,3 +22,4 @@ Stack: Python 3.12 (uv), PyYAML, GitHub REST (stdlib urllib).
 ## Learned (LGU)
 <!-- lgu learn: one line per lesson, max 15; fold durable ones into the sections above -->
 - 2026-12-17 [map] Check tools/map at phone width with a wrapper page holding a 390x844 iframe: BrowserOS neo ignores Emulation.setDeviceMetricsOverride, so a 390 px screenshot request silently comes back at desktop width. — 2026-12-17 map redesign: 390x844 override rendered at 1440x900; the iframe wrapper showed the squeezed controls
+- 2026-12-17 [rules] Score rules.yaml changes offline before a refresh: uv run python data/reviews/eval/score.py -v (after a refresh, rebuild its input with dataset.py there). Tune on the tune half only; never read held-out errors. — 2026-12-17 fix/rules-accuracy: scorer had to be recovered from an old transcript; held-out 75.6 to 76.7 percent
