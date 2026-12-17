@@ -18,3 +18,7 @@ Stack: Python 3.12 (uv), PyYAML, GitHub REST (stdlib urllib).
 - Before changing the schema, read `registry/proposals.yaml`. Changes follow semver (see docs/dynamic-ontology.md).
 - Public repo: no private paths, hostnames, emails or tokens in committed files.
 - Run `pre-commit run --all-files` before committing.
+
+## Learned (LGU)
+<!-- lgu learn: one line per lesson, max 15; fold durable ones into the sections above -->
+- 2026-12-17 [map] Check tools/map at phone width with a wrapper page holding a 390x844 iframe: BrowserOS neo ignores Emulation.setDeviceMetricsOverride, so a 390 px screenshot request silently comes back at desktop width. — 2026-12-17 map redesign: 390x844 override rendered at 1440x900; the iframe wrapper showed the squeezed controls
