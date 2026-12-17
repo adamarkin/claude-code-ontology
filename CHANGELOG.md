@@ -2,6 +2,20 @@
 
 All schema/rules/sources versions follow semver. Registry refreshes are not listed here (see `registry/changes/`).
 
+## sources 0.2.1 (2026-12-17)
+- 10 new seeds: Claude courses, including Vietnamese ones. Most have fewer than 100 stars, so discovery skips them:
+  - `anthropics/courses`
+  - `https-deeplearning-ai/sc-agent-skills-files`
+  - `carlvellotti/free-ai-courses`
+  - `ShipWithAI/claude-code-mastery`
+  - `cc4-marketing/cc4.marketing`
+  - `hoanglinhdigital/claude-101-from-zero-to-hero-vietnamese`
+  - `ammar-khan/claude-tutorial`
+  - `ritualspm/claude-101`
+  - `claude-cowork-training/cowork-course`
+  - `nbhson/tutorial-claude-code`
+- 230 more seeds from a gap review. Discovery keeps only the top `max_per_seed` (100) repos per topic or query, so a wider search (up to 1,000 each) found 5,490 repos outside the registry. LLM agents judged 3,828 of them from name, description and topics: 2,058 are about Claude Code. Added: 169 with 1,000+ stars and 61 smaller ones in thinly covered classes. The verdicts are LLM judgments, not ground truth.
+
 ## 0.2.0 (2026-12-16)
 Based on a review of all 1,807 registry entries by 20 LLM agents, which judged 34% of them misclassified. The main cause: a few bundled skills or hooks outweighed what a repo is for.
 

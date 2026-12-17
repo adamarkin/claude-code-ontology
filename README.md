@@ -29,24 +29,24 @@ Primitives: skill · skill-script · command · subagent · hook · mcp-server �
 Facets:     packaging · coupling · execution_risk (0-3) · authority · curation · portability · function* · domain* · script   (* multi-valued)
 ```
 
-## Latest crawl (2026-12-16, rules 0.2.0)
+## Latest crawl (2026-12-17, rules 0.2.0)
 
-1.798 repos classified. The crawl keeps repos with 100+ stars, plus seeds and every repo the official marketplace lists.
+2.036 repos classified. The crawl keeps repos with 100+ stars, plus seeds and every repo the official marketplace lists.
 
 | Root | Repos | Largest classes |
 |---|---|---|
-| Extension | 1.131 | A2 plugin 568 · A3 marketplace 152 · A1 skill 120 · A1 skill collection 111 |
-| Harness | 473 | B5 front end 136 · B1 router 88 · B3 memory 66 · B4 orchestrator 64 |
-| Knowledge | 152 | C1 awesome list 66 · C3 guide 64 · C4 template 17 |
-| Platform | 14 | D3 standalone agent 10 · D1 SDK 2 · D2 standard 2 |
-| unclassified | 28 | see `registry/proposals.yaml` |
+| Extension | 1.277 | A2 plugin 620 · A3 marketplace 170 · A1 skill 162 · A1 skill collection 134 |
+| Harness | 513 | B5 front end 155 · B1 router 92 · B4 orchestrator 68 · B3 memory 66 |
+| Knowledge | 182 | C3 guide 94 · C1 awesome list 66 · C4 template 17 |
+| Platform | 17 | D3 standalone agent 12 · D1 SDK 3 · D2 standard 2 |
+| unclassified | 47 | see `registry/proposals.yaml` |
 
 The full distributions are in [`registry/stats.yaml`](registry/stats.yaml).
 
 **Known limits of v0.2:**
 - About one repo in four still disagrees with an LLM review of the registry (held-out half, see CHANGELOG).
 - Some repos have only a loose link to Claude Code: there is no strict off-topic filter.
-- 618 repos have confidence below 0.6, meaning their winning class barely beats the runner-up.
+- 664 repos have confidence below 0.6, meaning their winning class barely beats the runner-up.
 - Harness classes are keyword-driven, so a repo's own description can mislead them.
 - Primitive detection reads file paths, not file contents.
 
@@ -61,6 +61,7 @@ uv run cco show --class A3-marketplace        # query the registry
 uv run cco show --facet execution_risk=3      # every repo that runs network-facing code
 uv run cco classify owner/repo                # classify one repo live (prints why: signals, runner-up)
 uv run cco refresh [--limit 50]               # crawl + classify + diff + proposals (needs a GitHub token)
+uv run python tools/map/build_map.py out      # interactive map of every repo: open out/cco-map.html
 ```
 
 The token comes from `GITHUB_TOKEN`, then `GH_TOKEN`, then `gh auth token`.

@@ -1,6 +1,6 @@
 # CCO discovery sources: where `cco refresh` looks for candidate repos.
 # Search API budget: 30 req/min with a token. Each topic or query costs ceil(max_per_seed / 100) calls.
-version: 0.2.0
+version: 0.2.1
 min_stars: 100           # repos found by search below this are skipped (marketplace-listed repos are kept)
 max_per_seed: 100
 relevance_regex: "claude|anthropic|agent.?skills?|\\bskill\\b|mcp"
@@ -32,7 +32,71 @@ queries:
 seeds: [anthropics/claude-code, anthropics/claude-plugins-official, anthropics/claude-agent-sdk-python, anthropics/claude-agent-sdk-typescript,
   anthropics/skills, musistudio/claude-code-router, ccusage/ccusage, thedotmack/claude-mem, steipete/claude-code-mcp,
   agentclientprotocol/claude-agent-acp, hesreallyhim/awesome-claude-code,
-  RitOnchain/awesome-claude-certifications]
+  RitOnchain/awesome-claude-certifications,
+  # Claude courses (most are below min_stars or outside the discovery topics)
+  anthropics/courses, https-deeplearning-ai/sc-agent-skills-files, carlvellotti/free-ai-courses,
+  ShipWithAI/claude-code-mastery, cc4-marketing/cc4.marketing,
+  hoanglinhdigital/claude-101-from-zero-to-hero-vietnamese, ammar-khan/claude-tutorial,
+  ritualspm/claude-101, claude-cowork-training/cowork-course, nbhson/tutorial-claude-code,
+  # Gap review 2026-12-17: 1,000+ stars, cut off by max_per_seed
+  Alishahryar1/free-claude-code, anthropics/knowledge-work-plugins, heydamir/unslop, BloopAI/vibe-kanban,
+  coleam00/context-engineering-intro, Jakeschincariol/instagram-agent-skill, open-gsd/gsd-core, chuspeeism/dashi-ppt-skill,
+  frankbria/ralph-claude-code, automazeio/ccpm, Adkid-Zephyr/anti-defensive-writing-Skill, Cocoon-AI/architecture-diagram-generator,
+  Louis-CFM/coucou, anthropics/claude-code-security-review, mromidev/claude-animated-shorts, rullerzhou-afk/clawd-on-desk,
+  SawyerHood/dev-browser, joeseesun/qiaomu-anything-to-notebooklm, fengshao1227/ccg-workflow, SaladDay/cc-switch-cli, tiann/hapi,
+  breaking-brake/cc-wf-studio, pierridotite/mobile-agent-testers, composio-community/open-claude-cowork,
+  Vincentwei1021/anything2explainer, graykode/abtop, Windy3f3f3f3f/how-claude-code-works, bangtutorial/bang-motion, chaseai-yt/council,
+  axtonliu/axton-obsidian-visual-skills, Alisa0808/vox-director, aiwithremy/claude-skills-llm-council, oh-my-mermaid/oh-my-mermaid,
+  Motionsites-AI/claude-skill, NarratorAI-Studio/narrator-ai-cli-skill, automazeio/vibeproxy, ding113/claude-code-hub,
+  alexgreensh/token-optimizer, Agentchengfeng/chengfeng-videocut-skills, elementalsouls/Claude-OSINT, wquguru/harness-books,
+  Chachamaru127/claude-code-harness, coder/claudecode.nvim, Haojae/scipilot-figure-skill, hotcoffeeshake/tong-jincheng-skill,
+  alejandrobalderas/claude-code-from-source, dominikmartn/nothing-design-skill, Astro-Han/karpathy-llm-wiki, kaitranntt/ccs,
+  zarazhangrui/lark-coding-agent-bridge, jherrodthomas/automotive-skills-suite, Windy3f3f3f3f/claude-code-from-scratch,
+  Vincentwei1021/video-talkcraft, anthropics/claude-agent-sdk-demos, supermemoryai/claude-supermemory, threerocks/hand-drawn-styles,
+  anthropics/claude-desktop-buddy, CoderLuii/HolyClaude, Piebald-AI/tweakcc, DrCatHicks/learning-opportunities, ovis-sh/ovis,
+  RobMitt/grill-me-skill, P4nda0s/reverse-skills, Jesseovo/last30days-skill-cn, lhfer/claude-howto-zh-cn, DreambigOu/ELI5,
+  VILA-Lab/Dive-into-Claude-Code, Leanmcp/gateway-skills, kubai087/kubai-icons, XiaoyeCodes/code-animation-prompts, aklofas/kicad-happy,
+  pchalasani/claude-code-tools, GuDaStudio/codexmcp, zubair-trabzada/ai-legal-claude, ballred/obsidian-claude-pkm, hanshuaikang/nezha,
+  Gabberflast/academic-pptx-skill, haidrrrry/claude-remotion-skill, juliye2025/evil-read-arxiv, Barty-Bart/motion-graphics,
+  tjboudreaux/cc-thinking-skills, tanweai/wooyun-legacy, gulucaptain/Best-Paper-Writing-Skill, sun168567/cc-desk-tunnel,
+  luyao618/Claude-Code-Source-Study, anthropics/launch-your-agent, disler/pi-vs-claude-code, mrpaidsocial/arcads-claude-code-mrpaidsocial,
+  carnot-tech/jinba-consulting-pptx-skill, manzaltu/claude-code-ide.el, JDhruv14/line-art-animation, mohitagw15856/pm-claude-skills,
+  hamen/material-3-skill, alexgreensh/attention-span, zubair-trabzada/ai-sales-team-claude, openedclaude/claude-reviews-claude,
+  everyinfra/seo-skills, zsyggg/paper-craft-skills, RefoundAI/lenny-skills, fujibee/agmsg, Vibha-Ramprakash/claude-video-effects,
+  freshtechbro/claudedesignskills, huangserva/skill-prompt-generator, dzhng/skills, lishix520/academic-paper-skills,
+  agentvivekkumar/dontbemichael, echris6/motion-video-kit, dvdsgl/claude-canvas, mbailey/voicemode,
+  liangdabiao/amazon-sorftime-research-MCP-skill, abdiraimov-otabek/dashboard-design-skill, skills-directory/skill-codex,
+  bevibing/tutor-skills, kurbaitaev/ghost-editor, m0n0x41d/haft, AnandChowdhary/continuous-claude,
+  itsdecodingai/building-a-coding-agent-from-scratch-course, onvoyage-ai/gtm-engineer-skills, borghei/Claude-Skills, cfrs2005/claude-init,
+  hesreallyhim/a-list-of-claude-code-agents, AgriciDaniel/banana-claude, dgreenheck/webgpu-claude-skill, d-kimuson/claude-code-viewer,
+  flyhero/antumi, Aaronontheweb/dotnet-skills, hoangnb24/repository-harness, CharlesWiltgen/Axiom, ChristopherKahler/paul,
+  adamlyttleapps/claude-skill-app-onboarding-questionnaire, rohunvora/x-research-skill, 199-biotechnologies/claude-deep-research-skill,
+  Aryanutkarsh/SeeCode, Spark-To-Paper-Skills/paperjury, andyhuo520/vibe-knowledge,
+  Sushegaad/Claude-Skills-Governance-Risk-and-Compliance, rampstackco/claude-skills, RchGrav/claudebox,
+  huangjia2019/claude-code-engineering, iamzifei/show-me-the-money, ai-maker-lab/HachimoDock, abubakarsiddik31/claude-skills-collection,
+  caozhiyuan/copilot-api, Jane-xiaoer/claude-skill-web-clone, GarethManning/education-agent-skills, zhnnky329/MathModeling-skills,
+  jezweb/claude-skills, cookjohn/cnki-skills, mohi-devhub/antivibe, wasabeef/claude-code-cookbook, johannesjo/parallel-code,
+  borski/travel-hacking-toolkit, Natfii/UnrealClaude, feicaiclub/video-spec-builder, anthropics/claude-code-base-action,
+  weiesky/cc-viewer, andrepimenta/claude-code-chat, sk-ruban/notchi, rossark0/rossark-motion-skill, nuphos/nuphos,
+  charlie947/motion-graphics-skills, leopard627/fire-your-seo-agency, AgriciDaniel/claude-youtube, ZingerLittleBee/Heeler,
+  MadAppGang/claudish, guanyang/open-agent-hub, AgentSystemLabs/agent-office, AThevon/genjutsu, arnabbagxd/Brand-building-skills,
+  # Gap review 2026-12-17: smaller repos in thinly covered classes (courses, hooks, statuslines, subagents, sandboxes, bridges, Vietnamese)
+  carlvellotti/claude-code-everyone-course, koki7o/claude-code-for-beginners, kousen/claude-code-training,
+  MarkShawn2020/DeepLearning.ai-Courses-ClaudeCode, ErlichLiu/claude-agent-sdk-master, Golden-Promise/vscode-cc-switch,
+  ai-hero-dev/ai-coding-crash-course, theaiautomators/claude-code-agentic-rag-series, FlorianBruniaux/claude-cowork-guide,
+  bozhouDev/14days-build-claude-code-cli, iamshaunjp/Claude-Code-Masterclass, longtundiary/ltd-ai-101,
+  coleam00/ai-transformation-workshop, Ruanweiqiao/claude-code-windows-setup, iam-veeramalla/claude-code-crash-course,
+  WanLanglin/-awesome-cc-harness, udacity/cd14715-claude-code-classroom, 777genius/agent-notifications, Ruya-AI/cozempic, infinri/Writ,
+  dazuiba/CCNotify, safedep/gryph, GowayLee/cchooks, ctoth/claudio, citedy/game-sounds, huangguang1999/ccstatusline-zh,
+  daniel3303/ClaudeCodeStatusLine, mnapoli/claude-usage-bar, ishefi/zellaude, zycck/claude-mods, darcyegb/ClaudeCodeAgents,
+  andrehuang/research-companion, FradSer/dotclaude, vanzan01/claude-code-sub-agent-collective, pixel-cellar/Claude-Code-Game-Studios,
+  backant-io/backant-agents, VishalJ99/claude-docker, ykdojo/safeclaw, neko-kai/claude-code-sandbox, allswebtech/hoprig,
+  orange2ai/claude-code-now, johnzfitch/claude-cowork-linux, ferrumclaudepilgrim/claude-code-android, elidickinson/pi-claude-bridge,
+  Wechat-ggGitHub/wechat-claude-code, AkaraChen/cc-remote, raysonmeng/agent-bridge,
+  PatrickStarVibe/VibeCodingAssistant-Connect-Your-Codex-And-Claude-Code, zhuyansen/agent-skills-hub, tammo1007/alyn, ed3dai/ed3d-plugins,
+  Blotato-Inc/blotato-skills, nicknisi/claude-plugins, Dev-GOM/claude-code-marketplace, xiaolai/claude-plugin-marketplace,
+  minhnv0807/ai-business-skills, Rylaispirit/cinematic-video-prompt-skill, manhit96/claude-code-vietnamese-fix,
+  andyluu98/vn-autocad-skill, finolabs/vietnamizer, XuHo-IT/Content-Agent-Kit]
 # Marketplaces whose listed plugin repos are added as candidates (even below min_stars).
 follow_marketplaces: [anthropics/claude-plugins-official]
 # Also read the manifest of every discovered marketplace to record `lists` edges (no new candidates).
