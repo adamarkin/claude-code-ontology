@@ -6,6 +6,8 @@ All schema/rules/sources versions follow semver. Registry refreshes are not list
 - `tools/map`: nested bubbles (group, type, topic) replace the spoke layout. Click to zoom in, breadcrumbs or Esc to go back, and a side panel follows the current bubble.
 - Regroup by type, topic or risk with animated dots; colour by type, risk or last update; click the legend to filter. Respects the reduced-motion setting.
 - UI review fixes: the address follows the bubble on screen (Back, reload and copied links work), keyboard focus is kept, controls fit on phones, the repo card no longer covers the zoom buttons, clearer last-update colours, and a message when the data cannot load. Small bubbles carry a name tag, the panel waits until a pinch ends, and short windows get a one-row header.
+- New Trending view: the repos whose star count changed most, as a flat field of bubbles (size: how much, colour and arrow: gained or lost). Period buttons resize the bubbles, and search, risk and the legend filter them. The repo card shows the change per period, and a star line once there are 4 snapshots.
+- Star changes come from the git history of `registry/instances.yaml`, so `build_map.py` needs a full clone. Only periods with a real snapshot are offered, and repos without an earlier count are not ranked.
 - Risk level 0 now reads "none detected" on the map. It only means the scan found no hooks, skill scripts or MCP setup.
 
 ## sources 0.2.1 (2026-12-17)
