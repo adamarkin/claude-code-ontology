@@ -1,4 +1,4 @@
-generated: '2026-12-17'
+generated: '2026-12-18'
 schema_version: 0.2.0
 rules_version: 0.2.0
 sources_version: 0.2.1
@@ -44,8 +44,8 @@ new_domain_values_from_marketplaces:
   workflow orchestration: 17
   mcp: 17
 new_marketplace_entry_keys:
-  dependencies: 1
   needs: 14
+  dependencies: 1
   value_type: 6
   path: 6
   defaultEnabled: 2
@@ -62,47 +62,47 @@ new_plugin_source_types:
 unclassified:
   count: 47
   frequent_terms:
-    coding: 7
     codex: 7
+    coding: 7
     session: 6
     github: 5
     mcp: 4
     api: 4
     opencode: 4
     cli: 4
-    open-source: 3
     free: 3
+    open-source: 3
     engine: 3
-    copilot: 3
     local: 3
+    copilot: 3
     source: 3
     terminal: 3
-    live: 3
     one: 3
-    cursor: 3
+    live: 3
     kimi: 3
+    cursor: 3
     model: 3
   top_repos:
-  - Gathin23/cleanyourtv (65182) Debloat any Android or Google TV over Wi-Fi and get an Apple TV-style home.
+  - Gathin23/cleanyourtv (65256) Debloat any Android or Google TV over Wi-Fi and get an Apple TV-style home.
   - jeecgboot/JeecgBoot (48818) 一款免费开源的 AI 低代码平台，也是 AI 时代构建复杂业务系统的开源基座！权限、多租户、工作流、报表、大屏、AI 知识库等通用能力开箱即用，AI 只需生成业务差异部分。AI S
-  - reactive-resume/reactive-resume (46675) A one-of-a-kind resume builder that keeps your privacy in mind. Completely secure, customi
-  - BloopAI/vibe-kanban (29026) Get 10X more out of Claude Code, Codex or any coding agent
-  - kyegomez/OpenMythos (14931) A theoretical reconstruction of the Claude Mythos architecture, built from first principle
-  - 'friuns2/BlackFriday-GPTs-Prompts (9978) List of free GPTs that doesn''t require plus subscription '
+  - reactive-resume/reactive-resume (46691) A one-of-a-kind resume builder that keeps your privacy in mind. Completely secure, customi
+  - BloopAI/vibe-kanban (29034) Get 10X more out of Claude Code, Codex or any coding agent
+  - kyegomez/OpenMythos (14932) A theoretical reconstruction of the Claude Mythos architecture, built from first principle
+  - 'friuns2/BlackFriday-GPTs-Prompts (9979) List of free GPTs that doesn''t require plus subscription '
   - xixu-me/xget (8224) Ultra-high-performance, secure, all-in-one acceleration engine for developer resources
-  - anthropics/claude-code-security-review (7385) An AI-powered security review GitHub Action using Claude to analyze code changes for secur
-  - XinaTian/MROffice (4476) MR Office is now part of MRNote → github.com/mrnote-ai/MRNote. The open-source editors clo
-  - simonlin1212/Vibe-Research (4309) Vibe-Research：A 股、美股、港股的投研工作台 · 自选与持仓、每日复盘、产业资讯、产业研究、个股深挖、回测、研报库，216 个数据端点。支持 Claude Code、
-  - 'Natively-AI-assistant/natively-cluely-ai-assistant (3543) Natively: AI meeting assistant, interview copilot and note taker.  Free with your
+  - anthropics/claude-code-security-review (7394) An AI-powered security review GitHub Action using Claude to analyze code changes for secur
+  - XinaTian/MROffice (4475) MR Office is now part of MRNote → github.com/mrnote-ai/MRNote. The open-source editors clo
+  - simonlin1212/Vibe-Research (4312) Vibe-Research：A 股、美股、港股的投研工作台 · 自选与持仓、每日复盘、产业资讯、产业研究、个股深挖、回测、研报库，216 个数据端点。支持 Claude Code、
+  - 'Natively-AI-assistant/natively-cluely-ai-assistant (3549) Natively: AI meeting assistant, interview copilot and note taker.  Free with your
     own API '
   - alejandrobalderas/claude-code-from-source (3027) Architecture, patterns & internals of Anthropic's AI coding agent — reverse-engineered fro
   - jherrodthomas/automotive-skills-suite (2877) 100+ installable Claude skills covering Engineering areas such as, ISO 26262 functional sa
   - VILA-Lab/Dive-into-Claude-Code (2290) A Systematic Analysis and Discussion of Claude Code for Designing Today's and Future AI Ag
   - GuDaStudio/codexmcp (2005) Enable seamless collaboration between Claude Code and Codex, transforming from a single ag
   - s0xDk/ghostty-blackhole (1717) Ghostty Blackhole puts a real, ray-traced black hole inside your terminal. It grows as Cla
-  - wilwaldon/Claude-Code-Frontend-Design-Toolkit (1464) Everything I've found that actually makes Claude Code output better-looking frontends.
+  - wilwaldon/Claude-Code-Frontend-Design-Toolkit (1467) Everything I've found that actually makes Claude Code output better-looking frontends.
     Ski
-  - wmpeng/codingplan (1412) 国内主流 AI 平台的 Coding Plan对比：Claude Code、Codex、Cursor、Antigravity、GitHub Copilot、OpenCode、Com
+  - wmpeng/codingplan (1415) 国内主流 AI 平台的 Coding Plan对比：Claude Code、Codex、Cursor、Antigravity、GitHub Copilot、OpenCode、Com
   - 'RonitSachdev/ccundo (1399) [claude now natively supports this feature] ccundo seamlessly integrates with Claude Code '
   - ntegrals/10x (1372) ⚡️ 10x - Up to 20x faster AI coding with multi-step Superpowers. Open-source agent with sm
 schema_examples_in_another_class: {}
@@ -111,6 +111,7 @@ low_confidence:
 - 'obra/superpowers: A2-plugin vs A1-skill-collection (0.59)'
 - 'affaan-m/ECC: B3-memory vs A2-plugin (0.53)'
 - 'anthropics/skills: A3-marketplace vs A1-skill-collection (0.59)'
+- 'Leonxlnx/taste-skill: A2-plugin vs A1-skill-collection (0.59)'
 - 'JuliusBrussee/caveman: B1-router vs A2-plugin (0.53)'
 - 'addyosmani/agent-skills: A2-plugin vs A1-skill-collection (0.59)'
 - 'thedotmack/claude-mem: B3-memory vs A3-marketplace (0.53)'
@@ -131,4 +132,3 @@ low_confidence:
 - 'Imbad0202/academic-research-skills: A2-plugin vs A1-skill-collection (0.59)'
 - 'obsidianmd/obsidian-skills: A2-plugin vs A1-skill-collection (0.59)'
 - 'herdrdev/herdr: A1-skill vs B4-orchestrator (0.5)'
-- 'DeusData/codebase-memory-mcp: B3-memory vs A2-plugin (0.53)'

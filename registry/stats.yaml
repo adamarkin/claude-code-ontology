@@ -1,26 +1,26 @@
-generated: '2026-12-17'
+generated: '2026-12-18'
 schema_version: 0.2.0
 rules_version: 0.2.0
 sources_version: 0.2.1
-repos: 2037
+repos: 2036
 dropped_not_relevant: 1
-github_api_calls: 2168
+github_api_calls: 1687
 by_root:
-  Extension: 1277
+  Extension: 1276
   Harness: 513
   Knowledge: 183
   unclassified: 47
   Platform: 17
 by_class:
   A1-skill: 161
-  A1-skill-collection: 134
+  A1-skill-collection: 135
   A1-subagent-pack: 21
   A1-command-pack: 8
-  A1-hook: 39
+  A1-hook: 38
   A1-statusline: 13
-  A1-mcp-server: 40
-  A2-plugin: 621
-  A3-marketplace: 170
+  A1-mcp-server: 39
+  A2-plugin: 620
+  A3-marketplace: 171
   A4-framework: 70
   B1-router: 92
   B2-usage: 58
@@ -31,22 +31,22 @@ by_class:
   B7-bridge: 14
   B8-installer: 9
   B9-sandbox: 31
-  C1-awesome-list: 67
+  C1-awesome-list: 66
   C2-auto-index: 5
-  C3-guide: 94
+  C3-guide: 95
   C4-template: 17
   D1-sdk: 3
   D2-standard: 2
   D3-agent: 12
   unclassified: 47
 repos_with_primitive:
-  skill: 1292
-  memory: 806
-  subagent: 384
+  skill: 1293
+  memory: 807
+  subagent: 385
   skill-script: 367
-  hook: 366
+  hook: 367
   command: 350
-  mcp-server: 327
+  mcp-server: 325
   settings: 188
   statusline: 103
   output-style: 19
@@ -54,68 +54,68 @@ repos_with_primitive:
 facets:
   packaging:
     marketplace: 776
-    package: 554
+    package: 555
     loose: 411
-    none: 173
-    plugin: 123
+    none: 172
+    plugin: 122
   coupling:
-    in-process: 1277
+    in-process: 1276
     wraps-process: 369
     none: 242
     reads-artifacts: 144
     sdk: 5
   execution_risk:
-    0: 1041
-    3: 459
-    2: 333
-    1: 204
+    0: 1044
+    3: 456
+    2: 334
+    1: 202
   authority:
     individual: 1359
-    organization: 662
+    organization: 661
     official: 16
   curation:
-    n/a: 1791
-    bulk: 174
-    hand-picked: 67
+    n/a: 1790
+    bulk: 175
+    hand-picked: 66
     auto-crawled: 5
   portability:
     claude-code-only: 1004
-    multi-agent: 997
+    multi-agent: 996
     mcp-client: 36
   script:
     latin: 1418
     other: 388
-    cjk: 227
+    cjk: 226
     cyrillic: 4
   function:
-    workflow: 262
+    workflow: 263
     ui: 256
-    orchestration: 254
+    orchestration: 253
     usage-cost: 214
-    design: 168
+    design: 167
     memory: 166
     routing: 141
     observability: 141
     data: 131
-    content: 127
-    security: 124
+    content: 126
+    security: 123
     research: 121
     testing: 63
-    devops: 57
-    docs: 46
+    devops: 56
+    docs: 45
   domain:
     development: 800
-    unspecified: 692
-    productivity: 250
+    unspecified: 691
+    productivity: 249
     automation: 194
-    design: 174
+    design: 173
     science: 128
     learning: 113
-    security: 105
+    security: 104
     deployment: 96
     monitoring: 87
-    game: 53
     testing: 53
+    game: 52
     database: 41
     finance: 30
-low_confidence: 665
+low_confidence: 667
