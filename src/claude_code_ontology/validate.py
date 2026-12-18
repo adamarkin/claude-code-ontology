@@ -48,8 +48,8 @@ def validate(onto: Ontology, registry: Path | None = REGISTRY_DIR) -> list[str]:
         seen.add(rid)
         if rule.get("class") not in classes:
             errors.append(f"rules: {rid} targets unknown class {rule.get('class')}")
-        if not isinstance(rule.get("weight"), int):
-            errors.append(f"rules: {rid} weight must be an integer")
+        if not isinstance(rule.get("weight"), int | float) or rule["weight"] <= 0:
+            errors.append(f"rules: {rid} weight must be a positive number")
         when = rule.get("when", {})
         if not when:
             errors.append(f"rules: {rid} has no conditions")

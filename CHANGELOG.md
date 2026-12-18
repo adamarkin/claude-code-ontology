@@ -2,6 +2,14 @@
 
 All schema/rules/sources versions follow semver. Registry refreshes are not listed here (see `registry/changes/`).
 
+## rules 0.2.1 (2026-12-17)
+- Skills bundled with an app no longer win a tie against what the app does (`*-skills-app` rules weigh 3.5; weights may now be decimals).
+- New rules for repos that had no class or the wrong one: source-code analyses and courses (C3), prompt-only subagent packs (A1), skill suites (A1), AI gateways (B1), task boards (B4), session devtools (B6), repos named `...mcp` (A1).
+- More words for status bars, terminal UIs, launchers, remote sessions and one-click setups. "Tool usage" no longer counts as cost tracking.
+- On the registry of 2026-12-17: 96 repos change class, and unclassified drops from 47 to 26. Many of those 26 are apps with no real link to Claude Code, so no class is forced on them.
+- Agreement with the LLM review of 2026-12-16, on the half of the repos not used for tuning: 75.6% before, 76.7% after. The verdicts are LLM judgments, not ground truth.
+- The registry shows the new classes after the next refresh.
+
 ## map (2026-12-17)
 - `tools/map`: nested bubbles (group, type, topic) replace the spoke layout. Click to zoom in, breadcrumbs or Esc to go back, and a side panel follows the current bubble.
 - Regroup by type, topic or risk with animated dots; colour by type, risk or last update; click the legend to filter. Respects the reduced-motion setting.

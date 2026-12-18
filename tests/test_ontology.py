@@ -105,3 +105,31 @@ def test_seed_skips_relevance_filter():
     plain, seed = meta("ccusage", "npx ccusage"), {**meta("ccusage", "npx ccusage"), "_seed": True}
     assert classify_all(ONTO, NoNetwork(token=""), {"a": plain}, observed, log=lambda _: None)[0] == []
     assert len(classify_all(ONTO, NoNetwork(token=""), {"a": seed}, observed, log=lambda _: None)[0]) == 1
+
+
+def test_bundled_skills_do_not_win_a_tie_against_the_purpose():
+    tree = {"paths": [f"skills/s{i}/SKILL.md" for i in range(5)] + [f"src/a{i}.ts" for i in range(60)]}
+    assert classify(ONTO, meta("x", "App with a discord connection for Claude"), tree)["class"] == "B5-frontend"
+    # with no other evidence the bundled skills still decide
+    assert classify(ONTO, meta("x", "claude"), tree)["class"] == "A1-skill-collection"
+
+
+def test_tool_usage_is_not_cost_tracking():
+    viewer = classify(ONTO, meta("quest", "Animation viewer for Claude Code sessions, reacts to tool usage"), {"paths": ["main.go"]})
+    assert viewer["class"] == "B6-observability"
+    assert classify(ONTO, meta("meter", "Track Claude Code usage"), {"paths": ["main.go"]})["class"] == "B2-usage"
+
+
+def test_analyses_and_courses_are_guides():
+    for name, desc in (("from-source", "Architecture and internals of Claude Code, reverse-engineered from source maps"), ("claude-101", "Claude for everyone")):
+        assert classify(ONTO, meta(name, desc), {"paths": ["README.md"]})["class"] == "C3-guide"
+
+
+def test_prompt_only_agent_pack_and_status_bar():
+    assert classify(ONTO, meta("qa", "A set of useful QA agents for Claude Code."), {"paths": ["karen.md"]})["class"] == "A1-subagent-pack"
+    assert classify(ONTO, meta("bar", "Claude Code-aware status bar plugin for Zellij"), {"paths": ["src/main.rs"]})["class"] == "A1-statusline"
+
+
+def test_unrelated_app_stays_unclassified():
+    tree = {"paths": [f"src/a{i}.ts" for i in range(60)]}
+    assert classify(ONTO, meta("resume", "A one-of-a-kind resume builder that keeps your privacy in mind"), tree)["class"] == "unclassified"
