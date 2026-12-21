@@ -147,7 +147,8 @@ def classify(onto: Ontology, meta: dict, tree: dict | None) -> dict:
     else:
         curation = "n/a"
 
-    if re.search(onto.rules.get("multi_agent_regex", "$^"), text, re.IGNORECASE):
+    codex_manifest = count_paths(paths, "/.agents/plugins/marketplace.json") or count_paths(paths, ".codex-plugin/plugin.json")
+    if codex_manifest or re.search(onto.rules.get("multi_agent_regex", "$^"), text, re.IGNORECASE):
         portability = "multi-agent"
     elif set(prims) - {"memory", "settings"} == {"mcp-server"} or best in ("A1-mcp-server", "B7-bridge"):
         portability = "mcp-client"

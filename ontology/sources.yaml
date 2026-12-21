@@ -1,6 +1,6 @@
 # CCO discovery sources: where `cco refresh` looks for candidate repos.
 # Search API budget: 30 req/min with a token. Each topic or query costs ceil(max_per_seed / 100) calls.
-version: 0.2.1
+version: 0.2.2
 min_stars: 100           # repos found by search below this are skipped (marketplace-listed repos are kept)
 max_per_seed: 100
 relevance_regex: "claude|anthropic|agent.?skills?|\\bskill\\b|mcp"
@@ -96,7 +96,10 @@ seeds: [anthropics/claude-code, anthropics/claude-plugins-official, anthropics/c
   PatrickStarVibe/VibeCodingAssistant-Connect-Your-Codex-And-Claude-Code, zhuyansen/agent-skills-hub, tammo1007/alyn, ed3dai/ed3d-plugins,
   Blotato-Inc/blotato-skills, nicknisi/claude-plugins, Dev-GOM/claude-code-marketplace, xiaolai/claude-plugin-marketplace,
   minhnv0807/ai-business-skills, Rylaispirit/cinematic-video-prompt-skill, manhit96/claude-code-vietnamese-fix,
-  andyluu98/vn-autocad-skill, finolabs/vietnamizer, XuHo-IT/Content-Agent-Kit]
+  andyluu98/vn-autocad-skill, finolabs/vietnamizer, XuHo-IT/Content-Agent-Kit,
+  # Gap review 2026-12-19: skill repos from a list of 30 popular agent skills that discovery missed (100+ stars)
+  earthtojake/text-to-cad, majidmanzarpour/blender-game-skills, mrgoonie/claudekit-skills, raphaelsalaja/web-kits,
+  remotion-dev/skills, openai/skills, openai/plugins, vercel-labs/agent-browser, vercel-labs/skills, OpenMontageInc/OpenMontage]
 # Marketplaces whose listed plugin repos are added as candidates (even below min_stars).
 follow_marketplaces: [anthropics/claude-plugins-official]
 # Also read the manifest of every discovered marketplace to record `lists` edges (no new candidates).
