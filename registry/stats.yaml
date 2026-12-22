@@ -1,25 +1,25 @@
-generated: '2026-12-21'
+generated: '2026-12-22'
 schema_version: 0.2.0
 rules_version: 0.2.1
 sources_version: 0.2.1
-repos: 2046
+repos: 2038
 dropped_not_relevant: 1
-github_api_calls: 1644
+github_api_calls: 1673
 by_root:
-  Extension: 1249
+  Extension: 1242
   Harness: 559
-  Knowledge: 194
+  Knowledge: 193
   unclassified: 25
   Platform: 19
 by_class:
   A1-skill: 142
-  A1-skill-collection: 109
+  A1-skill-collection: 101
   A1-subagent-pack: 25
   A1-command-pack: 8
   A1-hook: 37
   A1-statusline: 14
   A1-mcp-server: 39
-  A2-plugin: 619
+  A2-plugin: 620
   A3-marketplace: 173
   A4-framework: 83
   B1-router: 98
@@ -34,88 +34,88 @@ by_class:
   C1-awesome-list: 66
   C2-auto-index: 5
   C3-guide: 105
-  C4-template: 18
+  C4-template: 17
   D1-sdk: 3
   D2-standard: 2
   D3-agent: 14
   unclassified: 25
 repos_with_primitive:
-  skill: 1302
-  memory: 804
+  skill: 1293
+  memory: 803
   subagent: 387
   skill-script: 369
-  hook: 364
+  hook: 363
   command: 350
-  mcp-server: 325
-  settings: 190
+  mcp-server: 326
+  settings: 191
   statusline: 103
   output-style: 20
   lsp-server: 12
 facets:
   packaging:
     marketplace: 778
-    package: 588
-    loose: 386
-    none: 172
-    plugin: 122
+    package: 587
+    loose: 378
+    none: 171
+    plugin: 124
   coupling:
-    in-process: 1249
+    in-process: 1242
     wraps-process: 404
-    none: 233
+    none: 232
     reads-artifacts: 155
     sdk: 5
   execution_risk:
-    0: 1041
-    3: 471
-    2: 330
+    0: 1034
+    3: 472
+    2: 328
     1: 204
   authority:
-    individual: 1363
-    organization: 667
+    individual: 1354
+    organization: 668
     official: 16
   curation:
-    n/a: 1798
+    n/a: 1790
     bulk: 177
     hand-picked: 66
     auto-crawled: 5
   portability:
-    multi-agent: 1010
-    claude-code-only: 996
+    multi-agent: 1003
+    claude-code-only: 995
     mcp-client: 40
   script:
-    latin: 1419
-    other: 399
-    cjk: 224
+    latin: 1416
+    other: 393
+    cjk: 225
     cyrillic: 4
   function:
     workflow: 264
     ui: 256
     orchestration: 256
-    usage-cost: 214
-    design: 167
-    memory: 163
-    routing: 148
+    usage-cost: 215
+    design: 166
+    memory: 164
+    routing: 144
     observability: 143
     data: 129
-    content: 126
-    security: 125
-    research: 120
+    content: 127
+    security: 124
+    research: 119
     testing: 66
-    devops: 56
+    devops: 55
     docs: 45
   domain:
     development: 797
-    unspecified: 697
-    productivity: 251
+    unspecified: 692
+    productivity: 250
     automation: 196
-    design: 173
-    science: 127
+    design: 172
+    science: 126
     learning: 115
-    security: 106
-    deployment: 95
+    security: 105
+    deployment: 94
     monitoring: 89
     testing: 55
     game: 54
     database: 41
     finance: 30
-low_confidence: 676
+low_confidence: 669
