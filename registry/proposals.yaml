@@ -1,4 +1,4 @@
-generated: '2026-12-22'
+generated: '2026-12-23'
 schema_version: 0.2.0
 rules_version: 0.2.1
 sources_version: 0.2.1
@@ -9,7 +9,7 @@ new_domain_values_from_marketplaces:
   discipline: 83
   tool: 78
   developer-tools: 75
-  sales-marketing: 53
+  sales-marketing: 55
   marketing: 47
   ai-ml: 46
   compliance: 44
@@ -20,9 +20,9 @@ new_domain_values_from_marketplaces:
   strategy: 38
   framework: 38
   integration: 37
+  creative: 35
   research: 35
   frontend: 35
-  creative: 33
   tooling: 32
   performance: 31
   commands: 30
@@ -74,28 +74,28 @@ unclassified:
     terminal: 3
     cli: 3
   top_repos:
-  - Gathin23/cleanyourtv (65854) Debloat any Android or Google TV over Wi-Fi and get an Apple TV-style home.
-  - jeecgboot/JeecgBoot (48856) 一款免费开源的 AI 低代码平台，也是 AI 时代构建复杂业务系统的开源基座！权限、多租户、工作流、报表、大屏、AI 知识库等通用能力开箱即用，AI 只需生成业务差异部分。AI S
-  - reactive-resume/reactive-resume (46775) A one-of-a-kind resume builder that keeps your privacy in mind. Completely secure, customi
-  - kyegomez/OpenMythos (14937) A theoretical reconstruction of the Claude Mythos architecture, built from first principle
-  - 'friuns2/BlackFriday-GPTs-Prompts (9981) List of free GPTs that doesn''t require plus subscription '
-  - xixu-me/xget (8227) Ultra-high-performance, secure, all-in-one acceleration engine for developer resources
-  - anthropics/claude-code-security-review (7422) An AI-powered security review GitHub Action using Claude to analyze code changes for secur
-  - XinaTian/MROffice (4610) MR Office is now part of MRNote → github.com/mrnote-ai/MRNote. The open-source editors clo
-  - simonlin1212/Vibe-Research (4337) Vibe-Research：A 股、美股、港股的投研工作台 · 自选与持仓、每日复盘、产业资讯、产业研究、个股深挖、回测、研报库，216 个数据端点。支持 Claude Code、
-  - 'Natively-AI-assistant/natively-cluely-ai-assistant (3568) Natively: open-source real-time AI meeting assistant, interview copilot and note
+  - Gathin23/cleanyourtv (66095) Debloat any Android or Google TV over Wi-Fi and get an Apple TV-style home.
+  - jeecgboot/JeecgBoot (48857) 一款免费开源的 AI 低代码平台，也是 AI 时代构建复杂业务系统的开源基座！权限、多租户、工作流、报表、大屏、AI 知识库等通用能力开箱即用，AI 只需生成业务差异部分。AI S
+  - reactive-resume/reactive-resume (46811) A one-of-a-kind resume builder that keeps your privacy in mind. Completely secure, customi
+  - kyegomez/OpenMythos (14940) A theoretical reconstruction of the Claude Mythos architecture, built from first principle
+  - 'friuns2/BlackFriday-GPTs-Prompts (9984) List of free GPTs that doesn''t require plus subscription '
+  - xixu-me/xget (8225) Ultra-high-performance, secure, all-in-one acceleration engine for developer resources
+  - anthropics/claude-code-security-review (7431) An AI-powered security review GitHub Action using Claude to analyze code changes for secur
+  - XinaTian/MROffice (4886) MR Office is now part of MRNote → github.com/mrnote-ai/MRNote. The open-source editors clo
+  - simonlin1212/Vibe-Research (4343) Vibe-Research：A 股、美股、港股的投研工作台 · 自选与持仓、每日复盘、产业资讯、产业研究、个股深挖、回测、研报库，216 个数据端点。支持 Claude Code、
+  - 'Natively-AI-assistant/natively-cluely-ai-assistant (3575) Natively: open-source real-time AI meeting assistant, interview copilot and note
     taker for'
   - s0xDk/ghostty-blackhole (1716) Ghostty Blackhole puts a real, ray-traced black hole inside your terminal. It grows as Cla
-  - wilwaldon/Claude-Code-Frontend-Design-Toolkit (1476) Everything I've found that actually makes Claude Code output better-looking frontends.
+  - wilwaldon/Claude-Code-Frontend-Design-Toolkit (1477) Everything I've found that actually makes Claude Code output better-looking frontends.
     Ski
-  - 'RonitSachdev/ccundo (1399) [claude now natively supports this feature] ccundo seamlessly integrates with Claude Code '
+  - 'RonitSachdev/ccundo (1398) [claude now natively supports this feature] ccundo seamlessly integrates with Claude Code '
   - ntegrals/10x (1373) ⚡️ 10x - Up to 20x faster AI coding with multi-step Superpowers. Open-source agent with sm
-  - griffinmartin/opencode-claude-auth (1331) OpenCode 2 plugin that uses your existing Claude Code credentials — no separate login need
+  - griffinmartin/opencode-claude-auth (1332) OpenCode 2 plugin that uses your existing Claude Code credentials — no separate login need
   - anthropics/claude-code-base-action (1109) This repo is a mirror of the contents of base-action in https://github.com/anthropics/clau
-  - 'persiyanov/herdr-reviewr (1068) Review your agent''s diff in a terminal pane and send comments back to Claude Code, Codex, '
-  - AgentSystemLabs/agent-office (1009) A cartoon 3D office where your team hires Claude Code workers at desks, shares live termin
+  - 'persiyanov/herdr-reviewr (1069) Review your agent''s diff in a terminal pane and send comments back to Claude Code, Codex, '
+  - AgentSystemLabs/agent-office (1011) A cartoon 3D office where your team hires Claude Code workers at desks, shares live termin
   - prajwalshettydev/UnrealGenAISupport (690) Unreal Engine plugin for LLM/GenAI models & MCP UE5 server. OpenAI GPT-5, Deepseek R1, Cla
-  - 'SiriLee/dsh-rewind (360) DSH 插件：便捷无感的同窗口内对话回退，从不新建分支；自带轻量工作区备份，可一并还原文件（Claude Code /rewind 语义）。 ·  DSH plugin: effo'
+  - 'SiriLee/dsh-rewind (361) DSH 插件：便捷无感的同窗口内对话回退，从不新建分支；自带轻量工作区备份，可一并还原文件（Claude Code /rewind 语义）。 ·  DSH plugin: effo'
 schema_examples_in_another_class: {}
 low_confidence:
 - 'mattpocock/skills: A2-plugin vs A1-skill-collection (0.59)'
@@ -107,19 +107,19 @@ low_confidence:
 - 'addyosmani/agent-skills: A2-plugin vs A1-skill-collection (0.59)'
 - 'thedotmack/claude-mem: B3-memory vs A3-marketplace (0.53)'
 - 'paperclipai/paperclip: A4-framework vs B4-orchestrator (0.5)'
-- 'Panniantong/Agent-Reach: B3-memory vs A1-skill (0.53)'
-- 'nexu-io/open-design: B5-frontend vs A2-plugin (0.55)'
 - 'tt-a1i/archify: A1-skill vs B6-observability (0.54)'
+- 'nexu-io/open-design: B5-frontend vs A2-plugin (0.55)'
 - 'ruvnet/RuView: B6-observability vs A3-marketplace (0.55)'
 - 'pingdotgg/t3code: B4-orchestrator vs A1-skill-collection (0.53)'
 - 'cheaper-inference/OmniRoute: B1-router vs B2-usage (0.5)'
 - 'ruvnet/ruflo: B4-orchestrator vs A3-marketplace (0.53)'
 - 'ComposioHQ/awesome-claude-skills: A1-skill-collection vs A4-framework (0.55)'
-- 'asgeirtj/system_prompts_leaks: A4-framework vs C3-guide (0.52)'
 - 'shanraisshan/claude-code-best-practice: C3-guide vs A4-framework (0.56)'
+- 'asgeirtj/system_prompts_leaks: A4-framework vs C3-guide (0.52)'
 - 'code-yeongyu/oh-my-openagent: B4-orchestrator vs B5-frontend (0.5)'
 - 'emilkowalski/skills: A2-plugin vs A1-skill-collection (0.59)'
 - 'Imbad0202/academic-research-skills: A2-plugin vs A1-skill-collection (0.59)'
 - 'obsidianmd/obsidian-skills: A2-plugin vs A1-skill-collection (0.59)'
 - 'herdrdev/herdr: B4-orchestrator vs A1-skill (0.53)'
 - 'yetone/magpie: B5-frontend vs A1-skill-collection (0.53)'
+- 'DeusData/codebase-memory-mcp: B3-memory vs A2-plugin (0.53)'
