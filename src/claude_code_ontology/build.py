@@ -71,8 +71,9 @@ def _github_repo_from_source(src) -> str | None:
     if not isinstance(src, dict):
         return None  # a string is a relative path inside the marketplace repo
     url = str(src.get("url") or src.get("repo") or "")
-    m = re.search(r"github\.com[/:]([\w.-]+/[\w.-]+?)(?:\.git)?/?$", url) or re.fullmatch(r"([\w.-]+/[\w.-]+)", url)
-    return m.group(1) if m else None
+    # an owner has no dots: "../user" would become another API path (/repos/../user)
+    m = re.search(r"github\.com[/:](\w[\w-]*/[\w.-]+?)(?:\.git)?/?$", url) or re.fullmatch(r"(\w[\w-]*/[\w.-]+)", url)
+    return m.group(1) if m and m.group(1).split("/")[1] not in (".", "..") else None
 
 
 def crawl(onto: Ontology, gh: GitHub, log=print, limit: int | None = None) -> tuple[dict, dict]:
@@ -205,7 +206,8 @@ def proposals(onto: Ontology, instances: list[dict], observed: dict) -> dict:
     known_keys = set(schema.get("known_manifest_keys", []))
     new_keys = {k: n for k, n in observed["manifest_keys"].items() if k not in known_keys}
     if new_keys:
-        out["new_marketplace_entry_keys"] = new_keys
+        top = sorted(new_keys.items(), key=lambda kv: -kv[1])[:200]  # anyone can write a manifest: no megabyte of keys in the public file
+        out["new_marketplace_entry_keys"] = {k[:60]: n for k, n in top}
     known_src = set(schema.get("known_source_types", []))
     new_src = {k: n for k, n in observed["source_types"].items() if k not in known_src}
     if new_src:

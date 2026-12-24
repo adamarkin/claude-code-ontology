@@ -10,7 +10,7 @@ import pytest
 from test_ontology import meta
 
 from claude_code_ontology import github
-from claude_code_ontology.build import _github_repo_from_source, _read_marketplace, classify_all, crawl
+from claude_code_ontology.build import _github_repo_from_source, _read_marketplace, classify_all, crawl, proposals
 from claude_code_ontology.github import GitHub
 from claude_code_ontology.ontology import Ontology, dump_yaml, load_yaml
 
@@ -85,6 +85,21 @@ def test_normal_marketplace_is_read():
     plugins = [{"name": "a", "source": {"source": "github", "repo": "o/a"}}, {"source": {"url": "https://github.com/o/b.git"}}, {"source": "./c"}]
     assert _read_marketplace({"plugins": plugins}, observed()) == {"o/a", "o/b"}
     assert _github_repo_from_source({"repo": "o/a"}) == "o/a"
+
+
+def test_a_source_cannot_name_another_api_path():
+    for bad in ("../user", "./x", "o/..", "https://github.com/../user"):
+        assert _github_repo_from_source({"repo": bad}) is None, bad
+    for good in ("my-org/a.b_c", "https://github.com/some_emu/.github"):
+        assert _github_repo_from_source({"url": good}) == good.removeprefix("https://github.com/")
+
+
+def test_manifest_keys_in_the_public_proposals_are_bounded():
+    obs = observed()
+    _read_marketplace({"plugins": [{"k" * 300_000: 1, **{f"key{i}": 1 for i in range(1000)}}]}, obs)
+    keys = proposals(ONTO, [], obs)["new_marketplace_entry_keys"]
+    assert len(keys) <= 200
+    assert max(map(len, keys)) <= 60
 
 
 def test_connection_lost_while_reading_is_tried_again(monkeypatch):
