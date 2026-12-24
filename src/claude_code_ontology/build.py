@@ -61,10 +61,16 @@ STOP = {
 }
 
 
+def listed_plugins(manifest) -> list:
+    """The plugins of a marketplace.json. Anyone can write that file, so it may hold any JSON."""
+    plugins = manifest.get("plugins") if isinstance(manifest, dict) else None
+    return plugins if isinstance(plugins, list) else []
+
+
 def _github_repo_from_source(src) -> str | None:
-    if isinstance(src, str):
-        return None  # relative path inside the marketplace repo
-    url = (src or {}).get("url") or (src or {}).get("repo") or ""
+    if not isinstance(src, dict):
+        return None  # a string is a relative path inside the marketplace repo
+    url = str(src.get("url") or src.get("repo") or "")
     m = re.search(r"github\.com[/:]([\w.-]+/[\w.-]+?)(?:\.git)?/?$", url) or re.fullmatch(r"([\w.-]+/[\w.-]+)", url)
     return m.group(1) if m else None
 
@@ -98,7 +104,7 @@ def crawl(onto: Ontology, gh: GitHub, log=print, limit: int | None = None) -> tu
         manifest = gh.file_json(mk, ".claude-plugin/marketplace.json") or {}
         listed = _read_marketplace(manifest, observed)
         observed["lists"][mk] = sorted(listed)
-        log(f"marketplace {mk}: {len(manifest.get('plugins', []))} plugins, {len(listed)} external GitHub repos")
+        log(f"marketplace {mk}: {len(listed_plugins(manifest))} plugins, {len(listed)} external GitHub repos")
         for full in sorted(listed):
             if full not in cands:
                 add([gh.repo(full)], keep_low=True)
@@ -110,16 +116,16 @@ def crawl(onto: Ontology, gh: GitHub, log=print, limit: int | None = None) -> tu
     return cands, observed
 
 
-def _read_marketplace(manifest: dict, observed: dict) -> set[str]:
+def _read_marketplace(manifest, observed: dict) -> set[str]:
     listed = set()
-    for plugin in manifest.get("plugins", []) or []:
+    for plugin in listed_plugins(manifest):
         if not isinstance(plugin, dict):
             continue
         observed["manifest_keys"].update(plugin.keys())
         if plugin.get("category"):
             observed["categories"][str(plugin["category"]).lower()] += 1
         source = plugin.get("source")
-        observed["source_types"]["path" if isinstance(source, str) else str((source or {}).get("source"))] += 1
+        observed["source_types"]["path" if isinstance(source, str) else str(source.get("source") if isinstance(source, dict) else None)] += 1
         full = _github_repo_from_source(source)
         if full:
             listed.add(full)
@@ -135,7 +141,7 @@ def classify_all(onto: Ontology, gh: GitHub, cands: dict, observed: dict, worker
         if ".claude-plugin/marketplace.json" in paths and meta["full_name"] not in observed["lists"]:
             manifest = gh.file_json(meta["full_name"], ".claude-plugin/marketplace.json")
             if manifest is not None:
-                meta = {**meta, "_plugins_listed": len(manifest.get("plugins", []) or [])}
+                meta = {**meta, "_plugins_listed": len(listed_plugins(manifest))}
                 manifests[meta["full_name"]] = manifest
         elif meta["full_name"] in observed["lists"]:
             meta = {**meta, "_plugins_listed": max(len(observed["lists"][meta["full_name"]]), 2)}
