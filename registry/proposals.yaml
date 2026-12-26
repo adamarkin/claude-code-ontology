@@ -1,4 +1,4 @@
-generated: '2026-12-25'
+generated: '2026-12-26'
 schema_version: 0.2.0
 rules_version: 0.2.1
 sources_version: 0.2.1
@@ -67,35 +67,35 @@ unclassified:
     session: 4
     mcp: 3
     free: 3
-    codex: 3
     api: 3
+    codex: 3
     local: 3
     live: 3
     terminal: 3
     cli: 3
   top_repos:
-  - Gathin23/cleanyourtv (66489) Debloat any Android or Google TV over Wi-Fi and get an Apple TV-style home.
-  - jeecgboot/JeecgBoot (48863) 一款免费开源的 AI 低代码平台，也是 AI 时代构建复杂业务系统的开源基座！权限、多租户、工作流、报表、大屏、AI 知识库等通用能力开箱即用，AI 只需生成业务差异部分。AI S
-  - reactive-resume/reactive-resume (46906) A one-of-a-kind resume builder that keeps your privacy in mind. Completely secure, customi
-  - kyegomez/OpenMythos (14943) A theoretical reconstruction of the Claude Mythos architecture, built from first principle
-  - 'friuns2/BlackFriday-GPTs-Prompts (9989) List of free GPTs that doesn''t require plus subscription '
-  - xixu-me/xget (8224) Ultra-high-performance, secure, all-in-one acceleration engine for developer resources
-  - anthropics/claude-code-security-review (7461) An AI-powered security review GitHub Action using Claude to analyze code changes for secur
-  - XinaTian/MROffice (4526) MR Office is now part of MRNote → github.com/mrnote-ai/MRNote. The open-source editors clo
-  - simonlin1212/Vibe-Research (4355) Vibe-Research：A 股、美股、港股的投研工作台 · 自选与持仓、每日复盘、产业资讯、产业研究、个股深挖、回测、研报库，216 个数据端点。支持 Claude Code、
-  - 'Natively-AI-assistant/natively-cluely-ai-assistant (3593) Natively: open-source real-time AI meeting assistant, interview copilot and note
+  - Gathin23/cleanyourtv (66657) Debloat any Android or Google TV over Wi-Fi and get an Apple TV-style home.
+  - jeecgboot/JeecgBoot (48870) 一款免费开源的 AI 低代码平台，也是 AI 时代构建复杂业务系统的开源基座！权限、多租户、工作流、报表、大屏、AI 知识库等通用能力开箱即用，AI 只需生成业务差异部分。AI S
+  - reactive-resume/reactive-resume (46964) A one-of-a-kind resume builder that keeps your privacy in mind. Completely secure, customi
+  - kyegomez/OpenMythos (14946) A theoretical reconstruction of the Claude Mythos architecture, built from first principle
+  - 'friuns2/BlackFriday-GPTs-Prompts (9992) List of free GPTs that doesn''t require plus subscription '
+  - xixu-me/xget (8226) Ultra-high-performance, secure, all-in-one acceleration engine for developer resources
+  - anthropics/claude-code-security-review (7467) An AI-powered security review GitHub Action using Claude to analyze code changes for secur
+  - XinaTian/MROffice (4527) MR Office is now part of MRNote → github.com/mrnote-ai/MRNote. The open-source editors clo
+  - simonlin1212/Vibe-Research (4366) Vibe-Research：A 股、美股、港股的投研工作台 · 自选与持仓、每日复盘、产业资讯、产业研究、个股深挖、回测、研报库，216 个数据端点。支持 Claude Code、
+  - 'Natively-AI-assistant/natively-cluely-ai-assistant (3603) Natively: open-source real-time AI meeting assistant, interview copilot and note
     taker for'
-  - s0xDk/ghostty-blackhole (1717) Ghostty Blackhole puts a real, ray-traced black hole inside your terminal. It grows as Cla
-  - wilwaldon/Claude-Code-Frontend-Design-Toolkit (1481) Everything I've found that actually makes Claude Code output better-looking frontends.
+  - s0xDk/ghostty-blackhole (1718) Ghostty Blackhole puts a real, ray-traced black hole inside your terminal. It grows as Cla
+  - wilwaldon/Claude-Code-Frontend-Design-Toolkit (1483) Everything I've found that actually makes Claude Code output better-looking frontends.
     Ski
   - 'RonitSachdev/ccundo (1398) [claude now natively supports this feature] ccundo seamlessly integrates with Claude Code '
   - ntegrals/10x (1373) ⚡️ 10x - Up to 20x faster AI coding with multi-step Superpowers. Open-source agent with sm
-  - griffinmartin/opencode-claude-auth (1332) OpenCode 2 plugin that uses your existing Claude Code credentials — no separate login need
-  - anthropics/claude-code-base-action (1112) This repo is a mirror of the contents of base-action in https://github.com/anthropics/clau
-  - 'persiyanov/herdr-reviewr (1074) Review your agent''s diff in a terminal pane and send comments back to Claude Code, Codex, '
-  - AgentSystemLabs/agent-office (1012) A cartoon 3D office where your team hires Claude Code workers at desks, shares live termin
-  - prajwalshettydev/UnrealGenAISupport (690) Unreal Engine plugin for LLM/GenAI models & MCP UE5 server. OpenAI GPT-5, Deepseek R1, Cla
-  - 'SiriLee/dsh-rewind (362) DSH 插件：便捷无感的同窗口内对话回退，从不新建分支；自带轻量工作区备份，可一并还原文件（Claude Code /rewind 语义）。 ·  DSH plugin: effo'
+  - griffinmartin/opencode-claude-auth (1333) OpenCode 2 plugin that uses your existing Claude Code credentials — no separate login need
+  - anthropics/claude-code-base-action (1118) This repo is a mirror of the contents of base-action in https://github.com/anthropics/clau
+  - 'persiyanov/herdr-reviewr (1077) Review your agent''s diff in a terminal pane and send comments back to Claude Code, Codex, '
+  - AgentSystemLabs/agent-office (1013) A cartoon 3D office where your team hires Claude Code workers at desks, shares live termin
+  - prajwalshettydev/UnrealGenAISupport (691) Unreal Engine plugin for LLM/GenAI models & MCP UE5 server. OpenAI GPT-5, Deepseek R1, Cla
+  - 'SiriLee/dsh-rewind (364) DSH 插件：便捷无感的同窗口内对话回退，从不新建分支；自带轻量工作区备份，可一并还原文件（Claude Code /rewind 语义）。 ·  DSH plugin: effo'
 schema_examples_in_another_class: {}
 low_confidence:
 - 'mattpocock/skills: A2-plugin vs A1-skill-collection (0.59)'
