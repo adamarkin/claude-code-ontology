@@ -1,5 +1,5 @@
 # Local hooks: they call the tools installed on this PC (no network fetch).
-# Run by hand: pre-commit run --all-files   ·   enable on commit: pre-commit install
+# Run by hand: pre-commit run --all-files   ·   enable on commit: GIT_CONFIG_NOSYSTEM=1 pre-commit install
 # Needs on PATH: gitleaks, shellcheck, shfmt, ruff, hadolint, actionlint (~/Projects/PROJECTS.md, runtime section).
 repos:
   - repo: local
