@@ -67,6 +67,26 @@ def listed_plugins(manifest) -> list:
     return plugins if isinstance(plugins, list) else []
 
 
+def _marketplace_key(observed: dict, full_name: str) -> str:
+    """Find an observed marketplace key without regard to GitHub name casing."""
+    lists = observed["lists"]
+    if full_name in lists:
+        return full_name
+    folded = full_name.lower()
+    for key in lists:
+        if isinstance(key, str) and key.lower() == folded:
+            return key
+    return full_name
+
+
+def _proposal_dict(values: dict, limit: int) -> dict:
+    """Bound untrusted manifest-derived keys and the number of proposals."""
+    grouped = collections.Counter()
+    for key, count in values.items():
+        grouped[str(key)[:60]] += count
+    return dict(grouped.most_common(limit))
+
+
 def _github_repo_from_source(src) -> str | None:
     if not isinstance(src, dict):
         return None  # a string is a relative path inside the marketplace repo
@@ -82,7 +102,7 @@ def crawl(onto: Ontology, gh: GitHub, log=print, limit: int | None = None) -> tu
     min_stars = src.get("min_stars", 0)
     per_seed = src.get("max_per_seed", 100)
     cands: dict[str, dict] = {}
-    observed = {"lists": {}, "categories": collections.Counter(), "manifest_keys": collections.Counter(), "source_types": collections.Counter()}
+    observed = {"lists": {}, "plugin_counts": {}, "categories": collections.Counter(), "manifest_keys": collections.Counter(), "source_types": collections.Counter()}
 
     def add(items, keep_low=False):
         for it in items or []:
@@ -102,10 +122,15 @@ def crawl(onto: Ontology, gh: GitHub, log=print, limit: int | None = None) -> tu
             cands.setdefault(meta["full_name"], meta)["_seed"] = True  # a person chose it: skip the relevance filter
 
     for mk in src.get("follow_marketplaces", []):
-        manifest = gh.file_json(mk, ".claude-plugin/marketplace.json") or {}
+        manifest = gh.file_json(mk, ".claude-plugin/marketplace.json")
+        if manifest is None:
+            log(f"marketplace {mk}: manifest unavailable")
+            continue
         listed = _read_marketplace(manifest, observed)
+        plugin_count = len(listed_plugins(manifest))
+        observed["plugin_counts"][mk] = plugin_count
         observed["lists"][mk] = sorted(listed)
-        log(f"marketplace {mk}: {len(listed_plugins(manifest))} plugins, {len(listed)} external GitHub repos")
+        log(f"marketplace {mk}: {plugin_count} plugins, {len(listed)} external GitHub repos")
         for full in sorted(listed):
             if full not in cands:
                 add([gh.repo(full)], keep_low=True)
@@ -122,11 +147,13 @@ def _read_marketplace(manifest, observed: dict) -> set[str]:
     for plugin in listed_plugins(manifest):
         if not isinstance(plugin, dict):
             continue
-        observed["manifest_keys"].update(plugin.keys())
+        observed["manifest_keys"].update(str(key)[:60] for key in plugin)
         if plugin.get("category"):
-            observed["categories"][str(plugin["category"]).lower()] += 1
+            category = str(plugin["category"]).lower()[:60]
+            observed["categories"][category] += 1
         source = plugin.get("source")
-        observed["source_types"]["path" if isinstance(source, str) else str(source.get("source") if isinstance(source, dict) else None)] += 1
+        source_type = "path" if isinstance(source, str) else str(source.get("source") if isinstance(source, dict) else None)
+        observed["source_types"][source_type[:60]] += 1
         full = _github_repo_from_source(source)
         if full:
             listed.add(full)
@@ -135,23 +162,29 @@ def _read_marketplace(manifest, observed: dict) -> set[str]:
 
 def classify_all(onto: Ontology, gh: GitHub, cands: dict, observed: dict, workers: int = 8, log=print) -> tuple[list[dict], int]:
     def work(meta):
-        tree = gh.tree(meta["full_name"], meta.get("default_branch") or "main", meta.get("pushed_at") or "")
+        full_name = meta["full_name"]
+        tree = gh.tree(full_name, meta.get("default_branch") or "main", meta.get("pushed_at") or "")
         paths = (tree or {}).get("paths", [])
         if not meta.get("_seed") and not is_relevant(onto, meta, paths):
             return None
-        if ".claude-plugin/marketplace.json" in paths and meta["full_name"] not in observed["lists"]:
-            manifest = gh.file_json(meta["full_name"], ".claude-plugin/marketplace.json")
+        marketplace_key = _marketplace_key(observed, full_name)
+        if ".claude-plugin/marketplace.json" in paths and marketplace_key not in observed["lists"]:
+            manifest = gh.file_json(full_name, ".claude-plugin/marketplace.json")
             if manifest is not None:
-                meta = {**meta, "_plugins_listed": len(listed_plugins(manifest))}
-                manifests[meta["full_name"]] = manifest
-        elif meta["full_name"] in observed["lists"]:
-            meta = {**meta, "_plugins_listed": max(len(observed["lists"][meta["full_name"]]), 2)}
+                plugin_count = len(listed_plugins(manifest))
+                meta = {**meta, "_plugins_listed": plugin_count}
+                observed.setdefault("plugin_counts", {})[full_name] = plugin_count
+                manifests[full_name] = manifest
+        elif marketplace_key in observed["lists"]:
+            plugin_count = observed.get("plugin_counts", {}).get(marketplace_key)
+            if plugin_count is not None:
+                meta = {**meta, "_plugins_listed": plugin_count}
         inst = classify(onto, meta, tree)
         if "_plugins_listed" in meta:
             inst["plugins_listed"] = meta["_plugins_listed"]
         return inst
 
-    manifests: dict[str, dict] = {}
+    manifests: dict[str, object] = {}
     with ThreadPoolExecutor(max_workers=workers) as pool:
         results = list(pool.map(work, cands.values()))
     instances = [r for r in results if r]
@@ -159,10 +192,12 @@ def classify_all(onto: Ontology, gh: GitHub, cands: dict, observed: dict, worker
 
     if onto.sources.get("record_marketplace_edges"):
         for full, manifest in manifests.items():
-            observed["lists"][full] = sorted(_read_marketplace(manifest, observed) - {full})
+            key = _marketplace_key(observed, full)
+            observed["lists"][key] = sorted(_read_marketplace(manifest, observed) - {full})
     for inst in instances:
-        if inst["class"] == "A3-marketplace" and observed["lists"].get(inst["id"]):
-            inst["lists"] = observed["lists"][inst["id"]]
+        marketplace_key = _marketplace_key(observed, inst["id"])
+        if inst["class"] == "A3-marketplace" and observed["lists"].get(marketplace_key):
+            inst["lists"] = observed["lists"][marketplace_key]
     log(f"classified {len(instances)} repos, dropped {noise} as not relevant")
     return instances, noise
 
@@ -200,18 +235,17 @@ def proposals(onto: Ontology, instances: list[dict], observed: dict) -> dict:
     schema = onto.schema
     domains = set(schema["facets"]["domain"]["values"])
     out: dict = {}
-    new_cats = sorted(((c, n) for c, n in observed["categories"].items() if c not in domains and n >= 10), key=lambda kv: -kv[1])
+    new_cats = {c: n for c, n in observed["categories"].items() if c not in domains and n >= 10}
     if new_cats:
-        out["new_domain_values_from_marketplaces"] = dict(new_cats[:40])  # used by 10+ plugins; long tail omitted
+        out["new_domain_values_from_marketplaces"] = _proposal_dict(new_cats, 40)  # used by 10+ plugins; long tail omitted
     known_keys = set(schema.get("known_manifest_keys", []))
     new_keys = {k: n for k, n in observed["manifest_keys"].items() if k not in known_keys}
     if new_keys:
-        top = sorted(new_keys.items(), key=lambda kv: -kv[1])[:200]  # anyone can write a manifest: no megabyte of keys in the public file
-        out["new_marketplace_entry_keys"] = {k[:60]: n for k, n in top}
+        out["new_marketplace_entry_keys"] = _proposal_dict(new_keys, 200)  # anyone can write a manifest: no megabyte of keys in the public file
     known_src = set(schema.get("known_source_types", []))
     new_src = {k: n for k, n in observed["source_types"].items() if k not in known_src}
     if new_src:
-        out["new_plugin_source_types"] = new_src
+        out["new_plugin_source_types"] = _proposal_dict(new_src, 200)
 
     unc = [r for r in instances if r["class"] == "unclassified"]
     terms = collections.Counter()

@@ -1,5 +1,7 @@
 """One odd repo, a dropped connection or a broken file must not stop or silently shorten a refresh. No network."""
 
+import base64
+import datetime as dt
 import http.client
 import io
 import json
@@ -147,3 +149,242 @@ def test_failed_write_keeps_the_registry_file(tmp_path):
         dump_yaml({"a": 1, "b": object()}, p)
     assert load_yaml(p) == {"a": 1}
     assert [x.name for x in tmp_path.iterdir()] == ["instances.yaml"]
+
+
+@pytest.mark.parametrize(
+    "fault",
+    [
+        http.client.IncompleteRead(b"{"),
+        ConnectionResetError(104, "reset"),
+        http.client.RemoteDisconnected("closed"),
+        ValueError("broken body"),
+    ],
+)
+def test_error_body_read_failure_is_retried(monkeypatch, fault):
+    err = http_error(403, "rate limit")
+
+    def fail_read(*_):
+        raise fault
+
+    monkeypatch.setattr(err, "read", fail_read)
+    left = answers(monkeypatch, err, {"ok": 1})
+    assert GitHub(token="").get("/x") == {"ok": 1}
+    assert left == []
+
+
+@pytest.mark.parametrize(
+    ("retry_after", "expected"),
+    [
+        ("Wed, 21 Oct 2026 07:28:00 GMT", 60),
+        ("Wed, 21 Oct 2026 07:26:00 GMT", 0),
+    ],
+)
+def test_retry_after_http_date_precedes_rate_limit_reset(monkeypatch, retry_after, expected):
+    now = int(dt.datetime(2026, 10, 21, 7, 27, tzinfo=dt.UTC).timestamp())
+    waits = []
+    monkeypatch.setattr(github.time, "time", lambda: now)
+    monkeypatch.setattr(github.time, "sleep", waits.append)
+    err = http_error(
+        403,
+        "rate limit",
+        retry_after=retry_after,
+        x_ratelimit_remaining="0",
+        x_ratelimit_reset=str(now + 120),
+    )
+    answers(monkeypatch, err, {"ok": 1})
+    assert GitHub(token="", log=lambda _: None).get("/x") == {"ok": 1}
+    assert waits == [expected]
+
+
+def test_category_proposals_are_bounded():
+    obs = observed()
+    huge = "x" * 300_000
+    plugins = [{"category": huge, "source": "path"} for _ in range(20)]
+    for i in range(45):
+        plugins.extend({"category": f"category{i}", "source": "path"} for _ in range(10))
+    _read_marketplace({"plugins": plugins}, obs)
+    cats = proposals(ONTO, [], obs)["new_domain_values_from_marketplaces"]
+    assert len(cats) <= 40
+    assert max(map(len, cats)) <= 60
+
+
+def test_source_type_proposals_are_bounded():
+    obs = observed()
+    plugins = [{"source": {"source": f"source{i}"}} for i in range(250)]
+    plugins.append({"source": {"source": "x" * 300_000}})
+    _read_marketplace({"plugins": plugins}, obs)
+    srcs = proposals(ONTO, [], obs)["new_plugin_source_types"]
+    assert len(srcs) <= 200
+    assert max(map(len, srcs)) <= 60
+
+
+@pytest.mark.parametrize(
+    ("manifest", "count", "expected_class"),
+    [
+        ({}, 0, "A2-plugin"),
+        ({"plugins": []}, 0, "A2-plugin"),
+        ({"plugins": {}}, 0, "A2-plugin"),
+        ([], 0, "A2-plugin"),
+        ({"plugins": 5}, 0, "A2-plugin"),
+        ({"plugins": [{"source": "./a"} for _ in range(5)]}, 5, "A3-marketplace"),
+    ],
+)
+def test_followed_marketplace_uses_manifest_plugin_count(manifest, count, expected_class):
+    class Fake(GitHub):
+        def tree(self, full_name, branch, pushed_at=""):
+            return {"paths": [".claude-plugin/marketplace.json"]}
+
+        def file_json(self, full_name, path):
+            return manifest
+
+        def repo(self, full_name):
+            return None
+
+        def search_repos(self, query, max_results=100):
+            return []
+
+    onto = Ontology(ONTO.schema, ONTO.rules, {"follow_marketplaces": ["someone/odd"]})
+    fake = Fake(token="")
+    cands, obs = crawl(onto, fake, log=lambda _: None)
+    cands["someone/odd"] = meta("odd", "claude code marketplace")
+    found = classify_all(onto, fake, cands, obs, log=lambda _: None)[0]
+    assert len(found) == 1
+    assert found[0]["plugins_listed"] == count
+    assert found[0]["class"] == expected_class
+
+
+def test_file_json_distinguishes_decoded_null_from_failure(monkeypatch):
+    gh = GitHub(token="")
+    answers(monkeypatch, {"encoding": "base64", "content": base64.b64encode(b"null").decode()})
+    assert gh.file_json("o/r", "manifest.json") is github.JSON_NULL
+    answers(monkeypatch, None)
+    assert gh.file_json("o/r", "manifest.json") is None
+
+
+def test_decoded_null_marketplace_manifest_has_zero_plugins():
+    class Fake(GitHub):
+        def get(self, path, params=None):
+            assert path.endswith("/contents/.claude-plugin/marketplace.json")
+            assert params is None
+            return {"encoding": "base64", "content": base64.b64encode(b"null").decode()}
+
+        def tree(self, full_name, branch, pushed_at=""):
+            assert full_name == "someone/odd"
+            assert branch == "main"
+            assert pushed_at == ""
+            return {"paths": [".claude-plugin/marketplace.json"]}
+
+        def repo(self, full_name):
+            assert full_name
+
+        def search_repos(self, query, max_results=100):
+            assert query
+            assert max_results == 100
+            return []
+
+    onto = Ontology(ONTO.schema, ONTO.rules, {"follow_marketplaces": ["someone/odd"]})
+    fake = Fake(token="")
+    cands, obs = crawl(onto, fake, log=lambda _: None)
+    assert obs["plugin_counts"] == {"someone/odd": 0}
+    assert obs["lists"] == {"someone/odd": []}
+    cands["someone/odd"] = meta("odd", "claude code marketplace")
+    found = classify_all(onto, fake, cands, obs, log=lambda _: None)[0]
+    assert found[0]["plugins_listed"] == 0
+
+
+def test_followed_marketplace_key_matching_ignores_case():
+    class Fake(GitHub):
+        def __init__(self):
+            super().__init__(token="")
+            self.manifest_calls = []
+
+        def tree(self, full_name, branch, pushed_at=""):
+            assert full_name == "Someone/Odd"
+            assert branch == "main"
+            assert pushed_at == ""
+            return {"paths": [".claude-plugin/marketplace.json"]}
+
+        def file_json(self, full_name, path):
+            assert path == ".claude-plugin/marketplace.json"
+            self.manifest_calls.append(full_name)
+            if len(self.manifest_calls) == 1:
+                return {"plugins": [{"source": {"repo": "other/repo"}}, {"source": {"repo": "other/second"}}]}
+            return None
+
+        def repo(self, full_name):
+            assert full_name in {"other/repo", "other/second"}
+
+        def search_repos(self, query, max_results=100):
+            assert query
+            assert max_results == 100
+            return []
+
+    onto = Ontology(ONTO.schema, ONTO.rules, {"follow_marketplaces": ["someone/odd"]})
+    fake = Fake()
+    cands, obs = crawl(onto, fake, log=lambda _: None)
+    assert obs["plugin_counts"] == {"someone/odd": 2}
+    assert obs["lists"] == {"someone/odd": ["other/repo", "other/second"]}
+    cands["Someone/Odd"] = meta("Odd", "claude code marketplace", owner="Someone")
+    found = classify_all(onto, fake, cands, obs, log=lambda _: None)[0]
+    assert found[0]["plugins_listed"] == 2
+    assert found[0]["lists"] == ["other/repo", "other/second"]
+    assert fake.manifest_calls == ["someone/odd"]
+
+
+def test_failed_followed_marketplace_fetch_preserves_unknown_count():
+    class Fake(GitHub):
+        def tree(self, full_name, branch, pushed_at=""):
+            return {"paths": [".claude-plugin/marketplace.json"]}
+
+        def file_json(self, full_name, path):
+            return None
+
+        def repo(self, full_name):
+            return None
+
+        def search_repos(self, query, max_results=100):
+            return []
+
+    onto = Ontology(ONTO.schema, ONTO.rules, {"follow_marketplaces": ["someone/odd"]})
+    fake = Fake(token="")
+    cands, obs = crawl(onto, fake, log=lambda _: None)
+    assert "someone/odd" not in obs["lists"]
+    assert "someone/odd" not in obs["plugin_counts"]
+    cands["someone/odd"] = meta("odd", "claude code marketplace")
+    found = classify_all(onto, fake, cands, obs, log=lambda _: None)[0]
+    assert len(found) == 1
+    assert "plugins_listed" not in found[0]
+
+
+def test_valid_tree_cache_is_used(monkeypatch, tmp_path):
+    gh = GitHub(token="", cache_dir=tmp_path)
+    cache = tmp_path / "trees" / "o__r__2026.json"
+    cache.parent.mkdir(parents=True)
+    cached = {"paths": ["cached"], "truncated": False}
+    cache.write_text(json.dumps(cached))
+    left = answers(monkeypatch, {"tree": []})
+    assert gh.tree("o/r", "main", "2026") == cached
+    assert len(left) == 1
+
+
+@pytest.mark.parametrize(
+    "bad_cache",
+    [
+        ["x"],
+        None,
+        {"paths": "not-a-list"},
+        {"paths": [1]},
+        {"paths": [], "truncated": "yes"},
+    ],
+)
+def test_wrong_shaped_tree_cache_is_refetched(monkeypatch, tmp_path, bad_cache):
+    gh = GitHub(token="", cache_dir=tmp_path)
+    cache = tmp_path / "trees" / "o__r__2026.json"
+    cache.parent.mkdir(parents=True)
+    cache.write_text(json.dumps(bad_cache))
+    reply = {"tree": [{"path": "a", "type": "blob"}]}
+    left = answers(monkeypatch, reply)
+    result = gh.tree("o/r", "main", "2026")
+    assert result == {"paths": ["a"], "truncated": False}
+    assert left == []
+    assert json.loads(cache.read_text()) == result
