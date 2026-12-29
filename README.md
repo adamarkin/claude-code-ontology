@@ -56,7 +56,11 @@ Corrections to `rules.yaml` are welcome.
 
 ## Use
 
+You need Python 3.12 or newer and [uv](https://docs.astral.sh/uv/).
+
 ```bash
+git clone https://github.com/adamarkin/claude-code-ontology.git
+cd claude-code-ontology
 uv sync
 uv run cco validate                           # schema / rules / registry consistency
 uv run cco show --class A3-marketplace        # query the registry
