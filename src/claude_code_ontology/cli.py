@@ -7,7 +7,7 @@ import json
 import sys
 from pathlib import Path
 
-from .build import refresh
+from .build import listed_plugins, refresh
 from .classify import classify
 from .github import GitHub
 from .ontology import REGISTRY_DIR, ROOT, Ontology, load_yaml
@@ -48,7 +48,7 @@ def cmd_classify(args) -> int:
     if ".claude-plugin/marketplace.json" in (tree or {}).get("paths", []):
         manifest = gh.file_json(meta["full_name"], ".claude-plugin/marketplace.json")
         if manifest is not None:
-            meta["_plugins_listed"] = len(manifest.get("plugins", []) or [])
+            meta["_plugins_listed"] = len(listed_plugins(manifest))
     print(json.dumps(classify(onto, meta, tree), indent=2, ensure_ascii=False))
     return 0
 

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import functools
+import os
 import re
 from dataclasses import dataclass
 from pathlib import Path
@@ -31,8 +32,13 @@ def load_yaml(path: Path) -> dict:
 
 def dump_yaml(data, path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    with open(path, "w", encoding="utf-8") as fh:
-        yaml.safe_dump(data, fh, sort_keys=False, allow_unicode=True, width=140)
+    tmp = path.with_name(f".{path.name}.{os.getpid()}.tmp")
+    try:
+        with open(tmp, "w", encoding="utf-8") as fh:
+            yaml.safe_dump(data, fh, sort_keys=False, allow_unicode=True, width=140)
+        os.replace(tmp, path)  # in one step: a failed run leaves the last good registry
+    finally:
+        tmp.unlink(missing_ok=True)
 
 
 @functools.cache

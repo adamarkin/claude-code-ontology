@@ -3,6 +3,9 @@
 from __future__ import annotations
 
 import base64
+import datetime as dt
+import email.utils
+import http.client
 import json
 import os
 import subprocess
@@ -13,6 +16,9 @@ import urllib.request
 from pathlib import Path
 
 API = "https://api.github.com"
+
+# Decoded JSON null is a successful read; None remains a fetch/decode failure.
+JSON_NULL = object()
 
 
 def find_token() -> str | None:
@@ -53,14 +59,31 @@ class GitHub:
             except urllib.error.HTTPError as err:
                 if err.code in (404, 409, 410, 451):
                     return None  # missing, empty or blocked repo
+                if err.code == 403:
+                    try:
+                        body = err.read()
+                    except (OSError, http.client.HTTPException, ValueError):
+                        body = b""  # a dropped error body is retried like any other dropped connection
+                    if b"access blocked" in body:
+                        return None  # GitHub closed this repo: waiting does not help
                 if err.code in (403, 429) and attempt < 5:
-                    retry = err.headers.get("retry-after")
+                    retry = err.headers.get("retry-after") or ""
                     reset = err.headers.get("x-ratelimit-reset")
-                    if retry:
+                    wait = None
+                    if retry.isdigit():
                         wait = int(retry)
-                    elif err.headers.get("x-ratelimit-remaining") == "0" and reset:
+                    elif retry:
+                        try:
+                            retry_at = email.utils.parsedate_to_datetime(retry)
+                        except (TypeError, ValueError):
+                            pass
+                        else:
+                            if retry_at.tzinfo is None:
+                                retry_at = retry_at.replace(tzinfo=dt.UTC)
+                            wait = max(0, int(retry_at.timestamp() - time.time()))
+                    if wait is None and err.headers.get("x-ratelimit-remaining") == "0" and reset:
                         wait = max(1, int(reset) - int(time.time()) + 1)
-                    else:
+                    if wait is None:
                         wait = 10 * (attempt + 1)
                     self.log(f"  rate limited ({err.code}), waiting {min(wait, 300)}s")
                     time.sleep(min(wait, 300))
@@ -69,7 +92,7 @@ class GitHub:
                     time.sleep(2**attempt)
                     continue
                 raise
-            except (urllib.error.URLError, TimeoutError):
+            except (OSError, http.client.HTTPException, ValueError):  # no connection, or it dropped halfway through the reply
                 if attempt < 5:
                     time.sleep(2**attempt)
                     continue
@@ -85,7 +108,18 @@ class GitHub:
             if wait > 0:
                 time.sleep(wait)
             self._last_search = time.time()
-            data = self.get("/search/repositories", {"q": query, "sort": "stars", "order": "desc", "per_page": per_page, "page": page})
+            params = {"q": query, "sort": "stars", "order": "desc", "per_page": per_page, "page": page}
+            data = self.get("/search/repositories", params)
+            for _ in range(2):  # GitHub's search ran out of time: some repos are missing from this answer
+                if not (data or {}).get("incomplete_results"):
+                    break
+                time.sleep(5)
+                self._last_search = time.time()
+                again = self.get("/search/repositories", params)
+                if len((again or {}).get("items", [])) >= len((data or {}).get("items", [])):
+                    data = again
+            if (data or {}).get("incomplete_results"):
+                self.log(f"  warning: incomplete search results for {query!r}, page {page}")
             batch = (data or {}).get("items", [])
             items.extend(batch)
             if len(batch) < per_page or page >= 10:
@@ -101,8 +135,17 @@ class GitHub:
         if self.cache_dir:
             key = full_name.replace("/", "__") + "__" + "".join(c for c in pushed_at if c.isalnum())
             cache = self.cache_dir / "trees" / f"{key}.json"
-            if cache.exists():
-                return json.loads(cache.read_text())
+            try:
+                cached = json.loads(cache.read_text())
+                if (
+                    isinstance(cached, dict)
+                    and isinstance(cached.get("paths"), list)
+                    and all(isinstance(path, str) for path in cached["paths"])
+                    and isinstance(cached.get("truncated", False), bool)
+                ):
+                    return cached
+            except (OSError, ValueError):
+                pass  # not cached yet, or a file cut off by an interrupted run
         data = self.get(f"/repos/{full_name}/git/trees/{urllib.parse.quote(branch, safe='')}", {"recursive": "1"})
         if data is None:
             return None
@@ -112,7 +155,9 @@ class GitHub:
         }
         if cache:
             cache.parent.mkdir(parents=True, exist_ok=True)
-            cache.write_text(json.dumps(result))
+            tmp = cache.with_suffix(f".{os.getpid()}.tmp")
+            tmp.write_text(json.dumps(result))
+            os.replace(tmp, cache)
         return result
 
     def file_json(self, full_name: str, path: str):
@@ -120,6 +165,7 @@ class GitHub:
         if not data or data.get("encoding") != "base64":
             return None
         try:
-            return json.loads(base64.b64decode(data["content"]).decode("utf-8"))
-        except (ValueError, UnicodeDecodeError):
+            value = json.loads(base64.b64decode(data["content"]).decode("utf-8"))
+            return JSON_NULL if value is None else value
+        except (ValueError, RecursionError):
             return None

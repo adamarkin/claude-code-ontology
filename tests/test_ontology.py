@@ -133,3 +133,10 @@ def test_prompt_only_agent_pack_and_status_bar():
 def test_unrelated_app_stays_unclassified():
     tree = {"paths": [f"src/a{i}.ts" for i in range(60)]}
     assert classify(ONTO, meta("resume", "A one-of-a-kind resume builder that keeps your privacy in mind"), tree)["class"] == "unclassified"
+
+
+def test_codex_plugin_manifest_means_multi_agent():
+    tree = {"paths": ["skills/a/SKILL.md", ".codex-plugin/plugin.json"]}
+    assert classify(ONTO, meta("tool", "claude skill"), tree)["facets"]["portability"] == "multi-agent"
+    tree = {"paths": ["skills/a/SKILL.md"]}
+    assert classify(ONTO, meta("tool", "claude skill"), tree)["facets"]["portability"] == "claude-code-only"

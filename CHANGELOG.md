@@ -2,6 +2,16 @@
 
 All schema/rules/sources versions follow semver. Registry refreshes are not listed here (see `registry/changes/`).
 
+## sources 0.2.2 (2026-12-19)
+- 10 new seeds: skill repos with 100+ stars that discovery missed, mostly because they are not tagged or described as Claude Code. Each has skills that Claude Code can load:
+  - `earthtojake/text-to-cad`, `majidmanzarpour/blender-game-skills`, `mrgoonie/claudekit-skills`, `raphaelsalaja/web-kits`, `remotion-dev/skills`
+  - `openai/skills`, `openai/plugins`, `vercel-labs/agent-browser`, `vercel-labs/skills`
+  - `OpenMontageInc/OpenMontage` (in the registry until 2026-12-16, then no longer found)
+
+## classifier (2026-12-19)
+- Portability: a repo that ships a Codex plugin manifest (`.codex-plugin/plugin.json` or `/.agents/plugins/marketplace.json`) is `multi-agent`, even when its description names no other agent. About 105 repos in the 2026-12-16 review set change from `claude-code-only` (for example `obra/superpowers`). Classes are unchanged.
+- Tried and dropped: a rule that classes Codex marketplaces as A3 (to fix `openai/plugins`, now A4-framework). Every variant lowered agreement on the held-out half (76.7% to 76.1-76.5%).
+
 ## rules 0.2.1 (2026-12-17)
 - Skills bundled with an app no longer win a tie against what the app does (`*-skills-app` rules weigh 3.5; weights may now be decimals).
 - New rules for repos that had no class or the wrong one: source-code analyses and courses (C3), prompt-only subagent packs (A1), skill suites (A1), AI gateways (B1), task boards (B4), session devtools (B6), repos named `...mcp` (A1).
