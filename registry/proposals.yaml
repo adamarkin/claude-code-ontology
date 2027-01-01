@@ -1,16 +1,16 @@
-generated: '2026-12-31'
+generated: '2027-01-01'
 schema_version: 0.2.0
 rules_version: 0.2.1
-sources_version: 0.2.1
+sources_version: 0.2.2
 new_domain_values_from_marketplaces:
   academic: 303
   agents: 107
   saas-packs: 97
   discipline: 83
-  developer-tools: 78
+  developer-tools: 79
   tool: 78
-  sales-marketing: 59
-  creative: 52
+  sales-marketing: 61
+  creative: 54
   marketing: 47
   ai-ml: 46
   compliance: 44
@@ -24,9 +24,9 @@ new_domain_values_from_marketplaces:
   integration: 37
   frontend: 35
   tooling: 32
+  mcp-servers: 32
   performance: 31
   commands: 30
-  mcp-servers: 30
   workflow: 27
   api-development: 27
   crypto: 27
@@ -44,18 +44,18 @@ new_domain_values_from_marketplaces:
   mcp: 18
   workflow orchestration: 17
 new_marketplace_entry_keys:
+  metadata: 24
   policy: 21
+  emoji: 19
   needs: 14
   value_type: 6
-  dependencies: 1
   path: 6
+  relevance: 2
   defaultEnabled: 2
-  categories: 1
-  metadata: 24
   privacy: 2
   privacy_policies: 2
-  relevance: 1
-  emoji: 19
+  dependencies: 1
+  categories: 1
 new_plugin_source_types:
   None: 8
   archive: 1
@@ -70,34 +70,34 @@ unclassified:
     free: 3
     api: 3
     local: 3
-    terminal: 3
     one: 3
     live: 3
+    terminal: 3
     gemini: 3
     cli: 3
   top_repos:
-  - Gathin23/cleanyourtv (67754) Debloat any Android or Google TV over Wi-Fi and get an Apple TV-style home.
-  - jeecgboot/JeecgBoot (48939) 一款免费开源的 AI 低代码平台，也是 AI 时代构建复杂业务系统的开源基座！权限、多租户、工作流、报表、大屏、AI 知识库等通用能力开箱即用，AI 只需生成业务差异部分。AI S
-  - reactive-resume/reactive-resume (47086) A one-of-a-kind resume builder that keeps your privacy in mind. Completely secure, customi
-  - kyegomez/OpenMythos (14947) A theoretical reconstruction of the Claude Mythos architecture, built from first principle
-  - 'friuns2/BlackFriday-GPTs-Prompts (9999) List of free GPTs that doesn''t require plus subscription '
+  - Gathin23/cleanyourtv (67949) Debloat any Android or Google TV over Wi-Fi and get an Apple TV-style home.
+  - jeecgboot/JeecgBoot (48941) 一款免费开源的 AI 低代码平台，也是 AI 时代构建复杂业务系统的开源基座！权限、多租户、工作流、报表、大屏、AI 知识库等通用能力开箱即用，AI 只需生成业务差异部分。AI S
+  - reactive-resume/reactive-resume (47101) A one-of-a-kind resume builder that keeps your privacy in mind. Completely secure, customi
+  - kyegomez/OpenMythos (14949) A theoretical reconstruction of the Claude Mythos architecture, built from first principle
+  - 'friuns2/BlackFriday-GPTs-Prompts (10003) List of free GPTs that doesn''t require plus subscription '
   - xixu-me/xget (8222) Ultra-high-performance, secure, all-in-one acceleration engine for developer resources
-  - anthropics/claude-code-security-review (7547) An AI-powered security review GitHub Action using Claude to analyze code changes for secur
-  - XinaTian/MROffice (4529) MR Office is now part of MRNote → github.com/mrnote-ai/MRNote. The open-source editors clo
+  - anthropics/claude-code-security-review (7554) An AI-powered security review GitHub Action using Claude to analyze code changes for secur
+  - XinaTian/MROffice (4527) MR Office is now part of MRNote → github.com/mrnote-ai/MRNote. The open-source editors clo
   - simonlin1212/Vibe-Research (4404) Vibe-Research：A 股、美股、港股的投研工作台 · 自选与持仓、每日复盘、产业资讯、产业研究、个股深挖、回测、研报库，216 个数据端点。支持 Claude Code、
-  - 'Natively-AI-assistant/natively-cluely-ai-assistant (3632) Natively: open-source real-time AI meeting assistant, interview copilot and note
+  - 'Natively-AI-assistant/natively-cluely-ai-assistant (3635) Natively: open-source real-time AI meeting assistant, interview copilot and note
     taker for'
   - s0xDk/ghostty-blackhole (1720) Ghostty Blackhole puts a real, ray-traced black hole inside your terminal. It grows as Cla
-  - wilwaldon/Claude-Code-Frontend-Design-Toolkit (1498) Everything I've found that actually makes Claude Code output better-looking frontends.
+  - wilwaldon/Claude-Code-Frontend-Design-Toolkit (1499) Everything I've found that actually makes Claude Code output better-looking frontends.
     Ski
   - 'RonitSachdev/ccundo (1398) [claude now natively supports this feature] ccundo seamlessly integrates with Claude Code '
   - ntegrals/10x (1372) ⚡️ 10x - Up to 20x faster AI coding with multi-step Superpowers. Open-source agent with sm
-  - griffinmartin/opencode-claude-auth (1332) OpenCode 2 plugin that uses your existing Claude Code credentials — no separate login need
+  - griffinmartin/opencode-claude-auth (1333) OpenCode 2 plugin that uses your existing Claude Code credentials — no separate login need
   - anthropics/claude-code-base-action (1125) This repo is a mirror of the contents of base-action in https://github.com/anthropics/clau
-  - 'persiyanov/herdr-reviewr (1082) Review your agent''s diff in a terminal pane and send comments back to Claude Code, Codex, '
-  - AgentSystemLabs/agent-office (1023) A cartoon 3D office where your team hires Claude Code workers at desks, shares live termin
+  - 'persiyanov/herdr-reviewr (1083) Review your agent''s diff in a terminal pane and send comments back to Claude Code, Codex, '
+  - AgentSystemLabs/agent-office (1026) A cartoon 3D office where your team hires Claude Code workers at desks, shares live termin
   - prajwalshettydev/UnrealGenAISupport (691) Unreal Engine plugin for LLM/GenAI models & MCP UE5 server. OpenAI GPT-5, Deepseek R1, Cla
-  - 'SiriLee/dsh-rewind (380) DSH 插件：便捷无感的同窗口内对话回退，从不新建分支；自带轻量工作区备份，可一并还原文件（Claude Code /rewind 语义）。 ·  DSH plugin: effo'
+  - 'SiriLee/dsh-rewind (383) DSH 插件：便捷无感的同窗口内对话回退，从不新建分支；自带轻量工作区备份，可一并还原文件（Claude Code /rewind 语义）。 ·  DSH plugin: effo'
 schema_examples_in_another_class: {}
 low_confidence:
 - 'mattpocock/skills: A2-plugin vs A1-skill-collection (0.59)'
@@ -121,7 +121,7 @@ low_confidence:
 - 'emilkowalski/skills: A2-plugin vs A1-skill-collection (0.59)'
 - 'Imbad0202/academic-research-skills: A2-plugin vs A1-skill-collection (0.59)'
 - 'obsidianmd/obsidian-skills: A2-plugin vs A1-skill-collection (0.59)'
+- 'vercel-labs/agent-browser: A2-plugin vs B5-frontend (0.56)'
 - 'herdrdev/herdr: B4-orchestrator vs A1-skill (0.53)'
 - 'sickn33/agentic-awesome-skills: A3-marketplace vs A1-skill-collection (0.55)'
 - 'yetone/magpie: B5-frontend vs A1-skill-collection (0.53)'
-- 'DeusData/codebase-memory-mcp: B3-memory vs A2-plugin (0.53)'
